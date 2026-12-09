@@ -1,0 +1,14 @@
+.env
+.venv/
+venv/
+env/
+cache/
+results/raw/
+*.wav
+*.mp3
+*.ogg
+__pycache__/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
