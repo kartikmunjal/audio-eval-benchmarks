@@ -7,9 +7,12 @@ from collections import Counter
 from pathlib import Path
 import textwrap
 
+from sfbench.items.operations import print_reviewed_counts, print_selfcheck, validate_reviewed_items
 from sfbench.items.schema import Item, read_jsonl
+from sfbench.normalize.cases import validate_cases
 
-DEFAULT_ITEMS_PATH = Path("data/items/candidates.jsonl")
+DEFAULT_ITEMS_PATH = Path("data/items/candidates_reviewed.jsonl")
+DEFAULT_CASES_PATH = Path("data/handchecks/normalizer_cases.jsonl")
 
 
 def _format_table(headers: list[str], rows: list[list[str]]) -> str:
@@ -62,12 +65,19 @@ def build_parser() -> argparse.ArgumentParser:
     items = top.add_parser("items", help="inspect benchmark items")
     item_commands = items.add_subparsers(dest="items_command", required=True)
 
-    stats = item_commands.add_parser("stats", help="count items by category and source")
-    stats.add_argument("--path", type=Path, default=DEFAULT_ITEMS_PATH, help="JSONL file (default: data/items/candidates.jsonl)")
+    item_commands.add_parser("stats", help="count reviewed items by category and source")
 
     review = item_commands.add_parser("review", help="print unreviewed items for a category")
     review.add_argument("--category", required=True, choices=sorted(Item.CATEGORIES))
-    review.add_argument("--path", type=Path, default=DEFAULT_ITEMS_PATH, help="JSONL file (default: data/items/candidates.jsonl)")
+
+    item_commands.add_parser("validate", help="validate the human-reviewed item file")
+
+    item_commands.add_parser("selfcheck", help="check accepted forms against the normalizer")
+
+    normalizer = top.add_parser("normalizer", help="normalizer evaluation tools")
+    normalizer_commands = normalizer.add_subparsers(dest="normalizer_command", required=True)
+    normalizer_validate = normalizer_commands.add_parser("validate", help="score checked handcheck cases")
+    normalizer_validate.add_argument("--cases", type=Path, default=DEFAULT_CASES_PATH)
     return parser
 
 
@@ -75,9 +85,30 @@ def main(argv: list[str] | None = None) -> None:
     parser = build_parser()
     args = parser.parse_args(argv)
     if args.command == "items" and args.items_command == "stats":
-        _items_stats(args.path)
+        _items_stats(DEFAULT_ITEMS_PATH)
     elif args.command == "items" and args.items_command == "review":
-        _items_review(args.path, args.category)
+        _items_review(DEFAULT_ITEMS_PATH, args.category)
+    elif args.command == "items" and args.items_command == "validate":
+        try:
+            items = validate_reviewed_items(DEFAULT_ITEMS_PATH)
+            print_reviewed_counts(items)
+            print(f"PASS: {DEFAULT_ITEMS_PATH} is valid ({len(items)} total item(s)).")
+        except (FileNotFoundError, ValueError) as exc:
+            parser.error(str(exc))
+    elif args.command == "items" and args.items_command == "selfcheck":
+        try:
+            items = validate_reviewed_items(DEFAULT_ITEMS_PATH)
+            print_selfcheck(items)
+        except (FileNotFoundError, ValueError) as exc:
+            parser.error(str(exc))
+    elif args.command == "normalizer" and args.normalizer_command == "validate":
+        try:
+            items = validate_reviewed_items(DEFAULT_ITEMS_PATH)
+            passed = validate_cases(args.cases, items)
+            if not passed:
+                raise SystemExit(1)
+        except (FileNotFoundError, ValueError) as exc:
+            parser.error(str(exc))
 
 
 if __name__ == "__main__":
