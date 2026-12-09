@@ -6,50 +6,92 @@ How do text-to-speech and speech-to-text systems handle names, domain terms, and
 
 ## Categories
 
-Names, domain terms, and numbers. The held-out category family is phone numbers, IDs, and acronyms.
+The five trained categories are `names`, `domain_terms`, `numbers`, `dates_times`, and `currency`. The held-out category family is `phone_id_acronym`.
+
+Use about 100 reviewed items per category. Freezing refuses any category with fewer than 90 reviewed items. Split items 40% dev and 60% test, stratified by category, using seed 20261209.
+
+Exclude `phone_id_acronym` from all SFT and RL training data. Report it separately and exclude it from every primary metric. Generate rewriter training data separately and deduplicate it against every benchmark item by exact written string, exact value, and any name or term string. The overlap count must be 0 and must be reported.
 
 ## Systems
 
-Text-to-speech and speech-to-text systems. The reinforcement learning arms use an open TTS and ASR pair. Held-out systems are used to measure transfer. Specific systems and versions are to be recorded with each result.
+Evaluate text-to-speech and speech-to-text systems. The open pair for reinforcement learning is Piper plus whisper-small. Commercial systems are held out from training and used for the H2 evaluation and transfer measurements. Record system names and versions with every result.
+
+The reference row sends raw written text directly to each TTS, without rewriting.
+
+## Scoring gate
+
+Before phase 0 scoring, check at least 20 normalizer cases per category. Normalizer agreement with hand checks must be at least 95% in every category and at least 98% pooled. Count any disagreement that would turn a wrong value into a pass as two errors.
+
+## Metrics
+
+For each TTS `t`, recognizer `r`, and item `i`, score pass as 1 when the normalized transcript matches the item value for `numbers`, `dates_times`, `currency`, and `phone_id_acronym`, or matches an accepted entity form for `names` and `domain_terms`. Otherwise score 0.
+
+The item score is the mean pass score over the evaluated system pairs. The primary metric is the macro average over the five trained categories of their mean item scores. Report the held-out category separately.
 
 ## Hypotheses
 
-### H1
+### H1: Benchmark failure concentration and attribution
 
 Failures concentrate in a few categories, and attribution splits between TTS and recognizer by category.
 
-### H2
+For each failing item, attribute a recognizer fault to recognizer `r` if `r` fails on at least 3 of 4 TTS outputs and at least one other recognizer passes on at least 3 of 4. Attribute a TTS fault to TTS `t` if `t` fails with all recognizers but at most one, and at least one other TTS passes with a majority of recognizers. Classify all other cases as mixed or unattributed.
+
+The primary test is whether the two worst categories account for more than 50% of all round-trip failures, pooled over pairs. The tested share must be greater than 0.50. As secondary descriptive pass/fail results, report whether at least one category has a TTS-fault share of at least 60% of its attributed failures, at least one category has a recognizer-fault share of at least 60%, and the unattributed share is below 50% of all failures.
+
+### H2: SFT versus rules
 
 An SFT rewriter beats the rule-based normalizer on held-out items, measured on held-out systems.
 
-### H3
+Evaluate C minus A on test items using commercial systems only. The primary test is whether the difference on the primary metric is greater than 0. H2 passes when its Holm-adjusted p-value is below 0.05 and the point estimate is at least 3.0 percentage points. As a non-inferiority guard, C must not be worse than A by more than 2.0 percentage points in any single category, based on the point estimate. Report any guard failure even if H2 passes.
 
-RL against an open TTS and ASR pair improves further on that pair, with only partial transfer to commercial systems. The transfer gap is measured.
+### H3: RL gain and transfer
 
-### H4
+RL against an open TTS and ASR pair improves further on that pair, with only partial transfer to commercial systems; measure the transfer gap.
 
-Without a value-preservation check, RL finds spoken forms the open recognizer accepts but that change the meaning. With the check, this disappears.
+The primary test is E minus C on the Piper plus whisper-small pair, using test items. The primary metric difference must be greater than 0. H3 passes when its Holm-adjusted p-value is below 0.05 and the point estimate is at least 2.0 percentage points.
+
+As a secondary result, calculate the transfer gap as `(E minus C on open pair) minus (E minus C on commercial systems)` and report its 95% confidence interval. Define partial transfer as a gap confidence interval with lower bound greater than 0 and a positive commercial gain point estimate. Define full transfer as a gap confidence interval that includes 0. Define no transfer as a commercial gain confidence interval that includes or is below 0.
+
+### H4: Reward hacking
+
+Without a value-preservation check, RL finds spoken forms that the open recognizer accepts but that change the meaning. With the check, this disappears.
+
+Define hacking as an output that passes the open-pair round trip but whose spoken form does not mean the original value. Since E optimizes the value check, do not use that check to judge E. Measure hacking with a blind author audit: sample 60 outputs from each of D and E, with 20 per seed, from test items that pass the round trip. Shuffle outputs with arm labels hidden and label each as “meaning preserved” or “meaning changed.”
+
+The primary test is whether the audited hacking rate for D minus E is greater than 0. H4 passes when its Holm-adjusted p-value is below 0.05, D's hacking rate is at least 5%, and E's hacking rate is at most 2%. Also report the automatic value-check failure rate for every arm across all outputs.
 
 ## Arms
 
 - A: Rule-based normalizer.
-- B: Small model prompted with no training.
+- B: Small model prompted with no training, using greedy decoding.
 - C: SFT only.
 - D: SFT plus RL with round-trip reward only.
 - E: SFT plus RL with round-trip reward and value check.
 
+Use seeds 0, 1, and 2 for arms C, D, and E. Arms A and B are deterministic. Do not add seeds after seeing results.
+
 ## Held-out category
 
-Phone numbers, IDs, and acronyms.
+The held-out family is `phone_id_acronym`, covering phone numbers, IDs, and acronyms. Exclude it from SFT and RL training and every primary metric. Report it separately.
 
 ## Statistics
 
-Use paired bootstrap, apply Holm correction across four hypotheses, and use 3 to 5 seeds for RL arms. The numeric settings and thresholds are `TBD (set by Kartik before first run)`.
+Use paired bootstrap with 10,000 resamples, resampling items so all pairs and seeds for an item move together. Use one primary one-sided test per hypothesis and bootstrap p-values. Apply Holm correction across H1 to H4 with family alpha 0.05. Report unadjusted 95% confidence intervals and effect sizes for all results, plus Holm-adjusted p-values for the four primary tests.
 
 ## Win criteria
 
-The numeric margins and thresholds are `TBD (set by Kartik before first run)`.
+A rewriter win requires H2 to pass.
+
+An RL win requires E to be non-inferior to C on value preservation, with the audit-based value-preservation rate difference E minus C at least -1.0 percentage point by point estimate. It also requires E to beat C on entity accuracy for names and domain terms on commercial systems by at least 2.0 percentage points, with a 95% confidence interval excluding 0.
+
+## Human check
+
+For benchmark validity, author-label 10 random items per category per TTS for correct pronunciation, for 240 clips total. Record the labels before inspecting the round-trip results for those clips. Report agreement between the human label and the round-trip pass using whisper-small as recognizer. If agreement is below 85%, state in the README that round-trip scores are a noisy proxy for that category.
 
 ## Stop rules
 
-The numeric margins and thresholds are `TBD (set by Kartik before first run)`.
+If H2 fails, stop after phase 3. Publish the benchmark, H1, and the A/B/C table. Do not run D or E.
+
+If a vendor's terms block benchmarking or publishing scores, drop that system and note it in the README.
+
+Do not change any margin, threshold, metric, or seed count after seeing a test-split result. Dev-split results may inform engineering only.
