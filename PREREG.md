@@ -26,9 +26,20 @@ The reference row sends raw written text directly to each TTS, without rewriting
 - A disagreement where the normalizer says pass but the true value differs counts as two errors.
 - Amendment (2026-12-09, before any validation run): verification changed from author hand checks to independent model verification due to time constraints.
 
+## Scoring rules (fixed before validation)
+
+- Numbers and currency: compare amounts numerically (`15,636` equals `15636.00`). Currency must match: a bare `$` means USD; “Canadian dollars,” `CAD`, or `C$` means CAD, and so on.
+- Ordinal items (target ends in `st`, `nd`, `rd`, or `th`): the transcript must be ordinal. `236` for `236th` fails.
+- Dates: an all-numeric date where day and month are both 12 or less and differ is unresolvable and fails. ISO dates and numeric dates with a day over 12 are fine. A missing year fails.
+- Times: 12-hour items need AM/PM in the transcript. A 24-hour item may be rendered in 12-hour form if the value is the same (`19:30` equals `7:30 PM`).
+- Phones: the extension must be present and correct. A missing `+1` on a ten-digit US number is allowed.
+- IDs and acronyms: compare letters and digits only, ignoring case, spaces, hyphens, and dots; `and` equals `&`.
+- Names and domain terms: the transcript must match the `written` form after folding case, punctuation, hyphens, spaces, and diacritics, including `ø` to `o`, `ł` to `l`, `æ` to `ae`, and `ß` to `ss`. `accepted_spoken` is a pronunciation key for TTS and the rewriter, not a transcript target.
+- Validation cases are model-verified by Claude and include expected-fail cases. A case agrees when the scorer's pass/fail matches `expected_pass`; for expected passes in value categories, the parsed value must also equal `proposed_value` under these rules.
+
 ## Metrics
 
-For each TTS `t`, recognizer `r`, and item `i`, score pass as 1 when the normalized transcript matches the item value for `numbers`, `dates_times`, `currency`, and `phone_id_acronym`, or matches an accepted entity form for `names` and `domain_terms`. Otherwise score 0.
+For each TTS `t`, recognizer `r`, and item `i`, score the normalized transcript using the scoring rules above. Numeric and value categories compare against the canonical item value under their category rules. Names and domain terms compare the transcript against the normalized `written` form. Do not use `accepted_spoken` as an ASR transcript target.
 
 The item score is the mean pass score over the evaluated system pairs. The primary metric is the macro average over the five trained categories of their mean item scores. Report the held-out category separately.
 
