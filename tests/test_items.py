@@ -3,6 +3,7 @@ from dataclasses import asdict
 import pytest
 
 from sfbench.items import Item, generate_candidates, generate_rule_candidates
+from sfbench.items.pronunciations import fold_token, item_tokens, lookup_tsv
 
 
 def test_schema_validates_target_span_and_unassigned_split() -> None:
@@ -47,3 +48,12 @@ def test_candidate_sources_and_splits_are_unassigned() -> None:
     assert all(item.split is None and item.reviewed is False for item in items)
     assert all(item.source == "drafted" for item in items if item.category in {"names", "domain_terms"})
     assert all(item.source == "rule" for item in items if item.category not in {"names", "domain_terms"})
+
+
+def test_wikipron_lookup_folds_case_diacritics_and_apostrophes(tmp_path) -> None:
+    source = tmp_path / "test.tsv"
+    source.write_text("Élodie\te l o d i\nO'Shaughnessy\toʊ ʃɔːnəsi\n", encoding="utf-8")
+    assert fold_token("ÉLODIE") == fold_token("elodie")
+    assert lookup_tsv("elodie", source) == ["e l o d i"]
+    assert lookup_tsv("O’Shaughnessy", source) == ["oʊ ʃɔːnəsi"]
+    assert item_tokens("Élodie O’Shaughnessy") == ["Élodie", "O’Shaughnessy"]

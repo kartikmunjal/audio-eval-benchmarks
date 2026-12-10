@@ -1,0 +1,376 @@
+{"item_id": "names-0001", "token": "Aisling", "ipa_variants": ["æ ʃ l ɪ ŋ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "names-0001", "token": "O'Shaughnessy", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0002", "token": "Aoife", "ipa_variants": ["i f ə", "iː f ə"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0002", "token": "Featherstonehaugh", "ipa_variants": ["f ɛ ð ə s t ə ʊ n h ɔː"], "source_tsv": "eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0003", "token": "Caoimhe", "ipa_variants": ["k iː vʲ ə", "k iː"], "source_tsv": "gle_latn_broad.tsv", "section": "gle", "tier": "verified"}
+{"item_id": "names-0003", "token": "Szczęsny", "ipa_variants": ["ʂ t͡ʂ ɛ n s n ɘ", "ʂ t͡ʂ ɛ w̃ s n ɘ"], "source_tsv": "pol_latn_broad.tsv", "section": "pol", "tier": "verified"}
+{"item_id": "names-0004", "token": "Niamh", "ipa_variants": ["nʲ i ə vˠ", "n̠ʲ i ə w"], "source_tsv": "gle_latn_broad.tsv", "section": "gle", "tier": "verified"}
+{"item_id": "names-0004", "token": "Tchaikovsky", "ipa_variants": ["t͡ʃ a ɪ k ɑ f s k i"], "source_tsv": "eng_latn_us_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0005", "token": "Siobhan", "ipa_variants": ["ʃ ə v ɔː n"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0005", "token": "Ndlovu", "ipa_variants": ["n ɮ oː v u"], "source_tsv": "zul_latn_broad.tsv", "section": "zul", "tier": "verified"}
+{"item_id": "names-0006", "token": "Saoirse", "ipa_variants": ["s ɝ ʃ ə", "s ɪ ɚ ʃ ə", "s ɜː ɹ ʃ ə", "s ɜː ʃ ə", "s ɪ ə ɹ ʃ ə", "s ɪ ə ʃ ə"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "names-0006", "token": "Mbeki", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0007", "token": "Xochitl", "ipa_variants": ["s o t͡ʃ i t l", "ʃ o t͡ʃ i t l"], "source_tsv": "spa_latn_ca_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "names-0007", "token": "Xochitl", "ipa_variants": ["s o t͡ʃ i t l", "ʃ o t͡ʃ i t l"], "source_tsv": "spa_latn_la_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "names-0007", "token": "Dubois", "ipa_variants": ["d u b w ɑ", "d u b ɔ ɪ z", "d uː b w ɑ", "d uː b ɔ ɪ z"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0008", "token": "Joaquin", "ipa_variants": ["h w ɑ k iː n", "w ɑ k iː n"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "names-0008", "token": "Desai", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0009", "token": "Nguyen", "ipa_variants": ["n u j ɛ n", "n uː j ə n", "n w ɪ n", "w ɪ n"], "source_tsv": "eng_latn_us_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "names-0009", "token": "Srinivasan", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0010", "token": "Thuy", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0010", "token": "Nguyễn", "ipa_variants": ["n u j ɛ n", "n uː j ə n", "n w ɪ n", "w ɪ n"], "source_tsv": "eng_latn_us_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "names-0011", "token": "Søren", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0011", "token": "Müller", "ipa_variants": ["m ʊ l ɚ", "m ʌ l ɚ", "m ʊ l ə", "m ʌ l ə"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "names-0012", "token": "Björn", "ipa_variants": ["b j œ ʁ n"], "source_tsv": "deu_latn_broad.tsv", "section": "deu", "tier": "verified"}
+{"item_id": "names-0012", "token": "Björn", "ipa_variants": ["b j øː r n"], "source_tsv": "swe_latn_broad.tsv", "section": "swe", "tier": "verified"}
+{"item_id": "names-0012", "token": "Kowalczyk", "ipa_variants": ["k ɔ v a l t͡ʂ ɘ k"], "source_tsv": "pol_latn_broad.tsv", "section": "pol", "tier": "verified"}
+{"item_id": "names-0013", "token": "Łukasz", "ipa_variants": ["w u k a ʂ"], "source_tsv": "pol_latn_broad.tsv", "section": "pol", "tier": "unverified"}
+{"item_id": "names-0013", "token": "Khabibulin", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0014", "token": "Michał", "ipa_variants": ["m i x a w"], "source_tsv": "pol_latn_broad.tsv", "section": "pol", "tier": "verified"}
+{"item_id": "names-0014", "token": "Dvořák", "ipa_variants": ["d v ɔ ɹ æ k", "d v ɔ ɹ ʒ æ k", "d v ɔ ɹ ʒ ɑ k", "d v ɔː ʒ æ k", "d v ɔː ʒ ɑː k", "d ə v ɔ ɹ æ k"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0015", "token": "Zbigniew", "ipa_variants": ["z b i ɡ ɲ ɛ f"], "source_tsv": "pol_latn_broad.tsv", "section": "pol", "tier": "verified"}
+{"item_id": "names-0015", "token": "Wojciechowski", "ipa_variants": ["v ɔ j t͡ɕ ɛ x ɔ f s k i"], "source_tsv": "pol_latn_broad.tsv", "section": "pol", "tier": "verified"}
+{"item_id": "names-0016", "token": "Iñaki", "ipa_variants": ["i ɲ a k i"], "source_tsv": "eus_latn_broad.tsv", "section": "eus", "tier": "verified"}
+{"item_id": "names-0016", "token": "Iñaki", "ipa_variants": ["i ɲ a k i"], "source_tsv": "spa_latn_ca_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "names-0016", "token": "Iñaki", "ipa_variants": ["i ɲ a k i"], "source_tsv": "spa_latn_la_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "names-0016", "token": "Iñaki", "ipa_variants": ["ì n ã̀ k í"], "source_tsv": "yor_latn_broad.tsv", "section": "yor", "tier": "verified"}
+{"item_id": "names-0016", "token": "Yamamoto", "ipa_variants": ["j a m a m ɔ t o"], "source_tsv": "fra_latn_broad.tsv", "section": "fra", "tier": "verified"}
+{"item_id": "names-0017", "token": "Aitor", "ipa_variants": ["a i̯ t o r"], "source_tsv": "eus_latn_broad.tsv", "section": "eus", "tier": "verified"}
+{"item_id": "names-0017", "token": "Aitor", "ipa_variants": ["a i t o ɾ"], "source_tsv": "spa_latn_ca_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "names-0017", "token": "Aitor", "ipa_variants": ["a i t o ɾ"], "source_tsv": "spa_latn_la_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "names-0017", "token": "Fitzgerald", "ipa_variants": ["f ɪ t s d͡ʒ ɛ ɹ ə l d"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0018", "token": "María", "ipa_variants": ["m ə ɹ a ɪ ə", "m ə ɹ iː ə", "m ɑ ɹ i ə", "m ɛ ɚ i ə"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0018", "token": "Castañeda", "ipa_variants": ["k a s t a ɲ e d a"], "source_tsv": "spa_latn_ca_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "names-0018", "token": "Castañeda", "ipa_variants": ["k a s t a ɲ e d a"], "source_tsv": "spa_latn_la_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "names-0019", "token": "José", "ipa_variants": ["d ʒ oː s", "d ʒ ə ʊ z", "h o ʊ z e ɪ", "h ə ʊ z e ɪ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0019", "token": "Cholmondeley", "ipa_variants": ["t ʃ ʌ m l i"], "source_tsv": "eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0020", "token": "Róisín", "ipa_variants": ["ɾˠ oː ʃ iː nʲ", "ɾˠ ɔː ʃ iː nʲ"], "source_tsv": "gle_latn_broad.tsv", "section": "gle", "tier": "unverified"}
+{"item_id": "names-0020", "token": "Papadopoulos", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0021", "token": "Chimamanda", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0021", "token": "Schwarzenegger", "ipa_variants": ["ʃ w ɔː ɹ t s ə n ɛ ɡ ə", "ʃ w ɔː ɹ t s ə n ɛ ɡ ɚ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "names-0022", "token": "Ngozi", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0022", "token": "Björk", "ipa_variants": ["b j ɜ ɹ k", "p j ɜ ɹ k", "b j ɜː k", "p j ɜː k"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "names-0023", "token": "Kwame", "ipa_variants": ["k w ɑː m e ɪ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "names-0023", "token": "Oluwole", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0024", "token": "Thabo", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0024", "token": "Hernández", "ipa_variants": ["e ɾ n a n d e θ"], "source_tsv": "spa_latn_ca_broad.tsv", "section": "spa", "tier": "unverified"}
+{"item_id": "names-0024", "token": "Hernández", "ipa_variants": ["e ɾ n a n d e s"], "source_tsv": "spa_latn_la_broad.tsv", "section": "spa", "tier": "unverified"}
+{"item_id": "names-0025", "token": "Zanele", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0025", "token": "Mbatha", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0026", "token": "Priyanka", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0026", "token": "Qureshi", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0027", "token": "Sanjay", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0027", "token": "Kwiatkowski", "ipa_variants": ["k w a ɪ ə t k a ʊ s k i"], "source_tsv": "eng_latn_us_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "names-0028", "token": "Aarav", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0028", "token": "García", "ipa_variants": ["ɡ ɑ ɹ s iː ə", "ɡ ɑː s iː ə"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "names-0029", "token": "Mei", "ipa_variants": ["m e ɪ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "names-0029", "token": "O'Connell", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0030", "token": "Xiaoming", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0030", "token": "Rachmaninoff", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0032", "token": "Xochitl", "ipa_variants": ["s o t͡ʃ i t l", "ʃ o t͡ʃ i t l"], "source_tsv": "spa_latn_ca_broad.tsv", "section": "spa", "tier": "unverified"}
+{"item_id": "names-0032", "token": "Xochitl", "ipa_variants": ["s o t͡ʃ i t l", "ʃ o t͡ʃ i t l"], "source_tsv": "spa_latn_la_broad.tsv", "section": "spa", "tier": "unverified"}
+{"item_id": "names-0032", "token": "Mbatha", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0034", "token": "Nguyen", "ipa_variants": ["n u j ɛ n", "n uː j ə n", "n w ɪ n", "w ɪ n"], "source_tsv": "eng_latn_us_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0034", "token": "Kwiatkowski", "ipa_variants": ["k w a ɪ ə t k a ʊ s k i"], "source_tsv": "eng_latn_us_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0038", "token": "Łukasz", "ipa_variants": ["w u k a ʂ"], "source_tsv": "pol_latn_broad.tsv", "section": "pol", "tier": "unverified"}
+{"item_id": "names-0038", "token": "O'Shaughnessy", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0039", "token": "Michał", "ipa_variants": ["m i x a w"], "source_tsv": "pol_latn_broad.tsv", "section": "pol", "tier": "verified"}
+{"item_id": "names-0039", "token": "Featherstonehaugh", "ipa_variants": ["f ɛ ð ə s t ə ʊ n h ɔː"], "source_tsv": "eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0040", "token": "Zbigniew", "ipa_variants": ["z b i ɡ ɲ ɛ f"], "source_tsv": "pol_latn_broad.tsv", "section": "pol", "tier": "verified"}
+{"item_id": "names-0040", "token": "Szczęsny", "ipa_variants": ["ʂ t͡ʂ ɛ n s n ɘ", "ʂ t͡ʂ ɛ w̃ s n ɘ"], "source_tsv": "pol_latn_broad.tsv", "section": "pol", "tier": "verified"}
+{"item_id": "names-0041", "token": "Iñaki", "ipa_variants": ["i ɲ a k i"], "source_tsv": "eus_latn_broad.tsv", "section": "eus", "tier": "verified"}
+{"item_id": "names-0041", "token": "Iñaki", "ipa_variants": ["i ɲ a k i"], "source_tsv": "spa_latn_ca_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "names-0041", "token": "Iñaki", "ipa_variants": ["i ɲ a k i"], "source_tsv": "spa_latn_la_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "names-0041", "token": "Iñaki", "ipa_variants": ["ì n ã̀ k í"], "source_tsv": "yor_latn_broad.tsv", "section": "yor", "tier": "verified"}
+{"item_id": "names-0041", "token": "Tchaikovsky", "ipa_variants": ["t͡ʃ a ɪ k ɑ f s k i"], "source_tsv": "eng_latn_us_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0042", "token": "Aitor", "ipa_variants": ["a i̯ t o r"], "source_tsv": "eus_latn_broad.tsv", "section": "eus", "tier": "verified"}
+{"item_id": "names-0042", "token": "Aitor", "ipa_variants": ["a i t o ɾ"], "source_tsv": "spa_latn_ca_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "names-0042", "token": "Aitor", "ipa_variants": ["a i t o ɾ"], "source_tsv": "spa_latn_la_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "names-0042", "token": "Ndlovu", "ipa_variants": ["n ɮ oː v u"], "source_tsv": "zul_latn_broad.tsv", "section": "zul", "tier": "verified"}
+{"item_id": "names-0044", "token": "José", "ipa_variants": ["d ʒ oː s", "d ʒ ə ʊ z", "h o ʊ z e ɪ", "h ə ʊ z e ɪ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0044", "token": "Dubois", "ipa_variants": ["d u b w ɑ", "d u b ɔ ɪ z", "d uː b w ɑ", "d uː b ɔ ɪ z"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0046", "token": "Chimamanda", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0046", "token": "Srinivasan", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0047", "token": "Ngozi", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0047", "token": "Nguyễn", "ipa_variants": ["n u j ɛ n", "n uː j ə n", "n w ɪ n", "w ɪ n"], "source_tsv": "eng_latn_us_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "names-0049", "token": "Thabo", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0049", "token": "Kowalczyk", "ipa_variants": ["k ɔ v a l t͡ʂ ɘ k"], "source_tsv": "pol_latn_broad.tsv", "section": "pol", "tier": "unverified"}
+{"item_id": "names-0050", "token": "Zanele", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0050", "token": "Khabibulin", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0051", "token": "Priyanka", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0051", "token": "Dvořák", "ipa_variants": ["d v ɔ ɹ æ k", "d v ɔ ɹ ʒ æ k", "d v ɔ ɹ ʒ ɑ k", "d v ɔː ʒ æ k", "d v ɔː ʒ ɑː k", "d ə v ɔ ɹ æ k"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "names-0052", "token": "Sanjay", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0052", "token": "Wojciechowski", "ipa_variants": ["v ɔ j t͡ɕ ɛ x ɔ f s k i"], "source_tsv": "pol_latn_broad.tsv", "section": "pol", "tier": "unverified"}
+{"item_id": "names-0055", "token": "Xiaoming", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0055", "token": "Castañeda", "ipa_variants": ["k a s t a ɲ e d a"], "source_tsv": "spa_latn_ca_broad.tsv", "section": "spa", "tier": "unverified"}
+{"item_id": "names-0055", "token": "Castañeda", "ipa_variants": ["k a s t a ɲ e d a"], "source_tsv": "spa_latn_la_broad.tsv", "section": "spa", "tier": "unverified"}
+{"item_id": "names-0056", "token": "Aisling", "ipa_variants": ["æ ʃ l ɪ ŋ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0056", "token": "Cholmondeley", "ipa_variants": ["t ʃ ʌ m l i"], "source_tsv": "eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0057", "token": "Aoife", "ipa_variants": ["i f ə", "iː f ə"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "names-0057", "token": "Papadopoulos", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0058", "token": "Caoimhe", "ipa_variants": ["k iː vʲ ə", "k iː"], "source_tsv": "gle_latn_broad.tsv", "section": "gle", "tier": "verified"}
+{"item_id": "names-0058", "token": "Schwarzenegger", "ipa_variants": ["ʃ w ɔː ɹ t s ə n ɛ ɡ ə", "ʃ w ɔː ɹ t s ə n ɛ ɡ ɚ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0059", "token": "Niamh", "ipa_variants": ["nʲ i ə vˠ", "n̠ʲ i ə w"], "source_tsv": "gle_latn_broad.tsv", "section": "gle", "tier": "verified"}
+{"item_id": "names-0059", "token": "Björk", "ipa_variants": ["b j ɜ ɹ k", "p j ɜ ɹ k", "b j ɜː k", "p j ɜː k"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0060", "token": "Siobhan", "ipa_variants": ["ʃ ə v ɔː n"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "names-0060", "token": "Oluwole", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0061", "token": "Xiaomi", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0062", "token": "Huawei", "ipa_variants": ["h w ɑː w e ɪ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0063", "token": "ASML", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0064", "token": "Aesop", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0065", "token": "Bvlgari", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0066", "token": "Hyundai", "ipa_variants": ["h a ɪ uː n d a ɪ", "h i uː n d a ɪ", "h i ʌ n d e ɪ", "h j ʌ n d a ɪ", "h j ʌ n d e ɪ", "h ʌ n d a ɪ", "h ʌ n d e ɪ", "h a ɪ ʊ n d a ɪ", "h a ɪ ʌ n d a ɪ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0067", "token": "Škoda", "ipa_variants": ["s k ɔ d a"], "source_tsv": "pol_latn_broad.tsv", "section": "pol", "tier": "verified"}
+{"item_id": "names-0068", "token": "NVIDIA", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0069", "token": "Søstrene", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0069", "token": "Grene", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0070", "token": "L'Occitane", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0071", "token": "Hermès", "ipa_variants": ["h ɝ m iː z"], "source_tsv": "eng_latn_us_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0072", "token": "Häagen", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0072", "token": "Dazs", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0073", "token": "Zoho", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0074", "token": "Xero", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0075", "token": "Atlassian", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0077", "token": "Capgemini", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0078", "token": "Accenture", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0079", "token": "PwC", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0080", "token": "Deloitte", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0081", "token": "Kering", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0082", "token": "A", "ipa_variants": ["e ɪ̯", "eː", "æ ɪ", "e ɪ", "æ", "ɑː", "ə", "ʌ", "ɑ", "ɔ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "names-0082", "token": "P", "ipa_variants": ["pʰ iː", "p", "p iː"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "names-0082", "token": "Møller", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0083", "token": "Moët", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0083", "token": "Hennessy", "ipa_variants": ["h ɛ n ə s i"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "names-0084", "token": "Stellantis", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0085", "token": "AstraZeneca", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0086", "token": "Novo", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0086", "token": "Nordisk", "ipa_variants": ["n o r d i s k"], "source_tsv": "dan_latn_broad.tsv", "section": "dan", "tier": "unverified"}
+{"item_id": "names-0087", "token": "Sanofi", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0088", "token": "Boehringer", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0088", "token": "Ingelheim", "ipa_variants": ["ɪ ŋ ə l h a ɪ̯ m"], "source_tsv": "deu_latn_broad.tsv", "section": "deu", "tier": "unverified"}
+{"item_id": "names-0089", "token": "Kärcher", "ipa_variants": ["k a ʁ ʃ ɛ ʁ"], "source_tsv": "fra_latn_broad.tsv", "section": "fra", "tier": "verified"}
+{"item_id": "names-0089", "token": "Kärcher", "ipa_variants": ["k a ɾ t͡ʃ e ɾ"], "source_tsv": "spa_latn_ca_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "names-0089", "token": "Kärcher", "ipa_variants": ["k a ɾ t͡ʃ e ɾ"], "source_tsv": "spa_latn_la_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "names-0090", "token": "Miele", "ipa_variants": ["m j ɛ l ɛ", "m j ɛ l ɛ w̃"], "source_tsv": "pol_latn_broad.tsv", "section": "pol", "tier": "verified"}
+{"item_id": "names-0091", "token": "Fjällräven", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0092", "token": "Klarna", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0093", "token": "Adyen", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0094", "token": "N", "ipa_variants": ["ɛ n", "n"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0096", "token": "Revolut", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0099", "token": "Figma", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0101", "token": "OpenAI", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0102", "token": "Anthropic", "ipa_variants": ["æ n θ ɹ ɑ p ɪ k", "æ n θ ɹ ɒ p ɪ k"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0103", "token": "Mistral", "ipa_variants": ["m ɪ s t ɹ ɑː l"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0103", "token": "AI", "ipa_variants": ["e ɪ̯ a ɪ̯", "a ɪ", "ɑ i"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0104", "token": "Cohere", "ipa_variants": ["k o ʊ h ɪ ɚ", "k ə ʊ h ɪ ə"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0107", "token": "NetEase", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0108", "token": "Baillie", "ipa_variants": ["b e ɪ l i"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "names-0108", "token": "Gifford", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0109", "token": "Schroders", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0111", "token": "JPMorganChase", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0112", "token": "Goldman", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0112", "token": "Sachs", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0113", "token": "Berkshire", "ipa_variants": ["b ɜ ɹ k ʃ ɚ", "b ɑː k ʃ ə"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0113", "token": "Hathaway", "ipa_variants": ["h æ θ ə w e ɪ"], "source_tsv": "eng_latn_us_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0114", "token": "LVMH", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0115", "token": "Kering", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0115", "token": "Eyewear", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0116", "token": "A", "ipa_variants": ["e ɪ̯", "eː", "æ ɪ", "e ɪ", "æ", "ɑː", "ə", "ʌ", "ɑ", "ɔ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0116", "token": "P", "ipa_variants": ["pʰ iː", "p", "p iː"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0116", "token": "C", "ipa_variants": ["k", "k s", "s", "s iː", "t ʃ", "ʃ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0119", "token": "Rivian", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "names-0120", "token": "Lucid", "ipa_variants": ["l j uː s ɪ d", "l uː s ɪ d"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "names-0120", "token": "Motors", "ipa_variants": ["m o ʊ t ɚ z"], "source_tsv": "eng_latn_us_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0001", "token": "acetaminophen", "ipa_variants": ["ə s i t ə m ɪ n ə f ə n"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0002", "token": "quetiapine", "ipa_variants": ["k w ɪ t a ɪ ə p i n"], "source_tsv": "eng_latn_us_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0003", "token": "clopidogrel", "ipa_variants": ["k l o ʊ p ɪ d ə ɡ ɹ ɛ l", "k l ə p ɪ d ə ɡ ɹ ɛ l", "k l ə ʊ p ɪ d ə ɡ ɹ ɛ l"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0004", "token": "hydroxychloroquine", "ipa_variants": ["h a ɪ d ɹ ɑ k s i k l ɔ ɹ ə k w i n", "h a ɪ d ɹ ɑ k s i k l ɔ ɹ ə k w ɪ n", "h ʌ ɪ d ɹ ɒ k s ɪ k l ɔː ɹ ə k w iː n", "h ʌ ɪ d ɹ ɒ k s ɪ k l ɔː ɹ ə k w ɪ n", "h ʌ ɪ d ɹ ɒ k s ɪ k l ɔː ɹ ə ʊ k w iː n", "h ʌ ɪ d ɹ ɒ k s ɪ k l ɔː ɹ ə ʊ k w ɪ n"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0005", "token": "dexamethasone", "ipa_variants": ["d ɛ k s ə m ɛ θ ə s o ʊ n", "d ɛ k s ə m ɛ θ ə z o ʊ n", "d ɛ k s ə m ɛ θ ə s ə ʊ n", "d ɛ k s ə m ɛ θ ə z ə ʊ n"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0006", "token": "levothyroxine", "ipa_variants": ["l i v o ʊ θ a ɪ ɹ ɑ k s i n", "l i v o ʊ θ a ɪ ɹ ɑ k s ɪ n"], "source_tsv": "eng_latn_us_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0007", "token": "apixaban", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0008", "token": "empagliflozin", "ipa_variants": ["ɛ m p ə ɡ l ə f l o ʊ z ɪ n"], "source_tsv": "eng_latn_us_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0009", "token": "semaglutide", "ipa_variants": ["s ɛ m ə ɡ l u t a ɪ d", "s ɛ m ə ɡ l uː t a ɪ d"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0010", "token": "tirzepatide", "ipa_variants": ["t ɚ z ɛ p ə t a ɪ d", "t ə z ɛ p ə t a ɪ d"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0011", "token": "omalizumab", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0012", "token": "ustekinumab", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0013", "token": "azithromycin", "ipa_variants": ["ə z ɪ θ ɹ o ʊ m a ɪ s n̩"], "source_tsv": "eng_latn_us_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0014", "token": "ceftriaxone", "ipa_variants": ["s ɛ f t ɹ a ɪ æ k s o ʊ n"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0016", "token": "otorhinolaryngology", "ipa_variants": ["ɑ t o ɹ a ɪ n o l æ ɹ ɪ ŋ ɡ ɑ l ə d͡ʒ i", "ɒ t ə ʊ ɹ a ɪ n ə ʊ l æ ɹ ɪ ŋ ɡ ɒ l ə d͡ʒ i"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0017", "token": "sphygmomanometer", "ipa_variants": ["s f ɪ ɡ m o ʊ m ə n ɑ m ɪ t ɚ", "s f ɪ ɡ m ə ʊ m ə n ɒ m ɪ t ə"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0019", "token": "angiotensinogen", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0021", "token": "glomerulonephritis", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0022", "token": "rhabdomyolysis", "ipa_variants": ["ɹ æ b d o ʊ m a ɪ ɑ l ə s ɪ s", "ɹ æ b d ə m ʌ ɪ ɒ l ɪ s ɪ s", "ɹ æ b d ə ʊ m ʌ ɪ ɒ l ɪ s ɪ s"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0023", "token": "achalasia", "ipa_variants": ["e ɪ k ə l e ɪ z i ə"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0024", "token": "erythropoietin", "ipa_variants": ["ɪ ɹ ɪ θ ɹ ə p ɔ ɪ ɪ t ɪ n"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0025", "token": "bradyarrhythmia", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0026", "token": "cholecystectomy", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0027", "token": "esophagogastroduodenoscopy", "ipa_variants": ["ɪ s ɑ f ə ɡ o ʊ ɡ æ s t ɹ o ʊ d u o ʊ d ə n ɑ s k ə p i"], "source_tsv": "eng_latn_us_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0029", "token": "doxycycline", "ipa_variants": ["d a k s i s a ɪː k l i n", "d a k s i s ə ɪː k l i n", "d ɒ k s ɪ s ʌ ɪ k l iː n"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0030", "token": "lamotrigine", "ipa_variants": ["l ə m ɑ t ɹ ɪ d͡ʒ i n"], "source_tsv": "eng_latn_us_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0031", "token": "buprenorphine", "ipa_variants": ["b j u p ɹ ə n ɔ ɹ f i n"], "source_tsv": "eng_latn_us_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0032", "token": "duloxetine", "ipa_variants": ["d uː l ɑ k s ə t iː n"], "source_tsv": "eng_latn_us_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0033", "token": "res", "ipa_variants": ["ɹ e ɪ z", "ɹ ɛ z"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0033", "token": "judicata", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0034", "token": "voir", "ipa_variants": ["v w a ʁ"], "source_tsv": "fra_latn_broad.tsv", "section": "fra", "tier": "verified"}
+{"item_id": "domain_terms-0034", "token": "dire", "ipa_variants": ["d a ɪ̯ ə", "d a ɪ̯ ɚ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0035", "token": "habeas", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0035", "token": "corpus", "ipa_variants": ["k ɔ ɹ p ə s", "k ɔː p ə s"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0036", "token": "certiorari", "ipa_variants": ["s ɝ ʃ ə ɹ ɑ ɹ i", "s ɝ ʃ ə ɹ ɛ ə ɹ a ɪ", "s ɝ ʃ ə ɹ ɛ ə ɹ i", "s ɜː ʃ ə ɹ ɑː ɹ i", "s ɜː ʃ ə ɹ ɛ ə ɹ a ɪ", "s ɜː ʃ ə ɹ ɛ ə ɹ i"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0037", "token": "amicus", "ipa_variants": ["æ m ɪ k ə s", "ə m i k ə s"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0037", "token": "curiae", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0038", "token": "mens", "ipa_variants": ["m ɛ n s"], "source_tsv": "dan_latn_broad.tsv", "section": "dan", "tier": "verified"}
+{"item_id": "domain_terms-0038", "token": "mens", "ipa_variants": ["m ɑ̃"], "source_tsv": "fra_latn_broad.tsv", "section": "fra", "tier": "verified"}
+{"item_id": "domain_terms-0038", "token": "mens", "ipa_variants": ["m eː n s", "m ɛ nː s"], "source_tsv": "swe_latn_broad.tsv", "section": "swe", "tier": "verified"}
+{"item_id": "domain_terms-0038", "token": "rea", "ipa_variants": ["ɹ e ɪ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0039", "token": "stare", "ipa_variants": ["s t a ɹ e ɪ", "s t ə ɹ e ɪ", "s t ɛ ə", "s t ɛ ɚ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0039", "token": "decisis", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0040", "token": "nolo", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0040", "token": "contendere", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0041", "token": "ex", "ipa_variants": ["ɛ k s"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0041", "token": "parte", "ipa_variants": ["p a ʁ t"], "source_tsv": "fra_latn_broad.tsv", "section": "fra", "tier": "verified"}
+{"item_id": "domain_terms-0041", "token": "parte", "ipa_variants": ["p a r t ɛ"], "source_tsv": "pol_latn_broad.tsv", "section": "pol", "tier": "verified"}
+{"item_id": "domain_terms-0041", "token": "parte", "ipa_variants": ["p a ɾ t e"], "source_tsv": "spa_latn_ca_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "domain_terms-0041", "token": "parte", "ipa_variants": ["p a ɾ t e"], "source_tsv": "spa_latn_la_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "domain_terms-0042", "token": "ultra", "ipa_variants": ["ʌ l t ɹ ə"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0042", "token": "vires", "ipa_variants": ["v i ʁ"], "source_tsv": "fra_latn_broad.tsv", "section": "fra", "tier": "verified"}
+{"item_id": "domain_terms-0042", "token": "vires", "ipa_variants": ["b i ɾ e s"], "source_tsv": "spa_latn_ca_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "domain_terms-0042", "token": "vires", "ipa_variants": ["b i ɾ e s"], "source_tsv": "spa_latn_la_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "domain_terms-0043", "token": "force", "ipa_variants": ["f o ɹ s", "f ɔ ə s", "f ɔː s"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0043", "token": "majeure", "ipa_variants": ["m a ʒ œ ʁ"], "source_tsv": "fra_latn_broad.tsv", "section": "fra", "tier": "verified"}
+{"item_id": "domain_terms-0044", "token": "subpoena", "ipa_variants": ["s ə p i n ə", "s ə b p iː n ə", "s ə p iː n ə"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0044", "token": "duces", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0044", "token": "tecum", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0046", "token": "de", "ipa_variants": ["d ɛ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0046", "token": "minimis", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0047", "token": "sui", "ipa_variants": ["s w e ɪ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0047", "token": "generis", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0048", "token": "pro", "ipa_variants": ["p ɹ o ʊ", "p ɹ ə ʊ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0048", "token": "hac", "ipa_variants": ["x a t͡ɕ"], "source_tsv": "pol_latn_broad.tsv", "section": "pol", "tier": "verified"}
+{"item_id": "domain_terms-0048", "token": "vice", "ipa_variants": ["v a ɪ s"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0049", "token": "inter", "ipa_variants": ["ɪ n t ɚ", "ɪ n t ɜː"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0049", "token": "alia", "ipa_variants": ["a l j a"], "source_tsv": "spa_latn_ca_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "domain_terms-0049", "token": "alia", "ipa_variants": ["a l j a"], "source_tsv": "spa_latn_la_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "domain_terms-0050", "token": "per", "ipa_variants": ["p ɝ", "p ɜː"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0050", "token": "curiam", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0051", "token": "quantum", "ipa_variants": ["k w ɑ n t ə m", "k w ɒ n t ə m"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0051", "token": "meruit", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0052", "token": "caveat", "ipa_variants": ["k æ v i ɑ t", "k ɑ v i ɑ t", "k æ v ɪ æ t"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0052", "token": "emptor", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0053", "token": "estoppel", "ipa_variants": ["ɛ s t ɔ p ɛ l"], "source_tsv": "fra_latn_broad.tsv", "section": "fra", "tier": "verified"}
+{"item_id": "domain_terms-0055", "token": "fiduciary", "ipa_variants": ["f ə d uː ʃ i e ɹ i", "f ɪ d j uː ʃ i ə ɹ i"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0055", "token": "duty", "ipa_variants": ["d u t i", "d u ɾ i", "d j uː t i", "d͡ʒ uː t i"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0059", "token": "res", "ipa_variants": ["ɹ e ɪ z", "ɹ ɛ z"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0059", "token": "ipsa", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0059", "token": "loquitur", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0060", "token": "lis", "ipa_variants": ["l iː s"], "source_tsv": "deu_latn_broad.tsv", "section": "deu", "tier": "unverified"}
+{"item_id": "domain_terms-0060", "token": "lis", "ipa_variants": ["l i", "l i s"], "source_tsv": "fra_latn_broad.tsv", "section": "fra", "tier": "unverified"}
+{"item_id": "domain_terms-0060", "token": "lis", "ipa_variants": ["l i s"], "source_tsv": "pol_latn_broad.tsv", "section": "pol", "tier": "unverified"}
+{"item_id": "domain_terms-0060", "token": "lis", "ipa_variants": ["l i s"], "source_tsv": "spa_latn_ca_broad.tsv", "section": "spa", "tier": "unverified"}
+{"item_id": "domain_terms-0060", "token": "lis", "ipa_variants": ["l i s"], "source_tsv": "spa_latn_la_broad.tsv", "section": "spa", "tier": "unverified"}
+{"item_id": "domain_terms-0060", "token": "pendens", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0061", "token": "EBITDA", "ipa_variants": ["iː b ɪ t d ɑː", "ə b ɪ t d ɑː", "ɛ b ɪ t d ɑː"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0062", "token": "SOFR", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0063", "token": "CAGR", "ipa_variants": ["k æ ɡ ɚ"], "source_tsv": "eng_latn_us_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0064", "token": "contango", "ipa_variants": ["k ə n t æ ŋ ɡ o ʊ̯"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0065", "token": "backwardation", "ipa_variants": ["b æ k w ə d e ɪ ʃ n", "b æ k w ə d e ɪ ʃ ə n", "b æ k w ə d e ɪ ʃ n̩"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0066", "token": "securitization", "ipa_variants": ["s ɪ k j ʊ ə ɹ ɪ t ʌ ɪ z e ɪ ʃ ə n"], "source_tsv": "eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0067", "token": "amortization", "ipa_variants": ["æ m ɚ t ə z e ɪ ʃ ə n", "ə m ɔ ɹ t ə z e ɪ ʃ ə n", "ə m ɔː t a ɪ z e ɪ ʃ ə n", "ə m ɔː t ə z e ɪ ʃ ə n"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0068", "token": "accretion", "ipa_variants": ["ə k ɹ i ʃ ə n", "ə k ɹ iː ʃ n̩"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0069", "token": "convexity", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0070", "token": "duration", "ipa_variants": ["d j ə ɹ e ɪ ʃ ə n", "d ə ɹ e ɪ ʃ ə n", "d j ʊ ɹ e ɪ ʃ ə n", "d ʒ ʊ ɹ e ɪ ʃ ə n"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0070", "token": "risk", "ipa_variants": ["ɹ ɪ s k"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0072", "token": "yield", "ipa_variants": ["j iː l d"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0072", "token": "curve", "ipa_variants": ["k ɚ v", "k ɜː v"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0072", "token": "inversion", "ipa_variants": ["ɪ n v ɚ ʒ ə n", "ɪ n v ɜː ʃ ə n"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0073", "token": "LIBOR", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0074", "token": "SOFR", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0074", "token": "swap", "ipa_variants": ["s w ɑ p", "s w ɒ p"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0074", "token": "spread", "ipa_variants": ["s p ɹ i d", "s p ɹ ɛ d", "s p ɹ iː d"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0076", "token": "convertible", "ipa_variants": ["k ə n v ɝ t ɪ b l̩", "k ə n v ɜː t ɪ b l̩"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0076", "token": "debenture", "ipa_variants": ["d ɪ b ɛ n t j ʊ ə", "d ɪ b ɛ n t ʃ ə"], "source_tsv": "eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0077", "token": "goodwill", "ipa_variants": ["ɡ ʊ d w ɪ l"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0077", "token": "impairment", "ipa_variants": ["ɪ m p ɛ ɹ m ə n t", "ɪ m p ɛ ə m ə n t"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0078", "token": "deferred", "ipa_variants": ["d ɪ f ɝ d", "d ɪ f ɜː d"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0078", "token": "tax", "ipa_variants": ["t æ k s"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0078", "token": "asset", "ipa_variants": ["æ s ə t", "æ s ɛ t"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0079", "token": "diluted", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0079", "token": "earnings", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0079", "token": "per", "ipa_variants": ["p ɝ", "p ɜː"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0079", "token": "share", "ipa_variants": ["ʃ ɛ ɚ", "ʃ ɛ ə"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0082", "token": "weighted", "ipa_variants": ["w e ɪ t ɪ d"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0082", "token": "average", "ipa_variants": ["æ v ɚ ɪ d͡ʒ", "æ v ɹ ɪ d͡ʒ", "æ v ə ɹ ɪ d͡ʒ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0082", "token": "cost", "ipa_variants": ["k ɑ s t", "k ɔ s t", "k ɒ s t"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0082", "token": "of", "ipa_variants": ["ə", "ə v", "ʌ v", "ɒ v"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0082", "token": "capital", "ipa_variants": ["k æ p ɪ t ə l"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0084", "token": "price", "ipa_variants": ["p ɹ a ɪ s", "p ɹ a ɪ̯ s", "p ɹ aː s"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0084", "token": "to", "ipa_variants": ["t o ʊ", "t iː", "t u", "t uː", "t ə", "t ɪ", "t ɪ v", "t ʊ", "t ə ʊ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0084", "token": "book", "ipa_variants": ["b ʊ k"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0084", "token": "ratio", "ipa_variants": ["ɹ e ɪ ʃ i o ʊ", "ɹ e ɪ ʃ o ʊ", "ɹ e ɪ s i ə ʊ", "ɹ e ɪ ʃ i ə ʊ", "ɹ e ɪ ʃ ə ʊ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0088", "token": "carry", "ipa_variants": ["k e ɹ i", "k æ ɹ i", "k ɛ ɹ i"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0088", "token": "trade", "ipa_variants": ["t ɹ e ɪ d"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0090", "token": "clawback", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0090", "token": "provision", "ipa_variants": ["p ɹ ə v ɪ ʒ ə n"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0091", "token": "liquidity", "ipa_variants": ["l ɪ k w ɪ d ə t i"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0091", "token": "coverage", "ipa_variants": ["k ʌ v ə ɹ ɪ d ʒ", "k ʌ v ɹ ɪ d ʒ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0091", "token": "ratio", "ipa_variants": ["ɹ e ɪ ʃ i o ʊ", "ɹ e ɪ ʃ o ʊ", "ɹ e ɪ s i ə ʊ", "ɹ e ɪ ʃ i ə ʊ", "ɹ e ɪ ʃ ə ʊ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0092", "token": "repo", "ipa_variants": ["ɹ iː p o ʊ", "ɹ ɛ p o ʊ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0092", "token": "haircut", "ipa_variants": ["h ɛ ə k ʌ t", "h ɛ ə ɹ k ʌ t"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0093", "token": "hydroxyurea", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0094", "token": "leukocytosis", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0095", "token": "onychomycosis", "ipa_variants": ["ɑ n ɪ k o ʊ m a ɪ k o ʊ s ɪ s", "ɒ n ɪ k ə ʊ m a ɪ k ə ʊ s ɪ s"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0096", "token": "pseudohypoparathyroidism", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0097", "token": "sacroiliac", "ipa_variants": ["s æ k ɹ o ʊ ɪ l i æ k"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0097", "token": "joint", "ipa_variants": ["d͡ʒ ɔ ɪ n t"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0098", "token": "tachyphylaxis", "ipa_variants": ["t æ k ə f ə l æ k s ɪ s", "t æ k ɪ f ɪ l æ k s ɪ s"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0100", "token": "xanthochromia", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0102", "token": "myeloproliferative", "ipa_variants": ["m a ɪ ə l ə p ɹ ə l ɪ f ə ɹ e ɪ t ɪ v"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0102", "token": "neoplasm", "ipa_variants": ["n iː o ʊ p l æ z ə m"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0104", "token": "ex", "ipa_variants": ["ɛ k s"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0104", "token": "post", "ipa_variants": ["p o ʊ s t", "p ə ʊ s t"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0104", "token": "facto", "ipa_variants": ["f a ɡ t o"], "source_tsv": "spa_latn_ca_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "domain_terms-0104", "token": "facto", "ipa_variants": ["f a ɡ t o"], "source_tsv": "spa_latn_la_broad.tsv", "section": "spa", "tier": "verified"}
+{"item_id": "domain_terms-0106", "token": "in", "ipa_variants": ["ə n", "ɪ n"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0106", "token": "forma", "ipa_variants": ["f o ɹ m ə", "f ɔː m ə"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0106", "token": "pauperis", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0107", "token": "pacta", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0107", "token": "sunt", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0107", "token": "servanda", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0108", "token": "ratio", "ipa_variants": ["ɹ e ɪ ʃ i o ʊ", "ɹ e ɪ ʃ o ʊ", "ɹ e ɪ s i ə ʊ", "ɹ e ɪ ʃ i ə ʊ", "ɹ e ɪ ʃ ə ʊ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0108", "token": "decidendi", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0109", "token": "obiter", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0109", "token": "dictum", "ipa_variants": ["d ɪ k t ə m"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0110", "token": "pari", "ipa_variants": ["p a ʁ i"], "source_tsv": "fra_latn_broad.tsv", "section": "fra", "tier": "unverified"}
+{"item_id": "domain_terms-0110", "token": "pari", "ipa_variants": ["p ɑː r ɪ"], "source_tsv": "swe_latn_broad.tsv", "section": "swe", "tier": "unverified"}
+{"item_id": "domain_terms-0110", "token": "pari", "ipa_variants": ["k͡p á ɾ í", "k͡p ā ɾ í"], "source_tsv": "yor_latn_broad.tsv", "section": "yor", "tier": "unverified"}
+{"item_id": "domain_terms-0110", "token": "passu", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0111", "token": "contra", "ipa_variants": ["k ɑ n t ɹ ə", "k ɒ n t ɹ ə"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0111", "token": "proferentem", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0114", "token": "forum", "ipa_variants": ["f ɔ ɹ ə m", "f ɔː ɹ ə m"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0114", "token": "non", "ipa_variants": ["n ɑ n", "n ɒ n"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0114", "token": "conveniens", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0116", "token": "respondeat", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0116", "token": "superior", "ipa_variants": ["s ʊ p ɪ ɹ i ɚ", "s uː p ɪ ə ɹ i ə"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0117", "token": "per", "ipa_variants": ["p ɝ", "p ɜː"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0117", "token": "stirpes", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0118", "token": "in", "ipa_variants": ["ə n", "ɪ n"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0118", "token": "pari", "ipa_variants": ["p a ʁ i"], "source_tsv": "fra_latn_broad.tsv", "section": "fra", "tier": "unverified"}
+{"item_id": "domain_terms-0118", "token": "pari", "ipa_variants": ["p ɑː r ɪ"], "source_tsv": "swe_latn_broad.tsv", "section": "swe", "tier": "unverified"}
+{"item_id": "domain_terms-0118", "token": "pari", "ipa_variants": ["k͡p á ɾ í", "k͡p ā ɾ í"], "source_tsv": "yor_latn_broad.tsv", "section": "yor", "tier": "unverified"}
+{"item_id": "domain_terms-0118", "token": "delicto", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0119", "token": "negative", "ipa_variants": ["n e ɡ a t i v"], "source_tsv": "fra_latn_broad.tsv", "section": "fra", "tier": "unverified"}
+{"item_id": "domain_terms-0119", "token": "convexity", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0120", "token": "overcollateralization", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}
+{"item_id": "domain_terms-0121", "token": "mark", "ipa_variants": ["m ɑ ɹ k", "m ɑː k", "m ɑː ɹ k"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0121", "token": "to", "ipa_variants": ["t o ʊ", "t iː", "t u", "t uː", "t ə", "t ɪ", "t ɪ v", "t ʊ", "t ə ʊ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0121", "token": "market", "ipa_variants": ["m ɑ ɹ k ə t", "m ɑ ɹ k ɪ t", "m ɑː k ɪ t"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0123", "token": "duration", "ipa_variants": ["d j ə ɹ e ɪ ʃ ə n", "d ə ɹ e ɪ ʃ ə n", "d j ʊ ɹ e ɪ ʃ ə n", "d ʒ ʊ ɹ e ɪ ʃ ə n"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0123", "token": "matching", "ipa_variants": ["m æ t͡ʃ ɪ ŋ"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0124", "token": "cross", "ipa_variants": ["k ɹ ɔ s", "k ɹ ɑ s", "k ɹ ɒ s"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0124", "token": "currency", "ipa_variants": ["k ɝ ə n s i", "k ʌ ɹ ə n s i"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0124", "token": "basis", "ipa_variants": ["b e ɪ s ɪ s"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0125", "token": "credit", "ipa_variants": ["k ɹ ɛ d ɪ t"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0125", "token": "default", "ipa_variants": ["d iː f ɑ l t", "d iː f ɒ l t", "d iː f ɔ l t", "d iː f ɔː l t", "d ɪ f ɑ l t", "d ɪ f ɒ l t", "d ɪ f ɔ l t", "d ɪ f ɔː l t"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0125", "token": "swap", "ipa_variants": ["s w ɑ p", "s w ɒ p"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "verified"}
+{"item_id": "domain_terms-0126", "token": "liability", "ipa_variants": ["l a ɪ ə b ɪ l ɪ t i"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0126", "token": "driven", "ipa_variants": ["d ɹ ɪ v n̩"], "source_tsv": "eng_latn_us_broad.tsv;eng_latn_uk_broad.tsv", "section": "english", "tier": "unverified"}
+{"item_id": "domain_terms-0126", "token": "investing", "ipa_variants": [], "source_tsv": null, "section": null, "tier": "unverified"}

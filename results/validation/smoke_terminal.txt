@@ -1,0 +1,52 @@
+Smoke run artifact
+Item-set fingerprint: dcf85cad1ab07606d68cf14f25fcd24081edf1537848419e0bb50a29426b065d
+Git commit: c8d4234e2eb35c49cf818a30059de80d70bd5705
+Systems: Piper 1.9.0; openai/whisper-small revision 97ff8e2b962f6284bb3254c54a7bb6c03379f54f; Transformers 5.27.0
+Seed: not applicable (the smoke runner uses deterministic item selection and has no seed option)
+Timestamp: 2026-12-10 20:53:30 UTC
+Command: uv run --no-sync sfbench smoke
+
+smoke test, not a result
++-------------------+--------------+-------+--------------------------------------------------+----------------------+--------------------------------------------------+---------------------------------------------+-------+
+| item_id           | category     | tts   | tts_version                                      | recognizer           | asr_version                                      | transcript                                  | score |
++-------------------+--------------+-------+--------------------------------------------------+----------------------+--------------------------------------------------+---------------------------------------------+-------+
+| names-0002        | names        | Piper | piper:piper 1.9.0;voices:default=5efe09e69902187 | openai/whisper-small | revision:97ff8e2b962f6284bb3254c54a7bb6c03379f54 | The person's name is Ifa Featherstone Hall. | FAIL  |
+|                   |              |       | 827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019 |                      | f;transformers:5.27.0                            |                                             |       |
+|                   |              |       | f/efe19c417bed055f2d69908248c6ba650fa135bc868b0e |                      |                                                  |                                             |       |
+|                   |              |       | 6abb3da181dab690a0                               |                      |                                                  |                                             |       |
+| names-0003        | names        | Piper | piper:piper 1.9.0;voices:default=5efe09e69902187 | openai/whisper-small | revision:97ff8e2b962f6284bb3254c54a7bb6c03379f54 | The person's name is Kiva Shesni.           | FAIL  |
+|                   |              |       | 827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019 |                      | f;transformers:5.27.0                            |                                             |       |
+|                   |              |       | f/efe19c417bed055f2d69908248c6ba650fa135bc868b0e |                      |                                                  |                                             |       |
+|                   |              |       | 6abb3da181dab690a0                               |                      |                                                  |                                             |       |
+| domain_terms-0002 | domain_terms | Piper | piper:piper 1.9.0;voices:default=5efe09e69902187 | openai/whisper-small | revision:97ff8e2b962f6284bb3254c54a7bb6c03379f54 | The glossary entry is questierpine.         | FAIL  |
+|                   |              |       | 827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019 |                      | f;transformers:5.27.0                            |                                             |       |
+|                   |              |       | f/efe19c417bed055f2d69908248c6ba650fa135bc868b0e |                      |                                                  |                                             |       |
+|                   |              |       | 6abb3da181dab690a0                               |                      |                                                  |                                             |       |
+| domain_terms-0003 | domain_terms | Piper | piper:piper 1.9.0;voices:default=5efe09e69902187 | openai/whisper-small | revision:97ff8e2b962f6284bb3254c54a7bb6c03379f54 | The glossary entry is clopadogrel.          | FAIL  |
+|                   |              |       | 827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019 |                      | f;transformers:5.27.0                            |                                             |       |
+|                   |              |       | f/efe19c417bed055f2d69908248c6ba650fa135bc868b0e |                      |                                                  |                                             |       |
+|                   |              |       | 6abb3da181dab690a0                               |                      |                                                  |                                             |       |
+| numbers-0001      | numbers      | Piper | piper:piper 1.9.0;voices:default=5efe09e69902187 | openai/whisper-small | revision:97ff8e2b962f6284bb3254c54a7bb6c03379f54 | For the quantity field, enter 301,813.      | PASS  |
+|                   |              |       | 827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019 |                      | f;transformers:5.27.0                            |                                             |       |
+|                   |              |       | f/efe19c417bed055f2d69908248c6ba650fa135bc868b0e |                      |                                                  |                                             |       |
+|                   |              |       | 6abb3da181dab690a0                               |                      |                                                  |                                             |       |
+| numbers-0005      | numbers      | Piper | piper:piper 1.9.0;voices:default=5efe09e69902187 | openai/whisper-small | revision:97ff8e2b962f6284bb3254c54a7bb6c03379f54 | For the quantity field, enter 392,846.      | PASS  |
+|                   |              |       | 827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019 |                      | f;transformers:5.27.0                            |                                             |       |
+|                   |              |       | f/efe19c417bed055f2d69908248c6ba650fa135bc868b0e |                      |                                                  |                                             |       |
+|                   |              |       | 6abb3da181dab690a0                               |                      |                                                  |                                             |       |
+| dates_times-0003  | dates_times  | Piper | piper:piper 1.9.0;voices:default=5efe09e69902187 | openai/whisper-small | revision:97ff8e2b962f6284bb3254c54a7bb6c03379f54 | The log date or time was November 10, 2030. | PASS  |
+|                   |              |       | 827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019 |                      | f;transformers:5.27.0                            |                                             |       |
+|                   |              |       | f/efe19c417bed055f2d69908248c6ba650fa135bc868b0e |                      |                                                  |                                             |       |
+|                   |              |       | 6abb3da181dab690a0                               |                      |                                                  |                                             |       |
+| dates_times-0004  | dates_times  | Piper | piper:piper 1.9.0;voices:default=5efe09e69902187 | openai/whisper-small | revision:97ff8e2b962f6284bb3254c54a7bb6c03379f54 | The log date or time was July 22, 2030.     | PASS  |
+|                   |              |       | 827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019 |                      | f;transformers:5.27.0                            |                                             |       |
+|                   |              |       | f/efe19c417bed055f2d69908248c6ba650fa135bc868b0e |                      |                                                  |                                             |       |
+|                   |              |       | 6abb3da181dab690a0                               |                      |                                                  |                                             |       |
+| currency-0002     | currency     | Piper | piper:piper 1.9.0;voices:default=5efe09e69902187 | openai/whisper-small | revision:97ff8e2b962f6284bb3254c54a7bb6c03379f54 | The invoice amount is €108.662.25.          | FAIL  |
+|                   |              |       | 827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019 |                      | f;transformers:5.27.0                            |                                             |       |
+|                   |              |       | f/efe19c417bed055f2d69908248c6ba650fa135bc868b0e |                      |                                                  |                                             |       |
+|                   |              |       | 6abb3da181dab690a0                               |                      |                                                  |                                             |       |
+| currency-0005     | currency     | Piper | piper:piper 1.9.0;voices:default=5efe09e69902187 | openai/whisper-small | revision:97ff8e2b962f6284bb3254c54a7bb6c03379f54 | The invoice amount is $132,256.10.          | FAIL  |
+|                   |              |       | 827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019 |                      | f;transformers:5.27.0                            |                                             |       |
+|                   |              |       | f/efe19c417bed055f2d69908248c6ba650fa135bc868b0e |                      |                                                  |                                             |       |
+|                   |              |       | 6abb3da181dab690a0                               |                      |                                                  |                                             |       |

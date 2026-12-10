@@ -5,6 +5,7 @@ env/
 cache/
 models/
 vendor/
+data/external/
 results/raw/
 results/smoke/
 *.wav
