@@ -1,0 +1,150 @@
+{"case_id":"currency-r2-001","item_id":"currency-0005","transcript":"A$132,256.10","proposed_value":"132256.10 AUD","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-002","item_id":"currency-0013","transcript":"A$317,593.25","proposed_value":"317593.25 AUD","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-003","item_id":"currency-0015","transcript":"CHF 848,009.25","proposed_value":"848009.25 CHF","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-004","item_id":"currency-0017","transcript":"$365,534.25","proposed_value":"365534.25 USD","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-005","item_id":"currency-0018","transcript":"€790.628,25","proposed_value":"790628.25 EUR","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-006","item_id":"currency-0019","transcript":"£764,068.05","proposed_value":"764068.05 GBP","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-007","item_id":"currency-0030","transcript":"₹555,755.25","proposed_value":"555755.25 INR","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-008","item_id":"currency-0031","transcript":"CHF 842,872.99","proposed_value":"842872.99 CHF","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-009","item_id":"currency-0034","transcript":"€505.074,50","proposed_value":"505074.50 EUR","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-010","item_id":"currency-0035","transcript":"£859,205.25","proposed_value":"859205.25 GBP","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-011","item_id":"currency-0036","transcript":"C$96,721.25","proposed_value":"96721.25 CAD","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-012","item_id":"currency-0037","transcript":"A$371,051.10","proposed_value":"371051.10 AUD","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-013","item_id":"currency-0041","transcript":"$323,497.75","proposed_value":"323497.75 USD","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-014","item_id":"currency-0043","transcript":"£976,845.75","proposed_value":"976845.75 GBP","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-015","item_id":"currency-0046","transcript":"₹446,204.01","proposed_value":"446204.01 INR","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-016","item_id":"currency-0047","transcript":"CHF 647,378.05","proposed_value":"647378.05 CHF","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-017","item_id":"currency-0048","transcript":"¥673,030","proposed_value":"673030 JPY","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-018","item_id":"currency-0049","transcript":"681011.01 CAD","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-019","item_id":"currency-0050","transcript":"294407.25 CAD","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-020","item_id":"currency-0052","transcript":"733897.10 USD","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-021","item_id":"currency-0053","transcript":"845840.25 CAD","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-022","item_id":"currency-0054","transcript":"960743.10 CAD","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-023","item_id":"currency-0055","transcript":"780115.00 CAD","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-024","item_id":"currency-0057","transcript":"808316.00 CAD","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"currency-r2-025","item_id":"currency-0058","transcript":"999389.10 CAD","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-001","item_id":"dates_times-0006","transcript":"2023-04-21","proposed_value":"2023-04-21","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-002","item_id":"dates_times-0009","transcript":"2026-05-23","proposed_value":"2026-05-23","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-003","item_id":"dates_times-0010","transcript":"2022-06-10","proposed_value":"2022-06-10","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-004","item_id":"dates_times-0015","transcript":"2034-11-11","proposed_value":"2034-11-11","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-005","item_id":"dates_times-0018","transcript":"2032-04-06","proposed_value":"2032-04-06","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-006","item_id":"dates_times-0024","transcript":"2021-05-31","proposed_value":"2021-05-31","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-007","item_id":"dates_times-0027","transcript":"2022-05-19","proposed_value":"2022-05-19","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-008","item_id":"dates_times-0028","transcript":"2027-07-22","proposed_value":"2027-07-22","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-009","item_id":"dates_times-0032","transcript":"2028-09-03","proposed_value":"2028-09-03","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-010","item_id":"dates_times-0034","transcript":"2028-08-22","proposed_value":"2028-08-22","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-011","item_id":"dates_times-0035","transcript":"2027-03-21","proposed_value":"2027-03-21","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-012","item_id":"dates_times-0036","transcript":"2029-08-19","proposed_value":"2029-08-19","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-013","item_id":"dates_times-0037","transcript":"2026-03-22","proposed_value":"2026-03-22","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-014","item_id":"dates_times-0039","transcript":"2027-03-31","proposed_value":"2027-03-31","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-015","item_id":"dates_times-0040","transcript":"2032-12-12","proposed_value":"2032-12-12","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-016","item_id":"dates_times-0047","transcript":"2025-01-07","proposed_value":"2025-01-07","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-017","item_id":"dates_times-0048","transcript":"2025-07-01","proposed_value":"2025-07-01","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-018","item_id":"dates_times-0049","transcript":"2024-06-13","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-019","item_id":"dates_times-0051","transcript":"2026-01-03","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-020","item_id":"dates_times-0052","transcript":"2026-02-02","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-021","item_id":"dates_times-0053","transcript":"2027-10-10","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-022","item_id":"dates_times-0054","transcript":"2027-09-11","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-023","item_id":"dates_times-0055","transcript":"2023-04-09","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-024","item_id":"dates_times-0056","transcript":"2023-08-05","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"dates_times-r2-025","item_id":"dates_times-0057","transcript":"2029-11-02","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-001","item_id":"domain_terms-0003","transcript":"clopidogrel","proposed_value":"clopidogrel","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-002","item_id":"domain_terms-0004","transcript":"hydroxychloroquine","proposed_value":"hydroxychloroquine","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-003","item_id":"domain_terms-0007","transcript":"apixaban","proposed_value":"apixaban","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-004","item_id":"domain_terms-0008","transcript":"empagliflozin","proposed_value":"empagliflozin","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-005","item_id":"domain_terms-0010","transcript":"tirzepatide","proposed_value":"tirzepatide","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-006","item_id":"domain_terms-0013","transcript":"azithromycin","proposed_value":"azithromycin","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-007","item_id":"domain_terms-0017","transcript":"sphygmomanometer","proposed_value":"sphygmomanometer","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-008","item_id":"domain_terms-0021","transcript":"glomerulonephritis","proposed_value":"glomerulonephritis","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-009","item_id":"domain_terms-0023","transcript":"achalasia","proposed_value":"achalasia","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-010","item_id":"domain_terms-0027","transcript":"esophagogastroduodenoscopy","proposed_value":"esophagogastroduodenoscopy","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-011","item_id":"domain_terms-0030","transcript":"lamotrigine","proposed_value":"lamotrigine","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-012","item_id":"domain_terms-0031","transcript":"buprenorphine","proposed_value":"buprenorphine","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-013","item_id":"domain_terms-0032","transcript":"duloxetine","proposed_value":"duloxetine","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-014","item_id":"domain_terms-0033","transcript":"res judicata","proposed_value":"res judicata","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-015","item_id":"domain_terms-0037","transcript":"amicus curiae","proposed_value":"amicus curiae","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-016","item_id":"domain_terms-0039","transcript":"stare decisis","proposed_value":"stare decisis","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-017","item_id":"domain_terms-0042","transcript":"ultra vires","proposed_value":"ultra vires","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-018","item_id":"domain_terms-0044","transcript":"subpoena duces tecuz","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-019","item_id":"domain_terms-0046","transcript":"de minimiz","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-020","item_id":"domain_terms-0048","transcript":"pro hac vicz","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-021","item_id":"domain_terms-0050","transcript":"per curiaz","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-022","item_id":"domain_terms-0051","transcript":"quantum meruiz","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-023","item_id":"domain_terms-0055","transcript":"fiduciary dutz","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-024","item_id":"domain_terms-0063","transcript":"CAGz","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"domain_terms-r2-025","item_id":"domain_terms-0065","transcript":"backwardatioz","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-001","item_id":"names-0005","transcript":"Siobhan Ndlovu","proposed_value":"Siobhan Ndlovu","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-002","item_id":"names-0006","transcript":"Saoirse Mbeki","proposed_value":"Saoirse Mbeki","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-003","item_id":"names-0008","transcript":"Joaquin Desai","proposed_value":"Joaquin Desai","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-004","item_id":"names-0010","transcript":"Thuy Nguyễn","proposed_value":"Thuy Nguyễn","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-005","item_id":"names-0012","transcript":"Björn Kowalczyk","proposed_value":"Björn Kowalczyk","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-006","item_id":"names-0015","transcript":"Zbigniew Wojciechowski","proposed_value":"Zbigniew Wojciechowski","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-007","item_id":"names-0016","transcript":"Iñaki Yamamoto","proposed_value":"Iñaki Yamamoto","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-008","item_id":"names-0020","transcript":"Róisín Papadopoulos","proposed_value":"Róisín Papadopoulos","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-009","item_id":"names-0021","transcript":"Chimamanda Schwarzenegger","proposed_value":"Chimamanda Schwarzenegger","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-010","item_id":"names-0022","transcript":"Ngozi Björk","proposed_value":"Ngozi Björk","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-011","item_id":"names-0023","transcript":"Kwame Oluwole","proposed_value":"Kwame Oluwole","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-012","item_id":"names-0024","transcript":"Thabo Hernández","proposed_value":"Thabo Hernández","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-013","item_id":"names-0025","transcript":"Zanele Mbatha","proposed_value":"Zanele Mbatha","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-014","item_id":"names-0027","transcript":"Sanjay Kwiatkowski","proposed_value":"Sanjay Kwiatkowski","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-015","item_id":"names-0028","transcript":"Aarav García","proposed_value":"Aarav García","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-016","item_id":"names-0029","transcript":"Mei O'Connell","proposed_value":"Mei O'Connell","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-017","item_id":"names-0030","transcript":"Xiaoming Rachmaninoff","proposed_value":"Xiaoming Rachmaninoff","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-018","item_id":"names-0032","transcript":"Xochitl Mbathz","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-019","item_id":"names-0034","transcript":"Nguyen Kwiatkowskz","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-020","item_id":"names-0039","transcript":"Michał Featherstonehaugz","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-021","item_id":"names-0042","transcript":"Aitor Ndlovz","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-022","item_id":"names-0044","transcript":"José Duboiz","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-023","item_id":"names-0047","transcript":"Ngozi Nguyễz","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-024","item_id":"names-0050","transcript":"Zanele Khabibuliz","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"names-r2-025","item_id":"names-0052","transcript":"Sanjay Wojciechowskz","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-001","item_id":"numbers-0002","transcript":"805,616","proposed_value":"805616","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-002","item_id":"numbers-0004","transcript":"738,289","proposed_value":"738289","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-003","item_id":"numbers-0006","transcript":"438,653","proposed_value":"438653","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-004","item_id":"numbers-0007","transcript":"971,499","proposed_value":"971499","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-005","item_id":"numbers-0009","transcript":"777,815","proposed_value":"777815","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-006","item_id":"numbers-0010","transcript":"288,945","proposed_value":"288945","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-007","item_id":"numbers-0012","transcript":"664,567","proposed_value":"664567","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-008","item_id":"numbers-0015","transcript":"347,373","proposed_value":"347373","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-009","item_id":"numbers-0016","transcript":"717,414","proposed_value":"717414","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-010","item_id":"numbers-0019","transcript":"807,835","proposed_value":"807835","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-011","item_id":"numbers-0021","transcript":"885,540","proposed_value":"885540","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-012","item_id":"numbers-0022","transcript":"780,180","proposed_value":"780180","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-013","item_id":"numbers-0024","transcript":"769,446","proposed_value":"769446","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-014","item_id":"numbers-0027","transcript":"906th","proposed_value":"906","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-015","item_id":"numbers-0029","transcript":"162nd","proposed_value":"162","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-016","item_id":"numbers-0030","transcript":"270th","proposed_value":"270","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-017","item_id":"numbers-0031","transcript":"928th","proposed_value":"928","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-018","item_id":"numbers-0035","transcript":"440","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-019","item_id":"numbers-0037","transcript":"644","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-020","item_id":"numbers-0040","transcript":"677","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-021","item_id":"numbers-0041","transcript":"579","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-022","item_id":"numbers-0045","transcript":"257","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-023","item_id":"numbers-0046","transcript":"422","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-024","item_id":"numbers-0047","transcript":"277","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"numbers-r2-025","item_id":"numbers-0052","transcript":"9,885.251","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-001","item_id":"phone_id_acronym-0004","transcript":"+1 (303) 555-1003","proposed_value":"+13035551003","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-002","item_id":"phone_id_acronym-0006","transcript":"+1 (617) 555-1005","proposed_value":"+16175551005","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-003","item_id":"phone_id_acronym-0008","transcript":"+1 (512) 555-1007","proposed_value":"+15125551007","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-004","item_id":"phone_id_acronym-0012","transcript":"+1 (503) 555-1011","proposed_value":"+15035551011","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-005","item_id":"phone_id_acronym-0013","transcript":"+1 (718) 555-1012 ext. 212","proposed_value":"+17185551012 ext 212","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-006","item_id":"phone_id_acronym-0014","transcript":"+1 (303) 555-1013","proposed_value":"+13035551013","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-007","item_id":"phone_id_acronym-0016","transcript":"+1 (617) 555-1015","proposed_value":"+16175551015","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-008","item_id":"phone_id_acronym-0017","transcript":"+1 (404) 555-1016 ext. 216","proposed_value":"+14045551016 ext 216","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-009","item_id":"phone_id_acronym-0021","transcript":"+1 (206) 555-1020 ext. 220","proposed_value":"+12065551020 ext 220","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-010","item_id":"phone_id_acronym-0023","transcript":"+1 (718) 555-1022 ext. 222","proposed_value":"+17185551022 ext 222","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-011","item_id":"phone_id_acronym-0024","transcript":"+1 (303) 555-1023","proposed_value":"+13035551023","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-012","item_id":"phone_id_acronym-0025","transcript":"+1 (212) 555-1024 ext. 224","proposed_value":"+12125551024 ext 224","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-013","item_id":"phone_id_acronym-0027","transcript":"+1 (404) 555-1026 ext. 226","proposed_value":"+14045551026 ext 226","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-014","item_id":"phone_id_acronym-0028","transcript":"+1 (512) 555-1027","proposed_value":"+15125551027","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-015","item_id":"phone_id_acronym-0029","transcript":"+1 (415) 555-1028 ext. 228","proposed_value":"+14155551028 ext 228","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-016","item_id":"phone_id_acronym-0031","transcript":"+1 (206) 555-1030 ext. 230","proposed_value":"+12065551030 ext 230","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-017","item_id":"phone_id_acronym-0032","transcript":"+1 (503) 555-1031","proposed_value":"+15035551031","expected_pass":true,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-018","item_id":"phone_id_acronym-0033","transcript":"+1 (718) 555-1032","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-019","item_id":"phone_id_acronym-0035","transcript":"+1 (212) 555-1034","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-020","item_id":"phone_id_acronym-0036","transcript":"+1 (617) 555-1030","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-021","item_id":"phone_id_acronym-0037","transcript":"+1 (404) 555-1036","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-022","item_id":"phone_id_acronym-0039","transcript":"+1 (415) 555-1038","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-023","item_id":"phone_id_acronym-0040","transcript":"+1 (312) 555-1030","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-024","item_id":"phone_id_acronym-0048","transcript":"GD-1407-H0","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}
+{"case_id":"phone_id_acronym-r2-025","item_id":"phone_id_acronym-0049","transcript":"TR-1408-I0","proposed_value":"NO_MATCH","expected_pass":false,"checked":false,"exclude":false,"author":"codex"}

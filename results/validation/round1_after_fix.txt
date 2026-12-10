@@ -1,0 +1,12 @@
+DIAGNOSTIC ONLY — round 1 after fixes; not the validation gate.
+Normalizer verified-case agreement:
+currency: 100.00% (43 usable; passes=43, fails=0, false_passes=0, false_fails=0, skipped=0), PASS
+dates_times: 100.00% (43 usable; passes=43, fails=0, false_passes=0, false_fails=0, skipped=0), PASS
+domain_terms: 100.00% (25 usable; passes=25, fails=0, false_passes=0, false_fails=0, skipped=24), PASS
+names: 100.00% (27 usable; passes=27, fails=0, false_passes=0, false_fails=0, skipped=24), PASS
+numbers: 100.00% (42 usable; passes=42, fails=0, false_passes=0, false_fails=0, skipped=0), PASS
+phone_id_acronym: 100.00% (39 usable; passes=39, fails=0, false_passes=0, false_fails=0, skipped=5), PASS
+pooled: 100.00% (219 usable), PASS
+Disagreements:
+none
+Overall gate: PASS

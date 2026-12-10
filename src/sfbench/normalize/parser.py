@@ -48,7 +48,7 @@ def _tokens(text: str) -> list[str]:
     normalized = "".join(ch for ch in normalized if not unicodedata.combining(ch))
     normalized = normalized.replace("'", " ")
     normalized = re.sub(r"(?<=\d)[,](?=\d)", "", normalized)
-    return re.findall(r"[a-z]+|\d+(?:[.,]\d+)*", normalized)
+    return re.findall(r"[a-z]+|\d+(?:st|nd|rd|th)?|\d+(?:[.,]\d+)*", normalized)
 
 
 def entity_key(text: str) -> str:
@@ -114,6 +114,12 @@ def _decimal_digits(tokens: list[str]) -> str | None:
 
 
 def _number_value(text: str) -> str | None:
+    scaled_decimal = re.search(r"(?<!\w)(\d[\d,]*(?:\.\d+)?)\s+(thousand|million|billion|trillion)\b", text, re.I)
+    if scaled_decimal and "." in scaled_decimal.group(1):
+        from decimal import Decimal
+        factor = _SCALES[scaled_decimal.group(2).casefold()]
+        value = Decimal(scaled_decimal.group(1).replace(",", "")) * factor
+        return format(value.quantize(Decimal(1)), "f")
     direct_decimal = re.search(r"(?<!\w)(\d[\d,]*\.\d+)(?!\w)", text)
     if direct_decimal:
         return direct_decimal.group(1).replace(",", "")
@@ -159,88 +165,88 @@ def _ordinal_from_tokens(tokens: list[str]) -> int | None:
 
 
 def _clock_value(text: str) -> str | None:
-    direct = re.search(r"\b(\d{1,2}):(\d{2})\s*(am|pm)?\b", text, re.I)
-    if direct:
-        hour, minute = int(direct.group(1)), int(direct.group(2))
-        suffix = (direct.group(3) or "").casefold()
+    compact = re.fullmatch(r"\s*(\d{3,4})\s*", text)
+    if compact:
+        digits = compact.group(1).zfill(4)
+        hour, minute, suffix = int(digits[:2]), int(digits[2:]), ""
     else:
-        tokens = _tokens(text)
-        suffix = ""
-        if len(tokens) >= 2 and tokens[-2:] in (["a", "m"], ["p", "m"]):
-            suffix = "am" if tokens[-2] == "a" else "pm"
-            tokens = tokens[:-2]
-        elif tokens and tokens[-1] in {"am", "pm"}:
-            suffix = tokens.pop()
-        tokens = [token for token in tokens if token not in {"at", "about", "around", "hours", "hour"}]
-        if not tokens:
-            return None
-
-        if "quarter" in tokens and ("past" in tokens or "to" in tokens):
-            relation = "past" if "past" in tokens else "to"
-            relation_index = tokens.index(relation)
-            spoken_hour = _integer_from_tokens(tokens[relation_index + 1:])
-            if spoken_hour is None:
-                return None
-            if relation == "past":
-                hour, minute = spoken_hour, 15
-            else:
-                hour, minute = spoken_hour - 1, 45
-        elif "half" in tokens and "past" in tokens:
-            relation_index = tokens.index("past")
-            hour = _integer_from_tokens(tokens[relation_index + 1:])
-            minute = 30
-            if hour is None:
-                return None
+        direct = re.search(r"\b(\d{1,2}):(\d{2})\s*(a\s*\.?\s*m\.?|p\s*\.?\s*m\.?)?\b", text, re.I)
+        if direct:
+            hour, minute = int(direct.group(1)), int(direct.group(2))
+            suffix = re.sub(r"[.\s]", "", (direct.group(3) or "").casefold())
         else:
-            if tokens[0] == "midnight":
-                hour_tokens = ["zero"]
-                minute_tokens = tokens[1:]
-                if not minute_tokens:
-                    minute_tokens = ["zero"]
-            elif tokens[0] == "noon":
-                hour_tokens = ["twelve"]
-                minute_tokens = tokens[1:] or ["zero"]
-            else:
-                hour_tokens = tokens
-                minute_tokens = []
+            tokens = _tokens(text)
+            suffix = ""
+            if len(tokens) >= 2 and tokens[-2:] in (["a", "m"], ["p", "m"]):
+                suffix = "am" if tokens[-2] == "a" else "pm"
+                tokens = tokens[:-2]
+            elif tokens and tokens[-1] in {"am", "pm"}:
+                suffix = tokens.pop()
+            tokens = [token for token in tokens if token not in {"at", "about", "around", "hours", "hour"}]
+            if not tokens:
+                return None
 
-            if minute_tokens:
-                hour = _integer_from_tokens(hour_tokens)
-                minute = _integer_from_tokens(minute_tokens)
-            elif tokens[-1] == "hundred":
-                hour = _integer_from_tokens(tokens[:-1])
-                minute = 0
-            elif len(tokens) >= 2 and tokens[-2:] == ["o", "clock"]:
-                hour = _integer_from_tokens(tokens[:-2])
-                minute = 0
-            else:
-                digit_words = all(
-                    token == "oh" or (token in _SMALL and _SMALL[token] < 10)
-                    or (token.isdigit() and len(token) == 1)
-                    for token in tokens
-                )
-                if digit_words and 3 <= len(tokens) <= 4:
-                    digits = "".join(str(_SMALL.get(token, int(token) if token.isdigit() else 0)) for token in tokens)
-                    digits = digits.zfill(4)
-                    hour, minute = int(digits[:2]), int(digits[2:])
+            if "quarter" in tokens and ("past" in tokens or "to" in tokens):
+                relation = "past" if "past" in tokens else "to"
+                relation_index = tokens.index(relation)
+                spoken_hour = _integer_from_tokens(tokens[relation_index + 1:])
+                if spoken_hour is None:
+                    return None
+                if relation == "past":
+                    hour, minute = spoken_hour, 15
                 else:
-                    minute_tokens: list[str]
-                    if (len(tokens) >= 3 and tokens[-2] in _TENS and
-                            tokens[-1] in _SMALL and 1 <= _SMALL[tokens[-1]] <= 9):
-                        minute_tokens = tokens[-2:]
-                        hour_tokens = tokens[:-2]
-                        minute = _TENS[minute_tokens[0]] + _SMALL[minute_tokens[1]]
-                        hour = _integer_from_tokens(hour_tokens)
-                    elif (len(tokens) >= 3 and tokens[-2] in _SMALL and tokens[-1] in _SMALL
-                          and _SMALL[tokens[-2]] < 10 and _SMALL[tokens[-1]] < 10):
-                        hour = _integer_from_tokens(tokens[:-2])
-                        minute = int(f"{_SMALL[tokens[-2]]}{_SMALL[tokens[-1]]}")
-                    elif len(tokens) >= 2:
-                        hour = _integer_from_tokens(tokens[:-1])
-                        minute = _integer_from_tokens(tokens[-1:])
+                    hour, minute = spoken_hour - 1, 45
+            elif "half" in tokens and "past" in tokens:
+                relation_index = tokens.index("past")
+                hour = _integer_from_tokens(tokens[relation_index + 1:])
+                minute = 30
+                if hour is None:
+                    return None
+            else:
+                if tokens[0] == "midnight":
+                    hour_tokens = ["zero"]
+                    minute_tokens = tokens[1:] or ["zero"]
+                elif tokens[0] == "noon":
+                    hour_tokens = ["twelve"]
+                    minute_tokens = tokens[1:] or ["zero"]
+                else:
+                    hour_tokens = tokens
+                    minute_tokens = []
+
+                if minute_tokens:
+                    hour = _integer_from_tokens(hour_tokens)
+                    minute = _integer_from_tokens(minute_tokens)
+                elif tokens[-1] == "hundred":
+                    hour = _integer_from_tokens(tokens[:-1])
+                    minute = 0
+                elif len(tokens) >= 2 and tokens[-2:] == ["o", "clock"]:
+                    hour = _integer_from_tokens(tokens[:-2])
+                    minute = 0
+                else:
+                    digit_words = all(
+                        token == "oh" or (token in _SMALL and _SMALL[token] < 10)
+                        or (token.isdigit() and len(token) == 1)
+                        for token in tokens
+                    )
+                    if digit_words and 3 <= len(tokens) <= 4:
+                        digits = "".join(str(_SMALL.get(token, int(token) if token.isdigit() else 0)) for token in tokens)
+                        digits = digits.zfill(4)
+                        hour, minute = int(digits[:2]), int(digits[2:])
                     else:
-                        hour = _integer_from_tokens(tokens)
-                        minute = 0
+                        if (len(tokens) >= 3 and tokens[-2] in _TENS and
+                                tokens[-1] in _SMALL and 1 <= _SMALL[tokens[-1]] <= 9):
+                            minute = _TENS[tokens[-2]] + _SMALL[tokens[-1]]
+                            hour = _integer_from_tokens(tokens[:-2])
+                        elif (len(tokens) >= 3 and tokens[-2] in _SMALL and tokens[-1] in _SMALL
+                              and _SMALL[tokens[-2]] < 10 and _SMALL[tokens[-1]] < 10):
+                            hour = _integer_from_tokens(tokens[:-2])
+                            minute = int(f"{_SMALL[tokens[-2]]}{_SMALL[tokens[-1]]}")
+                        elif len(tokens) >= 2:
+                            hour = _integer_from_tokens(tokens[:-1])
+                            minute = _integer_from_tokens(tokens[-1:])
+                        else:
+                            hour = _integer_from_tokens(tokens)
+                            minute = 0
         if hour is None or minute is None:
             return None
 
@@ -280,9 +286,15 @@ def _date_value(text: str, item: Item) -> str | None:
     before = tokens[:month_position]
     day = _ordinal_from_tokens(after)
     if day is None:
-        day = next((int(token) for token in after if token.isdigit() and 1 <= int(token) <= 31), None)
-    if day is None:
         day = _ordinal_from_tokens(before)
+    if day is None:
+        day = next((int(re.sub(r"(?:st|nd|rd|th)$", "", token)) for token in after
+                    if re.fullmatch(r"\d{1,2}(?:st|nd|rd|th)?", token)
+                    and 1 <= int(re.sub(r"(?:st|nd|rd|th)$", "", token)) <= 31), None)
+    if day is None:
+        day = next((int(re.sub(r"(?:st|nd|rd|th)$", "", token)) for token in before
+                    if re.fullmatch(r"\d{1,2}(?:st|nd|rd|th)?", token)
+                    and 1 <= int(re.sub(r"(?:st|nd|rd|th)$", "", token)) <= 31), None)
     consumed_day_tokens: set[int] = set()
     for index, token in enumerate(after):
         if token in _ORDINALS:
@@ -291,6 +303,9 @@ def _date_value(text: str, item: Item) -> str | None:
                 consumed_day_tokens.add(index - 1)
             break
         if token.isdigit() and int(token) == day:
+            consumed_day_tokens.add(index)
+            break
+        if re.fullmatch(r"\d{1,2}(?:st|nd|rd|th)", token) and int(re.sub(r"(?:st|nd|rd|th)$", "", token)) == day:
             consumed_day_tokens.add(index)
             break
     year_tokens = [token for index, token in enumerate(after) if index not in consumed_day_tokens]
@@ -313,6 +328,19 @@ def _currency_value(text: str) -> str | None:
     if code is None:
         return None
 
+    tokens = _tokens(text)
+    major_markers = {"dollar", "dollars", "euro", "euros", "pound", "pounds", "rupee", "rupees", "franc", "francs", "yen"}
+    minor_markers = {"cent", "cents", "penny", "pence", "paisa", "paise", "rappen"}
+    major_pos = next((i for i, token in enumerate(tokens) if token in major_markers), None)
+    minor_pos = next((i for i, token in enumerate(tokens) if token in minor_markers), None)
+    numeric_values = re.findall(r"(?<!\w)\d[\d.,]*(?!\w)", text)
+    has_single_decimal_amount = len(numeric_values) == 1 and bool(re.search(r"[.,]\d{1,2}$", numeric_values[0]))
+    if major_pos is not None and not has_single_decimal_amount:
+        major = _integer_from_tokens(tokens[:major_pos])
+        minor = _integer_from_tokens(tokens[major_pos + 1:minor_pos] if minor_pos is not None else []) or 0
+        if major is not None:
+            return str(major) + (f" {code}" if code == "JPY" else f".{minor:02d} {code}")
+
     numeric = re.search(r"(?<!\w)(\d[\d.,]*)(?!\w)", text)
     if numeric:
         raw = numeric.group(1)
@@ -334,18 +362,7 @@ def _currency_value(text: str) -> str | None:
             minor = 0
         return str(major) + (f" {code}" if code == "JPY" else f".{minor:02d} {code}")
 
-    tokens = _tokens(text)
-    major_markers = {"dollar", "dollars", "euro", "euros", "pound", "pounds", "rupee", "rupees", "franc", "francs", "yen"}
-    minor_markers = {"cent", "cents", "penny", "pence", "paisa", "paise", "rappen"}
-    major_pos = next((i for i, token in enumerate(tokens) if token in major_markers), None)
-    minor_pos = next((i for i, token in enumerate(tokens) if token in minor_markers), None)
-    if major_pos is None:
-        return None
-    major = _integer_from_tokens(tokens[:major_pos])
-    minor = _integer_from_tokens(tokens[major_pos + 1:minor_pos] if minor_pos is not None else []) or 0
-    if major is None:
-        return None
-    return str(major) + (f" {code}" if code == "JPY" else f".{minor:02d} {code}")
+    return None
 
 
 def _spoken_digits(tokens: list[str]) -> str:
@@ -424,6 +441,46 @@ def _identifier_value(text: str, item: Item) -> str | None:
         target_compact = re.sub(r"[^A-Za-z0-9]", "", target).upper()
         if direct == target_compact:
             return re.sub(r"[^A-Za-z0-9]", "", item.value).upper()
+        target_parts = re.findall(r"[A-Za-z]+|\d+", target)
+        widths = [len(part) if part.isdigit() else None for part in target_parts]
+        number_words = set(_SMALL) | set(_TENS) | set(_SCALES) | set(_ORDINALS) | {"and", "a", "an", "oh"}
+        blocks: list[tuple[str, list[str]]] = []
+        for token in _tokens(text):
+            if (len(token) == 1 and token.isalpha() and token not in number_words):
+                if not blocks or blocks[-1][0] != "letters":
+                    blocks.append(("letters", []))
+                blocks[-1][1].append(token)
+            elif token in number_words or token.isdigit():
+                if not blocks or blocks[-1][0] != "number":
+                    blocks.append(("number", []))
+                blocks[-1][1].append(token)
+        if blocks:
+            output: list[str] = []
+            part_index = 0
+            for kind, block_tokens in blocks:
+                if part_index >= len(target_parts):
+                    output = []
+                    break
+                expected_kind = "letters" if target_parts[part_index].isalpha() else "number"
+                if kind != expected_kind:
+                    output = []
+                    break
+                if kind == "letters":
+                    value = "".join(block_tokens).upper()
+                    part_index += 1
+                else:
+                    width = widths[part_index] or 0
+                    parsed_number = _identifier_number(" ".join(block_tokens), width)
+                    if parsed_number is None:
+                        output = []
+                        break
+                    value = parsed_number
+                    part_index += 1
+                output.append(value)
+            if output and part_index == len(target_parts):
+                parsed_code = "".join(output)
+                if parsed_code == target_compact:
+                    return re.sub(r"[^A-Za-z0-9]", "", item.value).upper()
         parts = [part.strip() for part in text.split(",")]
         if len(parts) >= 4:
             prefix = "".join(re.findall(r"\b[A-Za-z]\b", parts[0])).upper()
@@ -442,8 +499,8 @@ def _identifier_value(text: str, item: Item) -> str | None:
     # Acronyms use their written code, not accepted pronunciation aliases.
     target_key = entity_key(target).upper()
     letters = "".join(token.upper() for token in _tokens(text) if len(token) == 1 and token.isalpha())
-    compact = re.sub(r"[^A-Za-z0-9&]", "", text).upper().replace("AND", "&")
-    target_compact = re.sub(r"[^A-Za-z0-9&]", "", target).upper()
+    compact = re.sub(r"[^A-Za-z0-9&]", "", re.sub(r"\band\b", "&", text, flags=re.I)).upper()
+    target_compact = re.sub(r"[^A-Za-z0-9&]", "", re.sub(r"\band\b", "&", target, flags=re.I)).upper()
     if letters == target_key or compact == target_compact:
         return item.value
     return None
@@ -464,6 +521,22 @@ def normalize_transcript(transcript: str, item: Item) -> str | None:
     if item.category == "phone_id_acronym":
         return _identifier_value(transcript, item)
     return None
+
+
+def _phone_equal(left: str, right: str) -> bool:
+    """Compare phone digits and require extensions to match exactly."""
+    def parts(value: str) -> tuple[str, str | None]:
+        match = re.fullmatch(r"\s*\+?(\d+)\s*(?:ext\s*(\d+))?\s*", value, re.I)
+        return (match.group(1), match.group(2)) if match else ("", None)
+
+    left_digits, left_ext = parts(left)
+    right_digits, right_ext = parts(right)
+    if not left_digits or left_ext != right_ext:
+        return False
+    if left_digits == right_digits:
+        return True
+    return ((len(left_digits) == 11 and left_digits.startswith("1") and left_digits[1:] == right_digits)
+            or (len(right_digits) == 11 and right_digits.startswith("1") and right_digits[1:] == left_digits))
 
 
 def score_transcript(transcript: str, item: Item) -> bool:
@@ -497,10 +570,9 @@ def score_transcript(transcript: str, item: Item) -> bool:
         return parsed == item.value
     if item.category == "phone_id_acronym" and parsed is not None:
         if " ext " in item.value.casefold():
-            return parsed.casefold() == item.value.casefold()
+            return _phone_equal(parsed, item.value)
         if item.target_span.lstrip().startswith("+"):
-            target = re.sub(r"\D", "", item.value)
-            actual = re.sub(r"\D", "", parsed)
-            return actual == target or (len(target) == 11 and target.startswith("1") and actual == target[1:])
-        return parsed.upper().replace("AND", "&") == item.value.upper().replace("AND", "&")
+            return _phone_equal(parsed, item.value)
+        normalized_code = lambda value: re.sub(r"[^A-Z0-9&]", "", re.sub(r"\band\b", "&", value, flags=re.I).upper())
+        return normalized_code(parsed) == normalized_code(item.value)
     return parsed == item.value

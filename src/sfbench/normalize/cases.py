@@ -8,10 +8,10 @@ from pathlib import Path
 from typing import Any
 
 from sfbench.items.schema import Item
-from .parser import entity_key, normalize_transcript, score_transcript
+from .parser import _phone_equal, entity_key, normalize_transcript, score_transcript
 
-REQUIRED_FIELDS = {"case_id", "item_id", "transcript", "proposed_value", "expected_pass", "checked", "exclude", "author", "verifier"}
-OPTIONAL_FIELDS = {"exclude_reason", "note", "original_proposed_value"}
+REQUIRED_FIELDS = {"case_id", "item_id", "transcript", "proposed_value", "expected_pass", "checked", "exclude", "author"}
+OPTIONAL_FIELDS = {"exclude_reason", "note", "original_proposed_value", "verifier"}
 VALUE_CATEGORIES = {"numbers", "dates_times", "currency", "phone_id_acronym"}
 
 
@@ -26,7 +26,7 @@ def read_cases(path: str | Path) -> list[dict[str, Any]]:
                 case = json.loads(line)
                 if not isinstance(case, dict) or not REQUIRED_FIELDS <= set(case) or set(case) - REQUIRED_FIELDS - OPTIONAL_FIELDS:
                     raise ValueError(f"case fields must include {sorted(REQUIRED_FIELDS)} and only optional {sorted(OPTIONAL_FIELDS)}")
-                for key in ("case_id", "item_id", "transcript", "proposed_value", "author", "verifier"):
+                for key in ("case_id", "item_id", "transcript", "proposed_value", "author"):
                     if not isinstance(case[key], str) or not case[key].strip():
                         raise ValueError(f"{key} must be a non-empty string")
                 for key in ("expected_pass", "checked", "exclude"):
@@ -35,6 +35,8 @@ def read_cases(path: str | Path) -> list[dict[str, Any]]:
                 for key in OPTIONAL_FIELDS & set(case):
                     if not isinstance(case[key], str):
                         raise ValueError(f"{key} must be a string")
+                if case["checked"] and (not case.get("verifier") or not case["verifier"].strip()):
+                    raise ValueError("checked cases must include a non-empty verifier")
                 if case["case_id"] in seen:
                     raise ValueError(f"duplicate case_id: {case['case_id']}")
                 seen.add(case["case_id"])
@@ -68,7 +70,9 @@ def _values_equal(parsed: str | None, proposed: str, category: str) -> bool:
             return False
     if category == "phone_id_acronym":
         import re
-        normalize_code = lambda value: re.sub(r"[^A-Z0-9&]", "", value.upper()).replace("AND", "&")
+        if "+" in parsed or "+" in proposed or "ext" in parsed.casefold() or "ext" in proposed.casefold():
+            return _phone_equal(parsed, proposed)
+        normalize_code = lambda value: re.sub(r"[^A-Z0-9&]", "", re.sub(r"\band\b", "&", value, flags=re.I).upper())
         return normalize_code(parsed) == normalize_code(proposed)
     return parsed == proposed
 

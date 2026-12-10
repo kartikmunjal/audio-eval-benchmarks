@@ -79,7 +79,9 @@ def test_entity_key_maps_non_decomposing_letters() -> None:
 
 
 def test_numeric_currency_phone_and_time_equivalence() -> None:
-    assert score_transcript("15,636.00", make_item("numbers", "15,636", "15636"))
+    number = make_item("numbers", "15,636", "15636")
+    assert score_transcript("15,636.00", number)
+    assert not score_transcript("15,637.00", number)
     usd = make_item("currency", "$4", "4.00 USD")
     cad = make_item("currency", "C$4", "4.00 CAD")
     assert score_transcript("four dollars", usd)
@@ -91,6 +93,60 @@ def test_numeric_currency_phone_and_time_equivalence() -> None:
     item_12h = make_item("dates_times", "7:30 PM", "19:30")
     assert score_transcript("7:30 PM", item_12h)
     assert not score_transcript("7:30", item_12h)
+
+
+def test_currency_parser_handles_digit_word_hybrids_and_minor_units() -> None:
+    chf = make_item("currency", "CHF 744,321.05", "744321.05 CHF")
+    assert normalize_transcript("seven hundred forty-four thousand three hundred twenty-1 Swiss francs five rappen", chf) == "744321.05 CHF"
+    eur = make_item("currency", "€108.662,25", "108662.25 EUR")
+    assert score_transcript("108,662 euros and 25 cents", eur)
+    cad = make_item("currency", "C$656,282.75", "656282.75 CAD")
+    assert score_transcript("656,282.75 Canadian dollars", cad)
+    jpy = make_item("currency", "¥659,668", "659668 JPY")
+    assert score_transcript("6 hundred fifty-nine thousand six hundred sixty-eight yen", jpy)
+
+
+def test_number_parser_handles_decimal_scale_words() -> None:
+    item = make_item("numbers", "83,809,000,000", "83809000000")
+    assert score_transcript("83.809 billion", item)
+
+
+def test_date_parser_handles_ordinal_day_before_month_and_digit_year() -> None:
+    item = make_item("dates_times", "01/10/2029", "2029-10-01")
+    assert score_transcript("1st of October 2029", item)
+    assert score_transcript("the sixth of December, 2 thousand twenty-four",
+                            make_item("dates_times", "06/12/2024", "2024-12-06"))
+    assert score_transcript("October 1st twenty twenty-nine",
+                            make_item("dates_times", "01/10/2029", "2029-10-01"))
+
+
+def test_clock_parser_handles_punctuation_and_compact_24_hour_form() -> None:
+    item = make_item("dates_times", "9:15 PM", "21:15")
+    assert score_transcript("9:15 p.m.", item)
+    assert score_transcript("0600", make_item("dates_times", "06:00", "06:00"))
+
+
+def test_spoken_id_requires_every_letter_and_digit() -> None:
+    item = make_item("phone_id_acronym", "TR-1438-M3", "TR1438M3")
+    assert score_transcript("t r one thousand four hundred thirty-eight m three", item)
+    assert not score_transcript("t r one thousand four hundred thirty-eight m two", item)
+    assert not score_transcript("t r one thousand four hundred thirty-eight", item)
+    assert not score_transcript("t r one thousand four hundred thirty-eight m", item)
+
+
+def test_acronym_and_equals_ampersand_without_changing_embedded_and() -> None:
+    acronym = make_item("phone_id_acronym", "R&D", "R&D")
+    brand = make_item("phone_id_acronym", "BRAND", "BRAND")
+    assert score_transcript("R and D", acronym)
+    assert score_transcript("BRAND", brand)
+
+
+def test_phone_extension_must_match_but_plus_one_may_be_omitted() -> None:
+    item = make_item("phone_id_acronym", "+1 (415) 555-0199 ext. 42", "+14155550199 ext 42")
+    assert score_transcript("415 555 0199 extension 42", item)
+    assert not score_transcript("415 555 0199", item)
+    assert not score_transcript("415 555 0199 extension 43", item)
+    assert not score_transcript("415 555 0189 extension 42", item)
 
 
 def test_ordinal_target_requires_ordinal_transcript() -> None:
@@ -106,6 +162,17 @@ def test_verified_case_schema_and_optional_fields(tmp_path: Path) -> None:
         "case_id": "synthetic-case", "item_id": "synthetic-test-item", "transcript": "sample",
         "proposed_value": "NO_MATCH", "expected_pass": False, "checked": True, "exclude": False,
         "author": "Codex", "verifier": "Claude", "exclude_reason": "", "note": "synthetic",
+    }
+    path.write_text(json.dumps(row) + "\n", encoding="utf-8")
+    assert read_cases(path) == [row]
+
+
+def test_unverified_draft_case_may_omit_verifier(tmp_path: Path) -> None:
+    path = tmp_path / "draft-cases.jsonl"
+    row = {
+        "case_id": "draft-case", "item_id": "synthetic-test-item", "transcript": "sample",
+        "proposed_value": "NO_MATCH", "expected_pass": False, "checked": False, "exclude": False,
+        "author": "codex",
     }
     path.write_text(json.dumps(row) + "\n", encoding="utf-8")
     assert read_cases(path) == [row]
