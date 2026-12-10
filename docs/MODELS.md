@@ -1,0 +1,22 @@
+# Local model inventory
+
+Inference loaders verify every model file against this inventory before loading
+or invoking a model. SHA-256 values are for the exact files in the local model
+directories. Whisper is pinned to revision
+`97ff8e2b962f6284bb3254c54a7bb6c03379f54f`.
+
+| File | Source URL | Revision | SHA256 |
+| --- | --- | --- | --- |
+| `models/piper/en_US-lessac-medium.onnx` | https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/lessac/medium/en_US-lessac-medium.onnx | `v1.0.0` | `5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f` |
+| `models/piper/en_US-lessac-medium.onnx.json` | https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/lessac/medium/en_US-lessac-medium.onnx.json | `v1.0.0` | `efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0` |
+| `models/whisper-small/added_tokens.json` | https://huggingface.co/openai/whisper-small/resolve/97ff8e2b962f6284bb3254c54a7bb6c03379f54f/added_tokens.json | `97ff8e2b962f6284bb3254c54a7bb6c03379f54f` | `9715fd2243b6f06a5858b5e32950d2853f73dd5bc201aafcf76f5082a2d8acd1` |
+| `models/whisper-small/config.json` | https://huggingface.co/openai/whisper-small/resolve/97ff8e2b962f6284bb3254c54a7bb6c03379f54f/config.json | `97ff8e2b962f6284bb3254c54a7bb6c03379f54f` | `e6a2b489da1b5aed65a8eb8d1e7466fa867ad5643a8bc138ba708bd56b2875c4` |
+| `models/whisper-small/generation_config.json` | https://huggingface.co/openai/whisper-small/resolve/97ff8e2b962f6284bb3254c54a7bb6c03379f54f/generation_config.json | `97ff8e2b962f6284bb3254c54a7bb6c03379f54f` | `71565b8ef50d0bf7a1193ed4bbed195b94e70c18894d81bba2f1233dcec3ab53` |
+| `models/whisper-small/merges.txt` | https://huggingface.co/openai/whisper-small/resolve/97ff8e2b962f6284bb3254c54a7bb6c03379f54f/merges.txt | `97ff8e2b962f6284bb3254c54a7bb6c03379f54f` | `2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6` |
+| `models/whisper-small/model.safetensors` | https://huggingface.co/openai/whisper-small/resolve/97ff8e2b962f6284bb3254c54a7bb6c03379f54f/model.safetensors | `97ff8e2b962f6284bb3254c54a7bb6c03379f54f` | `1d7734884874f1a1513ed9aa760a4f8e97aaa02fd6d93a3a85d27b2ae9ca596b` |
+| `models/whisper-small/normalizer.json` | https://huggingface.co/openai/whisper-small/resolve/97ff8e2b962f6284bb3254c54a7bb6c03379f54f/normalizer.json | `97ff8e2b962f6284bb3254c54a7bb6c03379f54f` | `bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd` |
+| `models/whisper-small/preprocessor_config.json` | https://huggingface.co/openai/whisper-small/resolve/97ff8e2b962f6284bb3254c54a7bb6c03379f54f/preprocessor_config.json | `97ff8e2b962f6284bb3254c54a7bb6c03379f54f` | `9b5cd03a36fbb8a627c64d98a5b5b126ead95a77720723944487311f0110b666` |
+| `models/whisper-small/special_tokens_map.json` | https://huggingface.co/openai/whisper-small/resolve/97ff8e2b962f6284bb3254c54a7bb6c03379f54f/special_tokens_map.json | `97ff8e2b962f6284bb3254c54a7bb6c03379f54f` | `e67ae3a0aaa99abcd9f187138e12db1f65c16a14761c50ef10eef2c174a7a691` |
+| `models/whisper-small/tokenizer.json` | https://huggingface.co/openai/whisper-small/resolve/97ff8e2b962f6284bb3254c54a7bb6c03379f54f/tokenizer.json | `97ff8e2b962f6284bb3254c54a7bb6c03379f54f` | `27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566` |
+| `models/whisper-small/tokenizer_config.json` | https://huggingface.co/openai/whisper-small/resolve/97ff8e2b962f6284bb3254c54a7bb6c03379f54f/tokenizer_config.json | `97ff8e2b962f6284bb3254c54a7bb6c03379f54f` | `2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce` |
+| `models/whisper-small/vocab.json` | https://huggingface.co/openai/whisper-small/resolve/97ff8e2b962f6284bb3254c54a7bb6c03379f54f/vocab.json | `97ff8e2b962f6284bb3254c54a7bb6c03379f54f` | `8f680bba319e01a653d2e8a5dbc17a9157179e0576e6ce74ce0c06356c6e24f9` |

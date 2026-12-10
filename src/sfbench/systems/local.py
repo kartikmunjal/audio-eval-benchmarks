@@ -11,6 +11,8 @@ import subprocess
 import tempfile
 from typing import Mapping
 
+from .manifest import verify_model_files
+
 WHISPER_MODEL = "openai/whisper-small"
 WHISPER_REVISION = "97ff8e2b962f6284bb3254c54a7bb6c03379f54f"
 
@@ -42,12 +44,17 @@ class PiperTTS:
         binary: str | Path | None = None,
         voice_models: Mapping[str, str | Path] | None = None,
     ) -> None:
-        configured_model = model_path or os.environ.get("PIPER_MODEL")
+        bundled_voice = Path("models/piper/en_US-lessac-medium.onnx")
+        configured_model = model_path or os.environ.get("PIPER_MODEL") or (bundled_voice if bundled_voice.is_file() else None)
         if not configured_model:
             raise RuntimeError("Set PIPER_MODEL to a local Piper .onnx voice model before running smoke.")
         self.model_path = Path(configured_model).expanduser()
-        self.binary = str(binary or os.environ.get("PIPER_BIN") or shutil.which("piper") or "piper")
         self.voice_models = {key: Path(value).expanduser() for key, value in (voice_models or {}).items()}
+        model_assets = [self.model_path, Path(str(self.model_path) + ".json")]
+        for model in self.voice_models.values():
+            model_assets.extend([model, Path(str(model) + ".json")])
+        verify_model_files(model_assets)
+        self.binary = str(binary or os.environ.get("PIPER_BIN") or shutil.which("piper") or "piper")
         try:
             version_result = subprocess.run([self.binary, "--version"], check=False, capture_output=True,
                                             text=True, timeout=5)
@@ -85,7 +92,7 @@ class PiperTTS:
 
 
 class WhisperSmallRecognizer:
-    """Transformers Whisper-small at a pinned revision, loaded from local cache only."""
+    """Transformers Whisper-small at a pinned revision, loaded from verified local files."""
 
     name = WHISPER_MODEL
     def __init__(self) -> None:
@@ -103,12 +110,15 @@ class WhisperSmallRecognizer:
             import torch
             from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor, pipeline
         except ImportError as exc:
-            raise RuntimeError("Install the 'systems' extra to use local Whisper: pip install -e '.[systems]'.") from exc
+            raise RuntimeError("Install the 'systems' extra to use local Whisper: uv sync --extra systems --extra dev.") from exc
+        model_dir = Path("models/whisper-small")
+        model_files = sorted(path for path in model_dir.iterdir() if path.is_file())
+        verify_model_files(model_files)
         processor = AutoProcessor.from_pretrained(
-            WHISPER_MODEL, revision=WHISPER_REVISION, local_files_only=True,
+            str(model_dir), local_files_only=True,
         )
         model = AutoModelForSpeechSeq2Seq.from_pretrained(
-            WHISPER_MODEL, revision=WHISPER_REVISION, local_files_only=True,
+            str(model_dir), local_files_only=True,
             torch_dtype=torch.float32,
         )
         device = 0 if torch.cuda.is_available() else -1

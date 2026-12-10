@@ -9,6 +9,7 @@ from sfbench.items.overlap import find_training_overlaps
 from sfbench.items.schema import write_jsonl
 from sfbench.stats.tagged import tagged_item_summary
 from sfbench.systems.cache import CachedRecognizer, CachedTextToSpeech
+from sfbench.systems.manifest import verify_model_files
 from sfbench.systems.smoke import run_smoke, smoke_items
 from sfbench.systems.stubs import AdaptedWhisperRecognizer, DeepgramTTS, EdgeTTS, ElevenLabsSTT
 from sfbench.training import run_with_overlap_check
@@ -119,6 +120,24 @@ def test_system_caches_process_each_input_once(tmp_path: Path) -> None:
     assert cached_asr.transcribe(second) == "same words"
     assert tts.calls == 1
     assert asr.calls == 1
+
+
+def test_model_loader_manifest_rejects_modified_assets(tmp_path: Path) -> None:
+    asset = tmp_path / "model.bin"
+    asset.write_bytes(b"verified model")
+    import hashlib
+
+    digest = hashlib.sha256(asset.read_bytes()).hexdigest()
+    manifest = tmp_path / "MODELS.md"
+    manifest.write_text(
+        f"| File | Source URL | Revision | SHA256 |\n| --- | --- | --- | --- |\n"
+        f"| `model.bin` | local | test | `{digest}` |\n",
+        encoding="utf-8",
+    )
+    verify_model_files([asset], manifest_path=manifest, project_root=tmp_path)
+    asset.write_bytes(b"changed model")
+    with pytest.raises(ValueError, match="model SHA256 mismatch"):
+        verify_model_files([asset], manifest_path=manifest, project_root=tmp_path)
 
 
 def test_smoke_selects_only_dev_and_runs_ten_items(tmp_path: Path) -> None:
