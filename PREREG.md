@@ -110,3 +110,13 @@ If H2 fails, stop after phase 3. Publish the benchmark, H1, and the A/B/C table.
 If a vendor's terms block benchmarking or publishing scores, drop that system and note it in the README.
 
 Do not change any margin, threshold, metric, or seed count after seeing a test-split result. Dev-split results may inform engineering only.
+
+## Amendment 2 (2026-12-10, before any phase 1 result)
+- Pronunciation labels for names and domain terms come from WikiPron (IPA from Wiktionary, human-edited), English-section IPA preferred, source-language IPA otherwise, source recorded per item. Items with no WikiPron entry for every token move to an "unverified" tier reported separately and excluded from primary metrics.
+- Phoneme measure (secondary metric for names, domain terms and word acronyms): TTS audio is transcribed by a pretrained phoneme recognizer; phoneme error rate (PER) against each accepted IPA variant, minimum taken. An item passes if PER <= tau.
+- Phoneme scorer validation gate: tau is chosen on a calibration half of the validation audio set (human recordings from Wikimedia Commons paired with their own IPA as positives and with the IPA of a similar different word as negatives). On the held-out half, accuracy at tau must be >= 90% on positives and >= 90% on negatives. If the gate fails, the phoneme measure is reported as exploratory only.
+- H1 attribution uses the phoneme measure on the TTS side where available: phonemes correct and round trip failed counts toward the recognizer.
+- Spelling/pronunciation mismatch is defined empirically after phase 1 as items where phonemes pass and the round trip fails for every recognizer; the four preregistered tags (names-0002, -0019, -0039, -0056) are kept as-is.
+- Natural split: real Wikipedia sentences containing each phenomenon, evaluation only, never used for training, reported separately as a replication of the controlled split. Primary hypothesis tests stay on the controlled split.
+- Label reliability: validation cases and natural-split labels are rated by three independent model raters (Codex draft, Claude, a local open model). Pairwise Cohen's kappa and Fleiss' kappa are reported; cases where the majority disagrees with the final label are reviewed by the author.
+- The human listening check is removed; pronunciation is judged automatically by the validated phoneme measure.
