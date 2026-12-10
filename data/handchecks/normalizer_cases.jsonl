@@ -1,0 +1,150 @@
+{"case_id":"currency-hc-001","item_id":"currency-0045","transcript":"four hundred seventy-four thousand two hundred eighty-five Australian dollars and five cents","proposed_value":"474285.05 AUD","checked":false,"author":"codex"}
+{"case_id":"currency-hc-002","item_id":"currency-0119","transcript":"three hundred and ninety-five thousand seven hundred and fifty-one swiss francs and seventy-five rappen","proposed_value":"395751.75 CHF","checked":false,"author":"codex"}
+{"case_id":"currency-hc-003","item_id":"currency-0111","transcript":"seven hundred forty-four thousand three hundred twenty-1 Swiss francs  five rappen","proposed_value":"744321.05 CHF","checked":false,"author":"codex"}
+{"case_id":"currency-hc-004","item_id":"currency-0056","transcript":"6 hundred  fifty-nine thousand six hundred  sixty-eight yen","proposed_value":"659668 JPY","checked":false,"author":"codex"}
+{"case_id":"currency-hc-005","item_id":"currency-0066","transcript":"nine hundred fifty-five thousand five hundred fifty euros  1 cent","proposed_value":"955550.01 EUR","checked":false,"author":"codex"}
+{"case_id":"currency-hc-006","item_id":"currency-0082","transcript":"forty-seven thousand one hundred twenty euros and ten cents","proposed_value":"47120.10 EUR","checked":false,"author":"codex"}
+{"case_id":"currency-hc-007","item_id":"currency-0044","transcript":"nine hundred and eighty-four thousand one hundred and ninety-nine canadian dollars and ten cents","proposed_value":"984199.10 CAD","checked":false,"author":"codex"}
+{"case_id":"currency-hc-008","item_id":"currency-0098","transcript":"5 thousand six hundred fifty-eight euros","proposed_value":"5658.00 EUR","checked":false,"author":"codex"}
+{"case_id":"currency-hc-009","item_id":"currency-0113","transcript":"1 hundred  forty-five thousand seven hundred  ninety-seven dollars  one cent","proposed_value":"145797.01 USD","checked":false,"author":"codex"}
+{"case_id":"currency-hc-010","item_id":"currency-0095","transcript":"1 hundred forty thousand three hundred three Swiss francs  seventy-five rappen","proposed_value":"140303.75 CHF","checked":false,"author":"codex"}
+{"case_id":"currency-hc-011","item_id":"currency-0051","transcript":"two hundred ninety-three thousand six hundred twenty-three pounds and ninety-nine pence","proposed_value":"293623.99 GBP","checked":false,"author":"codex"}
+{"case_id":"currency-hc-012","item_id":"currency-0108","transcript":"seven hundred and thirty-seven thousand eight hundred and seventy-nine canadian dollars and ninety-nine cents","proposed_value":"737879.99 CAD","checked":false,"author":"codex"}
+{"case_id":"currency-hc-013","item_id":"currency-0004","transcript":"six hundred fifty-six thousand 2 hundred eighty-two Canadian dollars  seventy-five cents","proposed_value":"656282.75 CAD","checked":false,"author":"codex"}
+{"case_id":"currency-hc-014","item_id":"currency-0039","transcript":"six hundred  five thousand seven hundred  ninety-1 Swiss francs  ninety-nine rappen","proposed_value":"605791.99 CHF","checked":false,"author":"codex"}
+{"case_id":"currency-hc-015","item_id":"currency-0033","transcript":"seven hundred forty-3 thousand eight hundred eighty-nine dollars  ten cents","proposed_value":"743889.10 USD","checked":false,"author":"codex"}
+{"case_id":"currency-hc-016","item_id":"currency-0106","transcript":"five hundred thirty-four thousand two hundred ninety-one euros and seventy-five cents","proposed_value":"534291.75 EUR","checked":false,"author":"codex"}
+{"case_id":"currency-hc-017","item_id":"currency-0038","transcript":"eight thousand three hundred and thirty-five rupees and ten paise","proposed_value":"8335.10 INR","checked":false,"author":"codex"}
+{"case_id":"currency-hc-018","item_id":"currency-0040","transcript":"eight hundred thirty thousand 1 hundred fifty-one yen","proposed_value":"830151 JPY","checked":false,"author":"codex"}
+{"case_id":"currency-hc-019","item_id":"currency-0029","transcript":"three hundred  forty-eight thousand two hundred  sixty-eight Australian dollars  1 cent","proposed_value":"348268.01 AUD","checked":false,"author":"codex"}
+{"case_id":"currency-hc-020","item_id":"currency-0042","transcript":"seven hundred sixty-six thousand fifty-1 euros  fifty cents","proposed_value":"766051.50 EUR","checked":false,"author":"codex"}
+{"case_id":"currency-hc-021","item_id":"currency-0032","transcript":"two hundred forty-nine thousand five hundred sixty yen","proposed_value":"249560 JPY","checked":false,"author":"codex"}
+{"case_id":"currency-hc-022","item_id":"currency-0067","transcript":"three hundred and seventy-nine thousand four hundred and seven pounds and ninety-nine pence","proposed_value":"379407.99 GBP","checked":false,"author":"codex"}
+{"case_id":"currency-hc-023","item_id":"currency-0006","transcript":"four lakh fifty-2 thousand five hundred eighteen rupees  ten paise","proposed_value":"452518.10 INR","checked":false,"author":"codex"}
+{"case_id":"currency-hc-024","item_id":"currency-0114","transcript":"six hundred  fifty-seven thousand seven hundred  fifty-seven euros  twenty-5 cents","proposed_value":"657757.25 EUR","checked":false,"author":"codex"}
+{"case_id":"currency-hc-025","item_id":"currency-0085","transcript":"2 hundred seventy-seven thousand four hundred eighteen Australian dollars","proposed_value":"277418.00 AUD","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-001","item_id":"dates_times-0061","transcript":"February tenth, two thousand twenty-six","proposed_value":"2026-02-10","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-002","item_id":"dates_times-0066","transcript":"the tenth of february twenty twenty-six","proposed_value":"2026-02-10","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-003","item_id":"dates_times-0043","transcript":"October twelfth, 2 thousand  twenty","proposed_value":"2020-10-12","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-004","item_id":"dates_times-0063","transcript":"05/06/2027","proposed_value":"2027-05-06","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-005","item_id":"dates_times-0045","transcript":"11/06/2027","proposed_value":"2027-11-06","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-006","item_id":"dates_times-0041","transcript":"January tenth, two thousand twenty-nine","proposed_value":"2029-01-10","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-007","item_id":"dates_times-0065","transcript":"october second twenty twenty-six","proposed_value":"2026-10-02","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-008","item_id":"dates_times-0096","transcript":"twenty-1 ten","proposed_value":"21:10","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-009","item_id":"dates_times-0030","transcript":"September 6, 2030","proposed_value":"2030-09-06","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-010","item_id":"dates_times-0068","transcript":"06/01/2026","proposed_value":"2026-01-06","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-011","item_id":"dates_times-0087","transcript":"eight fifty A M","proposed_value":"08:50","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-012","item_id":"dates_times-0086","transcript":"three fifty a m","proposed_value":"03:50","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-013","item_id":"dates_times-0090","transcript":"5 forty-five A M","proposed_value":"05:45","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-014","item_id":"dates_times-0022","transcript":"June 18, 2032","proposed_value":"2032-06-18","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-015","item_id":"dates_times-0019","transcript":"December 1, 2032","proposed_value":"2032-12-01","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-016","item_id":"dates_times-0038","transcript":"April eighth, two thousand twenty-nine","proposed_value":"2029-04-08","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-017","item_id":"dates_times-0059","transcript":"march twelfth twenty twenty","proposed_value":"2020-03-12","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-018","item_id":"dates_times-0050","transcript":"the sixth of December, 2 thousand  twenty-four","proposed_value":"2024-12-06","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-019","item_id":"dates_times-0007","transcript":"May 4, 2029","proposed_value":"2029-05-04","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-020","item_id":"dates_times-0012","transcript":"March 7, 2032","proposed_value":"2032-03-07","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-021","item_id":"dates_times-0107","transcript":"seventeen oh five","proposed_value":"17:05","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-022","item_id":"dates_times-0033","transcript":"september twenty-third twenty thirty-two","proposed_value":"2032-09-23","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-023","item_id":"dates_times-0003","transcript":"November tenth, 2 thousand  thirty","proposed_value":"2030-11-10","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-024","item_id":"dates_times-0076","transcript":"nine o'clock P M","proposed_value":"21:00","checked":false,"author":"codex"}
+{"case_id":"dates_times-hc-025","item_id":"dates_times-0021","transcript":"April 17, 2031","proposed_value":"2031-04-17","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-001","item_id":"domain_terms-0094","transcript":"loo-koh-sy-TOH-sis","proposed_value":"leukocytosis","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-002","item_id":"domain_terms-0117","transcript":"per stur-peez","proposed_value":"per stirpes","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-003","item_id":"domain_terms-0029","transcript":"dok-see-SY-kleen","proposed_value":"doxycycline","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-004","item_id":"domain_terms-0084","transcript":"price to book ray shee oh","proposed_value":"price-to-book ratio","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-005","item_id":"domain_terms-0049","transcript":"in ter ay lee uh","proposed_value":"inter alia","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-006","item_id":"domain_terms-0076","transcript":"kun-VER-tuh-bul dih-BEN-chur","proposed_value":"convertible debenture","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-007","item_id":"domain_terms-0124","transcript":"cross currency bay-sis","proposed_value":"cross-currency basis","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-008","item_id":"domain_terms-0053","transcript":"ih-STOP-ul","proposed_value":"estoppel","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-009","item_id":"domain_terms-0093","transcript":"hy drok see yoo ree uh","proposed_value":"hydroxyurea","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-010","item_id":"domain_terms-0011","transcript":"oh muh liz oo mab","proposed_value":"omalizumab","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-011","item_id":"domain_terms-0041","transcript":"eks PAR-tee","proposed_value":"ex parte","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-012","item_id":"domain_terms-0123","transcript":"doo-ray-shun matching","proposed_value":"duration matching","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-013","item_id":"domain_terms-0060","transcript":"lis PEN-denz","proposed_value":"lis pendens","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-014","item_id":"domain_terms-0019","transcript":"an jee oh ten sin oh jen","proposed_value":"angiotensinogen","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-015","item_id":"domain_terms-0025","transcript":"brad ee uh rith mee uh","proposed_value":"bradyarrhythmia","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-016","item_id":"domain_terms-0126","transcript":"ly-uh-BIL-ih-tee driven investing","proposed_value":"liability-driven investing","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-017","item_id":"domain_terms-0074","transcript":"s o f r swap spread","proposed_value":"sofr swap spread","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-018","item_id":"domain_terms-0040","transcript":"NOH-loh kun-10-duh-ree","proposed_value":"nolo contendere","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-019","item_id":"domain_terms-0100","transcript":"zan thoh kroh mee uh","proposed_value":"xanthochromia","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-020","item_id":"domain_terms-0014","transcript":"sef try ak sohn","proposed_value":"ceftriaxone","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-021","item_id":"domain_terms-0119","transcript":"NEG-uh-tiv kon-VEK-sih-tee","proposed_value":"negative convexity","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-022","item_id":"domain_terms-0038","transcript":"menz ray-uh","proposed_value":"mens rea","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-023","item_id":"domain_terms-0059","transcript":"rez IP-suh LOK-wih-ter","proposed_value":"res ipsa loquitur","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-024","item_id":"domain_terms-0024","transcript":"ih rith roh poy uh tin","proposed_value":"erythropoietin","checked":false,"author":"codex"}
+{"case_id":"domain_terms-hc-025","item_id":"domain_terms-0006","transcript":"lee voh thy rok seen","proposed_value":"levothyroxine","checked":false,"author":"codex"}
+{"case_id":"names-hc-001","item_id":"names-0120","transcript":"LOO-sid MOH-terz","proposed_value":"Lucid Motors","checked":false,"author":"codex"}
+{"case_id":"names-hc-002","item_id":"names-0119","transcript":"riv-ee-un","proposed_value":"Rivian","checked":false,"author":"codex"}
+{"case_id":"names-hc-003","item_id":"names-0019","transcript":"hoh-SEH CHUM-lee","proposed_value":"José Cholmondeley","checked":false,"author":"codex"}
+{"case_id":"names-hc-004","item_id":"names-0056","transcript":"As-ling CHUM-lee","proposed_value":"Aisling Cholmondeley","checked":false,"author":"codex"}
+{"case_id":"names-hc-005","item_id":"names-0084","transcript":"steh-LAN-tis","proposed_value":"Stellantis","checked":false,"author":"codex"}
+{"case_id":"names-hc-006","item_id":"names-0055","transcript":"shyaow-ming kas-tah-NYEH-dah","proposed_value":"Xiaoming Castañeda","checked":false,"author":"codex"}
+{"case_id":"names-hc-007","item_id":"names-0075","transcript":"at-lass-ee-un","proposed_value":"Atlassian","checked":false,"author":"codex"}
+{"case_id":"names-hc-008","item_id":"names-0070","transcript":"lok-see-TAHN","proposed_value":"L'Occitane","checked":false,"author":"codex"}
+{"case_id":"names-hc-009","item_id":"names-0017","transcript":"eye-TO fits-JAIR-uld","proposed_value":"Aitor Fitzgerald","checked":false,"author":"codex"}
+{"case_id":"names-hc-010","item_id":"names-0046","transcript":"chee-mah-MAHN-dah shree-nee-VAH-sun","proposed_value":"Chimamanda Srinivasan","checked":false,"author":"codex"}
+{"case_id":"names-hc-011","item_id":"names-0090","transcript":"MEE-luh","proposed_value":"Miele","checked":false,"author":"codex"}
+{"case_id":"names-hc-012","item_id":"names-0083","transcript":"moh-et hen-uh-see","proposed_value":"Moët Hennessy","checked":false,"author":"codex"}
+{"case_id":"names-hc-013","item_id":"names-0086","transcript":"NOH-voh NOR-disk","proposed_value":"Novo Nordisk","checked":false,"author":"codex"}
+{"case_id":"names-hc-014","item_id":"names-0026","transcript":"pree-YUNG-kah koo-RAY-see","proposed_value":"Priyanka Qureshi","checked":false,"author":"codex"}
+{"case_id":"names-hc-015","item_id":"names-0041","transcript":"ee-NYAH-kee chy-KOF-skee","proposed_value":"Iñaki Tchaikovsky","checked":false,"author":"codex"}
+{"case_id":"names-hc-016","item_id":"names-0079","transcript":"P W C","proposed_value":"PwC","checked":false,"author":"codex"}
+{"case_id":"names-hc-017","item_id":"names-0093","transcript":"ad-ee-en","proposed_value":"Adyen","checked":false,"author":"codex"}
+{"case_id":"names-hc-018","item_id":"names-0069","transcript":"SUR-streh-neh GREH-neh","proposed_value":"Søstrene Grene","checked":false,"author":"codex"}
+{"case_id":"names-hc-019","item_id":"names-0082","transcript":"A P MUR-ler","proposed_value":"A.P. Møller","checked":false,"author":"codex"}
+{"case_id":"names-hc-020","item_id":"names-0049","transcript":"TAH-boh koh-VAL-chik","proposed_value":"Thabo Kowalczyk","checked":false,"author":"codex"}
+{"case_id":"names-hc-021","item_id":"names-0051","transcript":"pree-YUNG-kah DVOR-zhahk","proposed_value":"Priyanka Dvořák","checked":false,"author":"codex"}
+{"case_id":"names-hc-022","item_id":"names-0007","transcript":"soh-cheetl doo-bwah","proposed_value":"Xochitl Dubois","checked":false,"author":"codex"}
+{"case_id":"names-hc-023","item_id":"names-0040","transcript":"ZBEEG-nyef SHCHENS-nih","proposed_value":"Zbigniew Szczęsny","checked":false,"author":"codex"}
+{"case_id":"names-hc-024","item_id":"names-0009","transcript":"win sree-nee-VAH-sun","proposed_value":"Nguyen Srinivasan","checked":false,"author":"codex"}
+{"case_id":"names-hc-025","item_id":"names-0038","transcript":"WOO-kash oh-SHAW-nuh-see","proposed_value":"Łukasz O'Shaughnessy","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-001","item_id":"numbers-0020","transcript":"two hundred fifty-two thousand six","proposed_value":"252006","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-002","item_id":"numbers-0101","transcript":"twenty-six billion four hundred and thirty-seven million","proposed_value":"26437000000","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-003","item_id":"numbers-0026","transcript":"2 hundred thirty-sixth","proposed_value":"236","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-004","item_id":"numbers-0039","transcript":"2 hundred  eighty-second","proposed_value":"282","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-005","item_id":"numbers-0036","transcript":"7 hundred twenty-fourth","proposed_value":"724","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-006","item_id":"numbers-0034","transcript":"eight hundred sixty-second","proposed_value":"862","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-007","item_id":"numbers-0074","transcript":"three hundred and fifty-eight million one hundred and twenty-nine thousand","proposed_value":"358129000","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-008","item_id":"numbers-0017","transcript":"eight hundred thirty-three thousand six hundred sixty-2","proposed_value":"833662","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-009","item_id":"numbers-0032","transcript":"1 hundred  eighty-seventh","proposed_value":"187","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-010","item_id":"numbers-0109","transcript":"seventy-five billion 1 hundred twenty-two million","proposed_value":"75122000000","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-011","item_id":"numbers-0069","transcript":"six thousand nine hundred sixty-eight point five zero zero","proposed_value":"6968.500","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-012","item_id":"numbers-0011","transcript":"six hundred and sixty-nine thousand three hundred and fifty-three","proposed_value":"669353","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-013","item_id":"numbers-0105","transcript":"eighty-4 billion six hundred eighty-five million","proposed_value":"84685000000","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-014","item_id":"numbers-0062","transcript":"twenty thousand one hundred  seventy-one point seven five 0","proposed_value":"20171.750","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-015","item_id":"numbers-0107","transcript":"nineteen billion 5 hundred fifty-six million","proposed_value":"19556000000","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-016","item_id":"numbers-0115","transcript":"ninety-six billion two hundred eighty-five million","proposed_value":"96285000000","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-017","item_id":"numbers-0014","transcript":"eight hundred and seven thousand one hundred and forty-five","proposed_value":"807145","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-018","item_id":"numbers-0044","transcript":"8 hundred forty-eighth","proposed_value":"848","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-019","item_id":"numbers-0116","transcript":"ninety-nine billion 6 hundred  fifteen million","proposed_value":"99615000000","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-020","item_id":"numbers-0055","transcript":"thirty-seven thousand seven hundred sixty-two point one 0","proposed_value":"37762.10","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-021","item_id":"numbers-0061","transcript":"twenty-four thousand seven hundred thirty-six point five zero zero","proposed_value":"24736.500","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-022","item_id":"numbers-0005","transcript":"three hundred and ninety-two thousand eight hundred and forty-six","proposed_value":"392846","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-023","item_id":"numbers-0082","transcript":"five hundred sixty-nine million forty-3 thousand","proposed_value":"569043000","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-024","item_id":"numbers-0060","transcript":"thirteen thousand eight hundred  thirty-two point two five 0","proposed_value":"13832.250","checked":false,"author":"codex"}
+{"case_id":"numbers-hc-025","item_id":"numbers-0042","transcript":"4 hundred fifth","proposed_value":"405","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-001","item_id":"phone_id_acronym-0071","transcript":"A B, one four three zero, E, four","proposed_value":"AB1430E4","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-002","item_id":"phone_id_acronym-0079","transcript":"t r one thousand four hundred thirty-eight m three","proposed_value":"TR1438M3","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-003","item_id":"phone_id_acronym-0083","transcript":"yoo-NES-koh","proposed_value":"UNESCO","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-004","item_id":"phone_id_acronym-0088","transcript":"S C U B A","proposed_value":"SCUBA","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-005","item_id":"phone_id_acronym-0041","transcript":"A B, one four 0 zero, A, one","proposed_value":"AB1400A1","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-006","item_id":"phone_id_acronym-0009","transcript":"plus one, four one five, five five five, one zero zero eight, extension two zero eight","proposed_value":"+14155551008 ext 208","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-007","item_id":"phone_id_acronym-0097","transcript":"yoo-nih-sef","proposed_value":"UNICEF","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-008","item_id":"phone_id_acronym-0096","transcript":"JAY-peg","proposed_value":"JPEG","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-009","item_id":"phone_id_acronym-0101","transcript":"F B I","proposed_value":"FBI","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-010","item_id":"phone_id_acronym-0072","transcript":"Q X, 1400 thirty-1, F, five","proposed_value":"QX1431F5","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-011","item_id":"phone_id_acronym-0020","transcript":"plus one, three one two, five five five, one zero one nine","proposed_value":"+13125551019","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-012","item_id":"phone_id_acronym-0104","transcript":"d n a","proposed_value":"DNA","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-013","item_id":"phone_id_acronym-0057","transcript":"P X, fourteen sixteen, Q, 8","proposed_value":"PX1416Q8","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-014","item_id":"phone_id_acronym-0018","transcript":"plus one, five one two, five five five, one oh one seven","proposed_value":"+15125551017","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-015","item_id":"phone_id_acronym-0103","transcript":"M R I","proposed_value":"MRI","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-016","item_id":"phone_id_acronym-0106","transcript":"C P U","proposed_value":"CPU","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-017","item_id":"phone_id_acronym-0077","transcript":"p x one thousand four hundred thirty-six k one","proposed_value":"PX1436K1","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-018","item_id":"phone_id_acronym-0065","transcript":"L K, fourteen twenty-4, Y, seven","proposed_value":"LK1424Y7","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-019","item_id":"phone_id_acronym-0089","transcript":"S O N A R","proposed_value":"SONAR","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-020","item_id":"phone_id_acronym-0117","transcript":"P h D","proposed_value":"PHD","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-021","item_id":"phone_id_acronym-0086","transcript":"LAY-zer","proposed_value":"LASER","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-022","item_id":"phone_id_acronym-0069","transcript":"t r one thousand four hundred twenty-eight c two","proposed_value":"TR1428C2","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-023","item_id":"phone_id_acronym-0046","transcript":"N V, fourteen 0 five, F, six","proposed_value":"NV1405F6","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-024","item_id":"phone_id_acronym-0010","transcript":"plus one, three one two, five five five, one oh oh nine","proposed_value":"+13125551009","checked":false,"author":"codex"}
+{"case_id":"phone_id_acronym-hc-025","item_id":"phone_id_acronym-0091","transcript":"P I N","proposed_value":"PIN","checked":false,"author":"codex"}
