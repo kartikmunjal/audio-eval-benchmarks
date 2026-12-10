@@ -1,0 +1,11 @@
+Normalizer verified-case agreement:
+currency: 100.00% (43 usable; passes=43, fails=0, false_passes=0, false_fails=0, skipped=0), PASS
+dates_times: 100.00% (42 usable; passes=42, fails=0, false_passes=0, false_fails=0, skipped=0), PASS
+domain_terms: 100.00% (35 usable; passes=35, fails=0, false_passes=0, false_fails=0, skipped=8), PASS
+names: 100.00% (37 usable; passes=37, fails=0, false_passes=0, false_fails=0, skipped=8), PASS
+numbers: 100.00% (38 usable; passes=38, fails=0, false_passes=0, false_fails=0, skipped=0), PASS
+phone_id_acronym: 100.00% (43 usable; passes=43, fails=0, false_passes=0, false_fails=0, skipped=0), PASS
+pooled: 100.00% (238 usable), PASS
+Disagreements:
+none
+Overall gate: PASS
