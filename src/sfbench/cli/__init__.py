@@ -76,7 +76,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     normalizer = top.add_parser("normalizer", help="normalizer evaluation tools")
     normalizer_commands = normalizer.add_subparsers(dest="normalizer_command", required=True)
-    normalizer_validate = normalizer_commands.add_parser("validate", help="score checked handcheck cases")
+    normalizer_validate = normalizer_commands.add_parser("validate", help="score checked, non-excluded verified cases")
     normalizer_validate.add_argument("--cases", type=Path, default=DEFAULT_CASES_PATH)
     return parser
 

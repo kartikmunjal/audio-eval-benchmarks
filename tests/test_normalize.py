@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 from sfbench.items import Item
+from sfbench.normalize.cases import read_cases
 from sfbench.normalize.parser import normalize_transcript, score_transcript
 
 
@@ -32,13 +33,12 @@ def test_currency_parser_resolves_major_units_and_indian_scales() -> None:
     assert normalize_transcript("two lakh thirty-four thousand five hundred sixty-seven rupees and eight paise", inr) == "234567.08 INR"
 
 
-def test_date_parser_handles_compound_ordinals_years_and_locale() -> None:
+def test_date_parser_handles_compound_ordinals_and_numeric_dates() -> None:
     spoken = make_item("dates_times", "May 21, 2032", "2032-05-21")
     assert normalize_transcript("May twenty-first, twenty thirty-two", spoken) == "2032-05-21"
-    us = make_item("dates_times", "04/09/2031", "2031-04-09", written="US report date: 04/09/2031")
-    uk = make_item("dates_times", "04/09/2031", "2031-09-04", written="UK report date: 04/09/2031")
-    assert normalize_transcript("04/09/2031", us) == "2031-04-09"
-    assert normalize_transcript("04/09/2031", uk) == "2031-09-04"
+    ambiguous = make_item("dates_times", "04/09/2031", "2031-04-09")
+    assert normalize_transcript("04/09/2031", ambiguous) is None
+    assert normalize_transcript("13/09/2031", ambiguous) == "2031-09-13"
 
 
 def test_time_parser_handles_split_meridiem_and_spoken_24_hour_forms() -> None:
@@ -61,14 +61,54 @@ def test_phone_extensions_and_id_digit_groups() -> None:
     assert normalize_transcript("Q Z, fourteen oh seven, W, three", identifier) == "QZ1407W3"
 
 
-def test_spoken_acronym_alias_uses_item_data_without_hardcoded_entries() -> None:
+def test_spoken_acronym_uses_written_form_not_pronunciation_alias() -> None:
     acronym = make_item("phone_id_acronym", "RUNE", "RUNE", ["roo-nay"])
-    assert normalize_transcript("roo-nay", acronym) == "RUNE"
+    assert normalize_transcript("roo-nay", acronym) is None
+    assert normalize_transcript("R U N E", acronym) == "RUNE"
 
 
 def test_entity_matching_ignores_case_and_punctuation() -> None:
     item = make_item("names", "Tavren Q'Zari", "Tavren Q'Zari", ["Tavren Q'Zari"])
     assert score_transcript("TAVREN Q ZARI", item)
+    assert not score_transcript("Tavren Kay Zari", item)
+
+
+def test_entity_key_maps_non_decomposing_letters() -> None:
+    item = make_item("domain_terms", "Ølß æther", "Ølß æther")
+    assert score_transcript("olss-aether", item)
+
+
+def test_numeric_currency_phone_and_time_equivalence() -> None:
+    assert score_transcript("15,636.00", make_item("numbers", "15,636", "15636"))
+    usd = make_item("currency", "$4", "4.00 USD")
+    cad = make_item("currency", "C$4", "4.00 CAD")
+    assert score_transcript("four dollars", usd)
+    assert not score_transcript("four dollars", cad)
+    phone = make_item("phone_id_acronym", "+1 415 555 0199", "+14155550199")
+    assert score_transcript("415 555 0199", phone)
+    phone_ext = make_item("phone_id_acronym", "+1 415 555 0199 ext 42", "+14155550199 ext 42")
+    assert not score_transcript("415 555 0199", phone_ext)
+    item_12h = make_item("dates_times", "7:30 PM", "19:30")
+    assert score_transcript("7:30 PM", item_12h)
+    assert not score_transcript("7:30", item_12h)
+
+
+def test_ordinal_target_requires_ordinal_transcript() -> None:
+    item = make_item("numbers", "236th", "236")
+    assert not score_transcript("236", item)
+    assert score_transcript("236th", item)
+    assert score_transcript("two hundred thirty-sixth", item)
+
+
+def test_verified_case_schema_and_optional_fields(tmp_path: Path) -> None:
+    path = tmp_path / "synthetic-cases.jsonl"
+    row = {
+        "case_id": "synthetic-case", "item_id": "synthetic-test-item", "transcript": "sample",
+        "proposed_value": "NO_MATCH", "expected_pass": False, "checked": True, "exclude": False,
+        "author": "Codex", "verifier": "Claude", "exclude_reason": "", "note": "synthetic",
+    }
+    path.write_text(json.dumps(row) + "\n", encoding="utf-8")
+    assert read_cases(path) == [row]
 
 
 def test_normalizer_source_has_no_reviewed_item_ids() -> None:

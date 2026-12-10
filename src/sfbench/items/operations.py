@@ -40,6 +40,10 @@ def print_selfcheck(items: list[Item]) -> int:
     for item in items:
         if not item.reviewed:
             continue
+        if item.category in {"names", "domain_terms"}:
+            continue
+        if item.category == "phone_id_acronym" and not any(char.isdigit() for char in item.target_span):
+            continue
         for form in item.accepted_spoken:
             checked_forms += 1
             if not score_transcript(form, item):

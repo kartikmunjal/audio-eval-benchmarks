@@ -1,4 +1,4 @@
-"""Scoring utilities for human-checked normalizer cases."""
+"""Scoring utilities for independently verified normalizer cases."""
 
 from __future__ import annotations
 
@@ -10,7 +10,9 @@ from typing import Any
 from sfbench.items.schema import Item
 from .parser import entity_key, normalize_transcript, score_transcript
 
-CASE_FIELDS = {"case_id", "item_id", "transcript", "proposed_value", "checked", "author"}
+REQUIRED_FIELDS = {"case_id", "item_id", "transcript", "proposed_value", "expected_pass", "checked", "exclude", "author", "verifier"}
+OPTIONAL_FIELDS = {"exclude_reason", "note", "original_proposed_value"}
+VALUE_CATEGORIES = {"numbers", "dates_times", "currency", "phone_id_acronym"}
 
 
 def read_cases(path: str | Path) -> list[dict[str, Any]]:
@@ -22,13 +24,17 @@ def read_cases(path: str | Path) -> list[dict[str, Any]]:
                 continue
             try:
                 case = json.loads(line)
-                if not isinstance(case, dict) or set(case) != CASE_FIELDS:
-                    raise ValueError(f"case fields must be exactly {sorted(CASE_FIELDS)}")
-                if not all(isinstance(case[key], str) and case[key].strip()
-                           for key in ("case_id", "item_id", "transcript", "proposed_value", "author")):
-                    raise ValueError("case_id, item_id, transcript, proposed_value, and author must be non-empty strings")
-                if not isinstance(case["checked"], bool):
-                    raise ValueError("checked must be a boolean")
+                if not isinstance(case, dict) or not REQUIRED_FIELDS <= set(case) or set(case) - REQUIRED_FIELDS - OPTIONAL_FIELDS:
+                    raise ValueError(f"case fields must include {sorted(REQUIRED_FIELDS)} and only optional {sorted(OPTIONAL_FIELDS)}")
+                for key in ("case_id", "item_id", "transcript", "proposed_value", "author", "verifier"):
+                    if not isinstance(case[key], str) or not case[key].strip():
+                        raise ValueError(f"{key} must be a non-empty string")
+                for key in ("expected_pass", "checked", "exclude"):
+                    if not isinstance(case[key], bool):
+                        raise ValueError(f"{key} must be a boolean")
+                for key in OPTIONAL_FIELDS & set(case):
+                    if not isinstance(case[key], str):
+                        raise ValueError(f"{key} must be a string")
                 if case["case_id"] in seen:
                     raise ValueError(f"duplicate case_id: {case['case_id']}")
                 seen.add(case["case_id"])
@@ -38,63 +44,90 @@ def read_cases(path: str | Path) -> list[dict[str, Any]]:
     return cases
 
 
+def _values_equal(parsed: str | None, proposed: str, category: str) -> bool:
+    if parsed is None:
+        return False
+    if category in {"names", "domain_terms"}:
+        return parsed == entity_key(proposed)
+    if category == "numbers":
+        from decimal import Decimal, InvalidOperation
+        try:
+            return Decimal(parsed.replace(",", "")) == Decimal(proposed.replace(",", ""))
+        except InvalidOperation:
+            return False
+    if category == "currency":
+        import re
+        left = re.fullmatch(r"([\d.,]+)\s+([A-Z]{3})", parsed, re.I)
+        right = re.fullmatch(r"([\d.,]+)\s+([A-Z]{3})", proposed, re.I)
+        if not left or not right or left.group(2).upper() != right.group(2).upper():
+            return False
+        from decimal import Decimal, InvalidOperation
+        try:
+            return Decimal(left.group(1).replace(",", "")) == Decimal(right.group(1).replace(",", ""))
+        except InvalidOperation:
+            return False
+    if category == "phone_id_acronym":
+        import re
+        normalize_code = lambda value: re.sub(r"[^A-Z0-9&]", "", value.upper()).replace("AND", "&")
+        return normalize_code(parsed) == normalize_code(proposed)
+    return parsed == proposed
+
+
 def validate_cases(cases_path: str | Path, reviewed_items: list[Item]) -> bool:
-    """Score checked cases against proposed values and preregistered gates."""
+    """Score checked, non-excluded cases against their expected outcomes."""
     items_by_id = {item.id: item for item in reviewed_items}
     cases = read_cases(cases_path)
-    checked_by_category: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    usable: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    skipped: Counter[str] = Counter()
     for case in cases:
-        if case["item_id"] not in items_by_id:
-            raise ValueError(f"case {case['case_id']} references unknown item id {case['item_id']!r}")
-        item = items_by_id[case["item_id"]]
-        if not item.reviewed:
-            raise ValueError(f"case {case['case_id']} references unreviewed item id {item.id!r}")
-        if case["checked"]:
-            checked_by_category[item.category].append(case)
+        item = items_by_id.get(case["item_id"])
+        if item is None or not item.reviewed:
+            raise ValueError(f"case {case['case_id']} references unknown or unreviewed item id {case['item_id']!r}")
+        if case["exclude"] or not case["checked"]:
+            skipped[item.category] += 1
+            continue
+        usable[item.category].append(case)
 
-    counts = {category: len(checked_by_category[category]) for category in Item.CATEGORIES}
-    below_gate = [category for category, count in counts.items() if count < 20]
-    if below_gate:
-        raise ValueError("refusing to score: fewer than 20 checked cases in " + ", ".join(sorted(below_gate)))
-
-    raw_counts: Counter[str] = Counter()
-    weighted_errors: Counter[str] = Counter()
+    outcomes: dict[str, Counter[str]] = defaultdict(Counter)
+    errors: Counter[str] = Counter()
     disagreements: list[str] = []
-    for category, category_cases in checked_by_category.items():
+    for category, category_cases in usable.items():
         for case in category_cases:
             item = items_by_id[case["item_id"]]
+            actual = score_transcript(case["transcript"], item)
             parsed = normalize_transcript(case["transcript"], item)
-            expected = entity_key(case["proposed_value"]) if category in {"names", "domain_terms"} else case["proposed_value"]
-            matches_proposed = parsed == expected
-            false_pass = score_transcript(case["transcript"], item) and not matches_proposed
-            raw_counts[category] += 1
-            if not matches_proposed:
-                weighted_errors[category] += 2 if false_pass else 1
-                label = "false pass, counted as two errors" if false_pass else "disagreement"
-                disagreements.append(
-                    f"{case['case_id']} ({category}): {label}; transcript={case['transcript']!r}; "
-                    f"parsed={parsed!r}; proposed_value={case['proposed_value']!r}; item_value={item.value!r}"
-                )
+            value_match = (not case["expected_pass"] or category not in VALUE_CATEGORIES
+                           or _values_equal(parsed, case["proposed_value"], category))
+            agrees = actual == case["expected_pass"] and value_match
+            if agrees:
+                outcomes[category]["passes"] += 1
+            else:
+                outcomes[category]["fails"] += 1
+                errors[category] += 2 if actual and not case["expected_pass"] else 1
+                disagreements.append(f"{case['case_id']} ({category}): scorer={actual}; expected_pass={case['expected_pass']}; parsed={parsed!r}; proposed_value={case['proposed_value']!r}")
+            if actual and not case["expected_pass"]:
+                outcomes[category]["false_passes"] += 1
+            if not actual and case["expected_pass"]:
+                outcomes[category]["false_fails"] += 1
 
     passed = True
-    print("Normalizer checked-case agreement:")
+    print("Normalizer verified-case agreement:")
     for category in sorted(Item.CATEGORIES):
-        count = raw_counts[category]
-        agreement = max(0.0, 100.0 * (count - weighted_errors[category]) / count)
-        gate = agreement >= 95.0
+        count = len(usable[category])
+        if count < 20:
+            passed = False
+        agreement = max(0.0, 100.0 * (count - errors[category]) / count) if count else 0.0
+        gate = count >= 20 and agreement >= 95.0
         passed &= gate
-        print(f"{category}: {agreement:.2f}% ({count} checked), {'PASS' if gate else 'FAIL'}")
-    total = sum(raw_counts.values())
-    pooled_errors = sum(weighted_errors.values())
-    pooled_agreement = max(0.0, 100.0 * (total - pooled_errors) / total)
-    pooled_gate = pooled_agreement >= 98.0
+        stats = outcomes[category]
+        print(f"{category}: {agreement:.2f}% ({count} usable; passes={stats['passes']}, fails={stats['fails']}, false_passes={stats['false_passes']}, false_fails={stats['false_fails']}, skipped={skipped[category]}), {'PASS' if gate else 'FAIL'}")
+    total = sum(map(len, usable.values()))
+    weighted_errors = sum(errors.values())
+    pooled = max(0.0, 100.0 * (total - weighted_errors) / total) if total else 0.0
+    pooled_gate = pooled >= 98.0
     passed &= pooled_gate
-    print(f"pooled: {pooled_agreement:.2f}% ({total} checked), {'PASS' if pooled_gate else 'FAIL'}")
+    print(f"pooled: {pooled:.2f}% ({total} usable), {'PASS' if pooled_gate else 'FAIL'}")
     print("Disagreements:")
-    if disagreements:
-        for disagreement in disagreements:
-            print(disagreement)
-    else:
-        print("none")
+    print("\n".join(disagreements) if disagreements else "none")
     print(f"Overall gate: {'PASS' if passed else 'FAIL'}")
     return passed

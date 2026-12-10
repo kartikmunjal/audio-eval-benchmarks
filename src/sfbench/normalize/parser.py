@@ -53,7 +53,8 @@ def _tokens(text: str) -> list[str]:
 
 def entity_key(text: str) -> str:
     """Case- and punctuation-insensitive key for names and terms."""
-    normalized = unicodedata.normalize("NFKD", text).casefold()
+    normalized = text.casefold().translate(str.maketrans({"ø": "o", "ł": "l", "æ": "ae", "ß": "ss", "đ": "d"}))
+    normalized = unicodedata.normalize("NFKD", normalized)
     normalized = "".join(ch for ch in normalized if not unicodedata.combining(ch))
     return "".join(ch for ch in normalized if ch.isalnum())
 
@@ -259,8 +260,14 @@ def _date_value(text: str, item: Item) -> str | None:
     numeric = re.search(r"\b(\d{1,2})[/-](\d{1,2})[/-](\d{4})\b", text)
     if numeric:
         first, second, year = map(int, numeric.groups())
-        context = item.written.casefold()
-        month, day = (second, first) if "uk report" in context else (first, second)
+        if first <= 12 and second <= 12 and first != second:
+            return None
+        if first > 12:
+            day, month = first, second
+        else:
+            month, day = first, second
+        if not 1 <= month <= 12 or not 1 <= day <= 31:
+            return None
         return f"{year:04d}-{month:02d}-{day:02d}"
 
     tokens = _tokens(text)
@@ -432,13 +439,12 @@ def _identifier_value(text: str, item: Item) -> str | None:
     if re.search(r"\d", target):
         return _phone_value(text)
 
-    # Acronym normalization is generic: collapse spelled letters or use a
-    # item-provided pronunciation alias, then return its canonical form.
+    # Acronyms use their written code, not accepted pronunciation aliases.
     target_key = entity_key(target).upper()
-    if entity_key(text) in {entity_key(form) for form in item.accepted_spoken}:
-        return item.value
     letters = "".join(token.upper() for token in _tokens(text) if len(token) == 1 and token.isalpha())
-    if letters == target_key:
+    compact = re.sub(r"[^A-Za-z0-9&]", "", text).upper().replace("AND", "&")
+    target_compact = re.sub(r"[^A-Za-z0-9&]", "", target).upper()
+    if letters == target_key or compact == target_compact:
         return item.value
     return None
 
@@ -464,6 +470,37 @@ def score_transcript(transcript: str, item: Item) -> bool:
     """Return exact value match or normalized entity match for one item."""
     parsed = normalize_transcript(transcript, item)
     if item.category in {"names", "domain_terms"}:
-        forms = [*item.accepted_spoken, item.written, item.target_span]
-        return parsed is not None and parsed in {entity_key(form) for form in forms}
+        return parsed is not None and parsed == entity_key(item.target_span)
+    if item.category == "numbers":
+        if re.search(r"(?:st|nd|rd|th)$", item.target_span.strip(), re.I):
+            if not re.search(r"\d+(?:st|nd|rd|th)\b|\b(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|twentieth|thirtieth|fortieth|fiftieth|sixtieth|seventieth|eightieth|ninetieth)\b", transcript, re.I):
+                return False
+        from decimal import Decimal, InvalidOperation
+        try:
+            return parsed is not None and Decimal(parsed.replace(",", "")) == Decimal(item.value.replace(",", ""))
+        except InvalidOperation:
+            return False
+    if item.category == "currency":
+        from decimal import Decimal, InvalidOperation
+        left = re.fullmatch(r"([\d.,]+)\s+([A-Z]{3})", parsed or "", re.I)
+        right = re.fullmatch(r"([\d.,]+)\s+([A-Z]{3})", item.value, re.I)
+        if not left or not right or left.group(2).upper() != right.group(2).upper():
+            return False
+        try:
+            return Decimal(left.group(1).replace(",", "")) == Decimal(right.group(1).replace(",", ""))
+        except InvalidOperation:
+            return False
+    if item.category == "dates_times" and parsed is not None:
+        if ":" in item.value and re.search(r"\b(?:am|pm)\b", item.target_span, re.I):
+            if not re.search(r"\b(?:am|pm|a\s*\.?\s*m\.?|p\s*\.?\s*m\.?)\b", transcript, re.I):
+                return False
+        return parsed == item.value
+    if item.category == "phone_id_acronym" and parsed is not None:
+        if " ext " in item.value.casefold():
+            return parsed.casefold() == item.value.casefold()
+        if item.target_span.lstrip().startswith("+"):
+            target = re.sub(r"\D", "", item.value)
+            actual = re.sub(r"\D", "", parsed)
+            return actual == target or (len(target) == 11 and target.startswith("1") and actual == target[1:])
+        return parsed.upper().replace("AND", "&") == item.value.upper().replace("AND", "&")
     return parsed == item.value
