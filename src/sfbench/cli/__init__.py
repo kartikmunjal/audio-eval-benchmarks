@@ -9,10 +9,16 @@ import textwrap
 
 from sfbench.items.operations import print_reviewed_counts, print_selfcheck, validate_reviewed_items
 from sfbench.items.schema import Item, read_jsonl
+from sfbench.items.operations import freeze_reviewed_items
+from sfbench.items.overlap import check_training_overlaps
 from sfbench.normalize.cases import validate_cases
+from sfbench.systems.smoke import run_smoke
 
 DEFAULT_ITEMS_PATH = Path("data/items/candidates_reviewed.jsonl")
 DEFAULT_CASES_PATH = Path("data/handchecks/normalizer_cases.jsonl")
+DEFAULT_DEV_PATH = Path("data/items/dev.jsonl")
+DEFAULT_TEST_PATH = Path("data/heldout/test.jsonl")
+DEFAULT_FINGERPRINT_PATH = Path("data/items/FINGERPRINT")
 
 
 def _format_table(headers: list[str], rows: list[list[str]]) -> str:
@@ -74,10 +80,17 @@ def build_parser() -> argparse.ArgumentParser:
 
     item_commands.add_parser("selfcheck", help="check accepted forms against the normalizer")
 
+    item_commands.add_parser("freeze", help="freeze reviewed items into stratified dev and test splits")
+    overlap = item_commands.add_parser("check-overlap", help="check training JSONL against both frozen benchmark splits")
+    overlap.add_argument("train_file", type=Path)
+
     normalizer = top.add_parser("normalizer", help="normalizer evaluation tools")
     normalizer_commands = normalizer.add_subparsers(dest="normalizer_command", required=True)
     normalizer_validate = normalizer_commands.add_parser("validate", help="score checked, non-excluded verified cases")
     normalizer_validate.add_argument("--cases", type=Path, default=DEFAULT_CASES_PATH)
+
+    smoke = top.add_parser("smoke", help="run ten local Piper to Whisper smoke items from dev")
+    smoke.add_argument("--voice", default="default")
     return parser
 
 
@@ -86,6 +99,17 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
     if args.command == "items" and args.items_command == "stats":
         _items_stats(DEFAULT_ITEMS_PATH)
+    elif args.command == "items" and args.items_command == "freeze":
+        try:
+            freeze_reviewed_items(DEFAULT_ITEMS_PATH, DEFAULT_DEV_PATH, DEFAULT_TEST_PATH, DEFAULT_FINGERPRINT_PATH)
+        except (FileNotFoundError, ValueError) as exc:
+            parser.error(str(exc))
+    elif args.command == "items" and args.items_command == "check-overlap":
+        try:
+            if check_training_overlaps(args.train_file):
+                raise SystemExit(1)
+        except (FileNotFoundError, ValueError) as exc:
+            parser.error(str(exc))
     elif args.command == "items" and args.items_command == "review":
         _items_review(DEFAULT_ITEMS_PATH, args.category)
     elif args.command == "items" and args.items_command == "validate":
@@ -109,6 +133,15 @@ def main(argv: list[str] | None = None) -> None:
                 raise SystemExit(1)
         except (FileNotFoundError, ValueError) as exc:
             parser.error(str(exc))
+    elif args.command == "smoke":
+        rows = run_smoke(DEFAULT_DEV_PATH, voice=args.voice)
+        print("smoke test, not a result")
+        print(_format_table(["item_id", "category", "tts", "tts_version", "recognizer", "asr_version", "transcript", "score"],
+                            [[row["item_id"], row["category"], row["tts_name"], row["tts_version"],
+                              row["asr_name"], row["asr_version"], row["transcript"], row["score"]]
+                             for row in rows]))
+        if any(row["score"].startswith("BLOCKED:") for row in rows):
+            raise SystemExit(1)
 
 
 if __name__ == "__main__":

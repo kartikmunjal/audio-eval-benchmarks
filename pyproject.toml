@@ -12,6 +12,7 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+systems = ["numpy>=1.26", "soundfile>=0.12", "torch>=2.2", "transformers==4.48.3"]
 
 [project.scripts]
 sfbench = "sfbench.cli:main"

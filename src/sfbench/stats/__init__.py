@@ -1,6 +1,10 @@
-"""Statistical evaluator interface supplied by an external package."""
+"""Statistical evaluator interface and item-tag sensitivity helpers."""
 
 from typing import Any
+
+from .tagged import print_tagged_item_summary, read_item_tags, tagged_item_summary
+
+__all__ = ["paired_bootstrap", "evaluate_slices", "print_tagged_item_summary", "read_item_tags", "tagged_item_summary"]
 
 
 def paired_bootstrap(*args: Any, **kwargs: Any) -> Any:

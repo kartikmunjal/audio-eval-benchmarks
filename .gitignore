@@ -4,6 +4,7 @@ venv/
 env/
 cache/
 results/raw/
+results/smoke/
 *.wav
 *.mp3
 *.ogg
