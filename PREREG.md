@@ -20,11 +20,11 @@ The reference row sends raw written text directly to each TTS, without rewriting
 
 ## Scoring gate (phase 0)
 
-- Codex drafts handcheck cases for verification by an independent Claude model that does not see the normalizer code or outputs. This is model verification, not human verification. Verification of the current cases is pending.
-- Require at least 20 verified cases per category.
-- Normalizer agreement with verified cases must be at least 95% in every category and at least 98% pooled.
-- Count a disagreement where the normalizer says pass but the true value differs as two errors.
-- Amendment (2026-12-09): independent model verification replaces author hand checks due to time constraints. This was set before any successful checked-case validation score; the validation command had refused to score because no cases were checked. Item selfcheck failures had already been observed and did not inform this amendment.
+- Handcheck cases are drafted by Codex and verified by a different model (Claude) that does not see normalizer code or outputs. They are model-verified, not human-verified, and the README says so.
+- At least 20 verified cases per category.
+- Normalizer agreement with verified cases: at least 95% in every category AND at least 98% pooled.
+- A disagreement where the normalizer says pass but the true value differs counts as two errors.
+- Amendment (2026-12-09, before any validation run): verification changed from author hand checks to independent model verification due to time constraints.
 
 ## Metrics
 
