@@ -1,1 +1,37 @@
-sfbench: command not found
+Normalizer verified-case agreement:
+currency: 62.79% (43 usable; passes=27, fails=16, false_passes=0, false_fails=16, skipped=0), FAIL
+dates_times: 88.37% (43 usable; passes=38, fails=5, false_passes=0, false_fails=5, skipped=0), FAIL
+domain_terms: 100.00% (25 usable; passes=25, fails=0, false_passes=0, false_fails=0, skipped=24), PASS
+names: 100.00% (27 usable; passes=27, fails=0, false_passes=0, false_fails=0, skipped=24), PASS
+numbers: 97.62% (42 usable; passes=41, fails=1, false_passes=0, false_fails=1, skipped=0), PASS
+phone_id_acronym: 87.18% (39 usable; passes=34, fails=5, false_passes=0, false_fails=4, skipped=5), FAIL
+pooled: 87.67% (219 usable), FAIL
+Disagreements:
+currency-hc-003 (currency): scorer=False; expected_pass=True; parsed='1.00 CHF'; proposed_value='744321.05 CHF'
+currency-hc-004 (currency): scorer=False; expected_pass=True; parsed='6 JPY'; proposed_value='659668 JPY'
+currency-hc-005 (currency): scorer=False; expected_pass=True; parsed='1.00 EUR'; proposed_value='955550.01 EUR'
+currency-hc-008 (currency): scorer=False; expected_pass=True; parsed='5.00 EUR'; proposed_value='5658.00 EUR'
+currency-hc-009 (currency): scorer=False; expected_pass=True; parsed='1.00 USD'; proposed_value='145797.01 USD'
+currency-hc-010 (currency): scorer=False; expected_pass=True; parsed='1.00 CHF'; proposed_value='140303.75 CHF'
+currency-hc-013 (currency): scorer=False; expected_pass=True; parsed='2.00 CAD'; proposed_value='656282.75 CAD'
+currency-hc-014 (currency): scorer=False; expected_pass=True; parsed='1.00 CHF'; proposed_value='605791.99 CHF'
+currency-hc-015 (currency): scorer=False; expected_pass=True; parsed='3.00 USD'; proposed_value='743889.10 USD'
+currency-hc-018 (currency): scorer=False; expected_pass=True; parsed='1 JPY'; proposed_value='830151 JPY'
+currency-hc-019 (currency): scorer=False; expected_pass=True; parsed='1.00 AUD'; proposed_value='348268.01 AUD'
+currency-hc-020 (currency): scorer=False; expected_pass=True; parsed='1.00 EUR'; proposed_value='766051.50 EUR'
+currency-hc-023 (currency): scorer=False; expected_pass=True; parsed='2.00 INR'; proposed_value='452518.10 INR'
+currency-hc-024 (currency): scorer=False; expected_pass=True; parsed='5.00 EUR'; proposed_value='657757.25 EUR'
+currency-hc-025 (currency): scorer=False; expected_pass=True; parsed='2.00 AUD'; proposed_value='277418.00 AUD'
+currency-cl-003 (currency): scorer=False; expected_pass=True; parsed='108662.00 EUR'; proposed_value='108662.25 EUR'
+dates_times-hc-018 (dates_times): scorer=False; expected_pass=True; parsed='1024-12-02'; proposed_value='2024-12-06'
+dates_times-cl-003 (dates_times): scorer=False; expected_pass=True; parsed=None; proposed_value='2029-10-01'
+dates_times-cl-004 (dates_times): scorer=False; expected_pass=True; parsed=None; proposed_value='2027-06-11'
+dates_times-cl-005 (dates_times): scorer=False; expected_pass=True; parsed='09:15'; proposed_value='21:15'
+dates_times-cl-008 (dates_times): scorer=False; expected_pass=True; parsed=None; proposed_value='06:00'
+numbers-cl-005 (numbers): scorer=False; expected_pass=True; parsed='83.809'; proposed_value='83809000000'
+phone_id_acronym-hc-002 (phone_id_acronym): scorer=False; expected_pass=True; parsed=None; proposed_value='TR1438M3'
+phone_id_acronym-hc-017 (phone_id_acronym): scorer=False; expected_pass=True; parsed=None; proposed_value='PX1436K1'
+phone_id_acronym-hc-022 (phone_id_acronym): scorer=False; expected_pass=True; parsed=None; proposed_value='TR1428C2'
+phone_id_acronym-cl-002 (phone_id_acronym): scorer=True; expected_pass=True; parsed='5035551001'; proposed_value='+15035551001'
+phone_id_acronym-cl-003 (phone_id_acronym): scorer=False; expected_pass=True; parsed='12125551004 ext 204'; proposed_value='+12125551004 ext 204'
+Overall gate: FAIL
