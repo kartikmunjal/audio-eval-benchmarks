@@ -3,7 +3,15 @@ from dataclasses import asdict
 import pytest
 
 from sfbench.items import Item, generate_candidates, generate_rule_candidates
-from sfbench.items.pronunciations import fold_token, item_tokens, lookup_tsv
+from sfbench.items.pronunciations import (
+    ARPABET_TO_IPA,
+    arpabet_to_ipa,
+    fold_token,
+    item_tokens,
+    load_cmudict,
+    lookup_tsv,
+    merge_pronunciations,
+)
 
 
 def test_schema_validates_target_span_and_unassigned_split() -> None:
@@ -57,3 +65,42 @@ def test_wikipron_lookup_folds_case_diacritics_and_apostrophes(tmp_path) -> None
     assert lookup_tsv("elodie", source) == ["e l o d i"]
     assert lookup_tsv("O’Shaughnessy", source) == ["oʊ ʃɔːnəsi"]
     assert item_tokens("Élodie O’Shaughnessy") == ["Élodie", "O’Shaughnessy"]
+
+
+def test_arpabet_to_ipa_maps_phones_and_primary_secondary_stress() -> None:
+    assert arpabet_to_ipa("K AE1 T") == "ˈkæt"
+    assert arpabet_to_ipa("B AH0 N AH2") == "bəˌnʌ"
+    assert arpabet_to_ipa("ER0") == "ɚ"
+    with pytest.raises(ValueError, match="unsupported ARPABET phone"):
+        arpabet_to_ipa("K XX1")
+
+
+def test_arpabet_phone_inventory_has_explicit_ipa_mapping() -> None:
+    expected = {
+        "AA": "ɑ", "AE": "æ", "AH": "ʌ", "AO": "ɔ", "AW": "aʊ", "AY": "aɪ",
+        "B": "b", "CH": "tʃ", "D": "d", "DH": "ð", "EH": "ɛ", "ER": "ɝ",
+        "EY": "eɪ", "F": "f", "G": "ɡ", "HH": "h", "IH": "ɪ", "IY": "i",
+        "JH": "dʒ", "K": "k", "L": "l", "M": "m", "N": "n", "NG": "ŋ",
+        "OW": "oʊ", "OY": "ɔɪ", "P": "p", "R": "ɹ", "S": "s", "SH": "ʃ",
+        "T": "t", "TH": "θ", "UH": "ʊ", "UW": "u", "V": "v", "W": "w",
+        "Y": "j", "Z": "z", "ZH": "ʒ",
+    }
+    assert ARPABET_TO_IPA == expected
+    assert {phone: arpabet_to_ipa(phone) for phone in expected} == expected
+
+
+def test_cmudict_loader_keeps_numbered_variants_and_ignores_comments(tmp_path) -> None:
+    source = tmp_path / "cmudict.dict"
+    source.write_text("word W ER1 D # name\nword(2) W ER0 D\n", encoding="utf-8")
+    assert load_cmudict(source)["word"] == ["ˈwɝd", "wɚd"]
+
+
+def test_wikipron_and_cmudict_merge_keeps_all_variants_and_provenance() -> None:
+    source, variants, variant_sources = merge_pronunciations(
+        ["ˈkæt", "ˈdɔɡ"], ["ˈkæt", "ˈkɑt"]
+    )
+    assert source == "both"
+    assert variants == ["ˈkæt", "ˈdɔɡ", "ˈkɑt"]
+    assert variant_sources == ["both", "wikipron", "cmudict"]
+    assert merge_pronunciations([], ["ˈkæt"])[0] == "cmudict"
+    assert merge_pronunciations([], [])[0] == "none"

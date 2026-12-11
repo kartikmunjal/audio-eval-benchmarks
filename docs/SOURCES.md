@@ -28,3 +28,36 @@ Files fetched at the pinned revision:
 | `hin_deva_broad.tsv` | Hindi (`hin`) | Source-language fallback |
 
 No broad TSV for Czech, Vietnamese, Japanese, Russian, or Igbo was present in the pinned repository tree. Files and source commit are recorded here so the raw ignored downloads can be reproduced; raw TSVs are not committed.
+
+## CMU Pronouncing Dictionary (CMUdict)
+
+The secondary English pronunciation source is CMUdict from [cmusphinx/cmudict](https://github.com/cmusphinx/cmudict), pinned to commit [`74790861f652b15e4ac49015a90074ad62a27690`](https://github.com/cmusphinx/cmudict/tree/74790861f652b15e4ac49015a90074ad62a27690). Fetch and verify the files with `python3 scripts/fetch_cmudict.py`; raw files are stored in ignored `data/external/cmudict/`.
+
+| File | Pinned URL | SHA-256 |
+| --- | --- | --- |
+| `cmudict.dict` | https://raw.githubusercontent.com/cmusphinx/cmudict/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict | `81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22` |
+| `LICENSE` | https://raw.githubusercontent.com/cmusphinx/cmudict/74790861f652b15e4ac49015a90074ad62a27690/LICENSE | `bd4ce8e44170a5f9f481310ca85c51de3c4f851a65e679b40e603b143bd3542a` |
+
+CMUdict is distributed under the CMU license included with the dictionary (BSD-style redistribution terms). Attribute Carnegie Mellon University and the dictionary's volunteer contributors, retain the copyright, conditions, and disclaimer when redistributing the dictionary, and follow the complete text in the fetched `LICENSE` file. `scripts/fetch_cmudict.py` checks the recorded hashes before accepting the downloaded files.
+
+### ARPABET conversion
+
+CMUdict phones use this explicit mapping in `src/sfbench/items/pronunciations.py`:
+
+| ARPABET | IPA | ARPABET | IPA | ARPABET | IPA |
+| --- | --- | --- | --- | --- | --- |
+| AA | ɑ | AE | æ | AH | ʌ |
+| AO | ɔ | AW | aʊ | AY | aɪ |
+| B | b | CH | tʃ | D | d |
+| DH | ð | EH | ɛ | ER | ɝ |
+| EY | eɪ | F | f | G | ɡ |
+| HH | h | IH | ɪ | IY | i |
+| JH | dʒ | K | k | L | l |
+| M | m | N | n | NG | ŋ |
+| OW | oʊ | OY | ɔɪ | P | p |
+| R | ɹ | S | s | SH | ʃ |
+| T | t | TH | θ | UH | ʊ |
+| UW | u | V | v | W | w |
+| Y | j | Z | z | ZH | ʒ |
+
+The trailing ARPABET stress digit is handled separately: `0` is unstressed, `1` emits primary stress (`ˈ`), and `2` emits secondary stress (`ˌ`). Stress marks precede the syllable onset, using the longest suffix of the intervocalic consonants in the code's explicit English onset list; CMUdict does not provide syllable boundaries. `AH0` maps to schwa (`ə`) and `ER0` to (`ɚ`); stressed `AH` and `ER` map to (`ʌ`) and (`ɝ`). The conversion is a fixed phone mapping only and invokes no G2P system.
