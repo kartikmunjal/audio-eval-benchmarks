@@ -128,3 +128,17 @@ Pronunciation ground truth uses two human-curated dictionaries: WikiPron and CMU
 The phoneme measure is computed only on covered items (every token of the target span has a dictionary pronunciation). Round-trip scoring applies to all items. Papers report coverage per category and limit phoneme-based attribution claims to the covered subset.
 
 Representativeness check: after phase 1, for names and domain_terms, compare round-trip pass rates on covered and uncovered items for each TTS-recognizer pair (difference with 95% bootstrap CI, 10,000 resamples). If the pooled difference exceeds 10 percentage points, the paper states that phoneme attribution may not generalize to uncovered items.
+
+## Amendment 4 (2026-12-10, phoneme scorer v2, before any v2 data is collected)
+
+v1 of the phoneme scorer failed its gate (held-out positives 107/200, negatives 189/200, tau 0.125). Inspection of the worst errors showed the validation set was invalid in part: some positive recordings were non-English speech (Mandarin phones with tone digits), and some contained a different utterance than the label (an expansion such as "United Kingdom" for "UK", or spelled-out letters). v1 is reported as failed with this diagnosis and is not re-scored.
+
+v2 changes, fixed before any v2 data exists:
+1. Fresh data only: words, recordings and speakers disjoint from v1. Include CMUdict-labeled words so CMUdict labels are validated too.
+2. Validity screens, applied without using PER: English-language Commons/Lingua Libre files only (by file language metadata); exclude initialisms, abbreviations, all-caps tokens, tokens with digits, and single letters; a recording is kept only if frozen whisper-small transcribes it to the labeled word after text normalization. Exclusion counts and reasons are reported per screen.
+3. Dialect matching: labels include WikiPron US and UK variants where available; recordings carry their accent metadata; per-item PER is the minimum over variants.
+4. Decoding is restricted to the phone inventory of the folded English labels (other CTC outputs masked).
+5. Calibration and held-out halves are split by speaker. Tau is chosen on calibration only. Gate unchanged: at least 90% on held-out positives and at least 90% on held-out negatives. Negatives are built the same way as v1.
+6. One attempt. If v2 fails, the phoneme measure is exploratory for the whole study.
+
+Known bias of screen 2: requiring Whisper to recognize the word drops hard-to-recognize recordings, so v2 validates the scorer on clearly spoken words. This is stated as a scope limit.
