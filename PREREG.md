@@ -120,3 +120,11 @@ Do not change any margin, threshold, metric, or seed count after seeing a test-s
 - Natural split: real Wikipedia sentences containing each phenomenon, evaluation only, never used for training, reported separately as a replication of the controlled split. Primary hypothesis tests stay on the controlled split.
 - Label reliability: validation cases and natural-split labels are rated by three independent model raters (Codex draft, Claude, a local open model). Pairwise Cohen's kappa and Fleiss' kappa are reported; cases where the majority disagrees with the final label are reviewed by the author.
 - The human listening check is removed; pronunciation is judged automatically by the validated phoneme measure.
+
+## Amendment 3 (2026-12-10, before any phoneme-measure results)
+
+Pronunciation ground truth uses two human-curated dictionaries: WikiPron and CMUdict (ARPABET mapped to IPA with a fixed table). No grapheme-to-phoneme model is used for labels. The frozen item set is not changed to raise coverage, because dropping uncovered items would bias the benchmark toward common words.
+
+The phoneme measure is computed only on covered items (every token of the target span has a dictionary pronunciation). Round-trip scoring applies to all items. Papers report coverage per category and limit phoneme-based attribution claims to the covered subset.
+
+Representativeness check: after phase 1, for names and domain_terms, compare round-trip pass rates on covered and uncovered items for each TTS-recognizer pair (difference with 95% bootstrap CI, 10,000 resamples). If the pooled difference exceeds 10 percentage points, the paper states that phoneme attribution may not generalize to uncovered items.
