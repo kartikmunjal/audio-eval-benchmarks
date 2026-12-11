@@ -13,6 +13,7 @@ dependencies = []
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 systems = ["numpy>=1.26", "piper-tts==1.9.0", "soundfile>=0.12", "torch==2.14.0+cpu", "transformers==5.27.0"]
+wikipedia-data = ["pyarrow>=15"]
 
 [[tool.uv.index]]
 name = "pytorch-cpu"

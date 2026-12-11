@@ -3,6 +3,7 @@ from dataclasses import asdict
 import pytest
 
 from sfbench.items import Item, generate_candidates, generate_rule_candidates
+from sfbench.items.natural_labels import numeric_targets, parse_natural_target, word_count
 from sfbench.items.pronunciations import (
     ARPABET_TO_IPA,
     arpabet_to_ipa,
@@ -41,6 +42,34 @@ def test_schema_validates_target_span_and_unassigned_split() -> None:
             value="13",
             accepted_spoken=["thirteen"],
         )
+
+
+def test_natural_items_require_wikipedia_revision_provenance() -> None:
+    item = Item(
+        id="natural-numbers-0001", category="numbers", written="The group recorded 42 samples in 2020.",
+        target_span="42", value="42", accepted_spoken=["forty-two"], split="natural",
+        source="wikipedia", reviewed=False, article_title="Example", revision_id="123456",
+    )
+    assert item.split == "natural"
+    with pytest.raises(ValueError, match="revision id"):
+        Item(
+            id="natural-numbers-0002", category="numbers", written="There were 42 samples in the report.",
+            target_span="42", value="42", accepted_spoken=["forty-two"], split="natural",
+            source="wikipedia", reviewed=False,
+        )
+
+
+def test_natural_written_form_parser_is_standalone_and_canonical() -> None:
+    assert parse_natural_target("numbers", "1,250.50") == ("1250.5", ["one thousand two hundred fifty point five zero"])
+    assert parse_natural_target("dates_times", "May 15, 2020") == (
+        "2020-05-15", ["May fifteen two thousand twenty"]
+    )
+    assert parse_natural_target("currency", "$12.50") == ("12.50 USD", ["twelve dollars and fifty cents"])
+    found = numeric_targets("It cost $12.50 on May 15, 2020, according to NASA.")
+    assert found["currency"] == ["$12.50"]
+    assert found["dates_times"] == ["May 15, 2020"]
+    assert found["phone_id_acronym"] == ["NASA"]
+    assert word_count("This sentence has exactly seven ordinary words here.") == 8
 
 
 def test_rule_generator_is_deterministic_for_fixed_seed() -> None:

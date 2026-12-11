@@ -10,7 +10,7 @@ import textwrap
 from sfbench.items.operations import print_reviewed_counts, print_selfcheck, validate_reviewed_items
 from sfbench.items.schema import Item, read_jsonl
 from sfbench.items.operations import freeze_reviewed_items
-from sfbench.items.overlap import check_training_overlaps
+from sfbench.items.overlap import check_natural_against_controlled, check_training_overlaps
 from sfbench.normalize.cases import validate_cases
 from sfbench.systems.smoke import run_smoke
 from sfbench.phoneme.scoring import calibrate as calibrate_phoneme, validate as validate_phoneme
@@ -82,8 +82,9 @@ def build_parser() -> argparse.ArgumentParser:
     item_commands.add_parser("selfcheck", help="check accepted forms against the normalizer")
 
     item_commands.add_parser("freeze", help="freeze reviewed items into stratified dev and test splits")
-    overlap = item_commands.add_parser("check-overlap", help="check training JSONL against both frozen benchmark splits")
+    overlap = item_commands.add_parser("check-overlap", help="check training JSONL against all frozen benchmark splits")
     overlap.add_argument("train_file", type=Path)
+    item_commands.add_parser("check-natural-overlap", help="check natural items against the controlled dev/test set")
 
     normalizer = top.add_parser("normalizer", help="normalizer evaluation tools")
     normalizer_commands = normalizer.add_subparsers(dest="normalizer_command", required=True)
@@ -113,6 +114,12 @@ def main(argv: list[str] | None = None) -> None:
     elif args.command == "items" and args.items_command == "check-overlap":
         try:
             if check_training_overlaps(args.train_file):
+                raise SystemExit(1)
+        except (FileNotFoundError, ValueError) as exc:
+            parser.error(str(exc))
+    elif args.command == "items" and args.items_command == "check-natural-overlap":
+        try:
+            if check_natural_against_controlled():
                 raise SystemExit(1)
         except (FileNotFoundError, ValueError) as exc:
             parser.error(str(exc))

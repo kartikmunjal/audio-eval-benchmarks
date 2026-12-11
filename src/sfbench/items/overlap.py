@@ -1,4 +1,4 @@
-"""Training-data overlap checks against both frozen benchmark splits."""
+"""Training-data overlap checks against all frozen benchmark splits."""
 
 from __future__ import annotations
 
@@ -47,9 +47,12 @@ def find_training_overlaps(
     training_file: str | Path,
     dev_file: str | Path = "data/items/dev.jsonl",
     test_file: str | Path = "data/heldout/test.jsonl",
+    natural_file: str | Path | None = "data/heldout/natural.jsonl",
 ) -> list[Overlap]:
-    """Return exact/folded text overlaps with either frozen split."""
+    """Return exact/folded text overlaps with every frozen split."""
     frozen = read_jsonl(dev_file) + read_jsonl(test_file)
+    if natural_file is not None:
+        frozen += read_jsonl(natural_file)
     benchmark = _benchmark_strings(frozen)
     overlaps: list[Overlap] = []
     path = Path(training_file)
@@ -72,14 +75,43 @@ def check_training_overlaps(
     training_file: str | Path,
     dev_file: str | Path = "data/items/dev.jsonl",
     test_file: str | Path = "data/heldout/test.jsonl",
+    natural_file: str | Path | None = "data/heldout/natural.jsonl",
 ) -> list[Overlap]:
     """Print the overlap check and fail if any frozen benchmark text appears."""
-    overlaps = find_training_overlaps(training_file, dev_file, test_file)
+    overlaps = find_training_overlaps(training_file, dev_file, test_file, natural_file)
     if overlaps:
         print(f"FAIL: {len(overlaps)} training text overlap(s) with the frozen benchmark:")
         for overlap in overlaps:
             print(f"line {overlap.line_number} {overlap.field_path}: item={overlap.item_id} "
                   f"benchmark_field={overlap.benchmark_field} text={overlap.training_text!r}")
     else:
-        print("PASS: no training text overlaps with frozen dev or test items.")
+        print("PASS: no training text overlaps with frozen dev, test, or natural items.")
+    return overlaps
+
+
+def check_natural_against_controlled(
+    natural_file: str | Path = "data/heldout/natural.jsonl",
+    dev_file: str | Path = "data/items/dev.jsonl",
+    test_file: str | Path = "data/heldout/test.jsonl",
+) -> list[Overlap]:
+    """Evaluate natural text overlap against the controlled dev/test items."""
+    controlled = _benchmark_strings(read_jsonl(dev_file) + read_jsonl(test_file))
+    overlaps: list[Overlap] = []
+    path = Path(natural_file)
+    with path.open(encoding="utf-8") as stream:
+        for line_number, line in enumerate(stream, start=1):
+            if not line.strip():
+                continue
+            example = json.loads(line)
+            for field_path, text in _string_fields(example):
+                match = controlled.get(entity_key(text))
+                if match:
+                    overlaps.append(Overlap(line_number, field_path, text, match[0], match[1]))
+    if overlaps:
+        print(f"FAIL: {len(overlaps)} natural text overlap(s) with controlled items:")
+        for overlap in overlaps:
+            print(f"line {overlap.line_number} {overlap.field_path}: item={overlap.item_id} "
+                  f"controlled_field={overlap.benchmark_field} text={overlap.training_text!r}")
+    else:
+        print("PASS: no natural text overlaps with controlled dev or test items.")
     return overlaps

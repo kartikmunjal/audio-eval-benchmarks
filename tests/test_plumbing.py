@@ -67,7 +67,7 @@ def test_overlap_check_finds_folded_names_in_both_splits(tmp_path: Path) -> None
     training = tmp_path / "train.jsonl"
     training.write_text(json.dumps({"source": "SOREN-MULLER"}) + "\n" +
                         json.dumps({"target": ["angstrom-method"]}) + "\n", encoding="utf-8")
-    overlaps = find_training_overlaps(training, dev, test)
+    overlaps = find_training_overlaps(training, dev, test, natural_file=None)
     assert [(overlap.item_id, overlap.line_number) for overlap in overlaps] == [
         ("dev-name", 1), ("test-term", 2),
     ]
@@ -87,8 +87,27 @@ def test_training_entrypoint_checks_overlap_before_calling_trainer(tmp_path: Pat
         return "trained"
 
     with pytest.raises(ValueError, match="overlap was found"):
-        run_with_overlap_check(training, trainer, dev_file=dev, test_file=test)
+        run_with_overlap_check(training, trainer, dev_file=dev, test_file=test, natural_file=None)
     assert not called
+
+
+def test_training_overlap_guard_includes_optional_natural_split(tmp_path: Path) -> None:
+    natural = Item(
+        id="natural-domain_terms-0001", category="domain_terms",
+        written="The mortgage market changed after the policy announcement.", target_span="mortgage",
+        value="mortgage", accepted_spoken=["mɔːɡɪdʒ"], split="natural", source="wikipedia",
+        reviewed=False, article_title="Mortgage", revision_id="123456",
+    )
+    dev, test, natural_file, training = (tmp_path / name for name in
+                                         ("dev.jsonl", "test.jsonl", "natural.jsonl", "train.jsonl"))
+    write_jsonl([], dev)
+    write_jsonl([], test)
+    write_jsonl([natural], natural_file)
+    training.write_text(json.dumps({"term": "mortgage"}) + "\n", encoding="utf-8")
+    overlaps = find_training_overlaps(training, dev, test, natural_file)
+    assert [(entry.item_id, entry.benchmark_field) for entry in overlaps] == [
+        ("natural-domain_terms-0001", "value"),
+    ]
 
 
 def test_system_caches_process_each_input_once(tmp_path: Path) -> None:

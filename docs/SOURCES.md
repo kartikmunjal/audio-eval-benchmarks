@@ -1,5 +1,20 @@
 # External pronunciation sources
 
+## Natural-split Wikipedia source
+
+Natural examples are sampled from the English Wikipedia dump in the Hugging Face
+dataset [`wikimedia/wikipedia`](https://huggingface.co/datasets/wikimedia/wikipedia),
+config `20231101.en`, pinned to revision
+[`b04c8d1ceb2f5cd4588862100d08de323dccfbaa`](https://huggingface.co/datasets/wikimedia/wikipedia/tree/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en).
+The pinned config contains 6,407,814 article rows in 41 parquet shards. The
+builder samples parquet row groups with seed `20261209`, then samples 60 items
+per category. Each item records its article title and the article revision
+current at the dump cutoff (`2023-11-01T00:00:00Z`). These labels are derived
+from Wikipedia text, not reviewed by a human. The dataset card lists CC
+BY-SA 3.0 and GFDL terms; retain attribution to Wikipedia contributors and
+comply with the applicable share-alike license when redistributing derived
+sentences.
+
 ## WikiPron / Wiktionary
 
 Pronunciation data were fetched from [CUNY-CL/WikiPron](https://github.com/CUNY-CL/wikipron), pinned to commit [`d282e848a211ea31cfd730f0ced8bc8cdab9e83d`](https://github.com/CUNY-CL/wikipron/tree/d282e848a211ea31cfd730f0ced8bc8cdab9e83d). Re-fetch the exact files with `python3 scripts/fetch_wikipron.py`; downloads are stored under the gitignored `data/external/wikipron/` directory.
