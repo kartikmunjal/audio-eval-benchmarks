@@ -13,6 +13,7 @@ from sfbench.items.operations import freeze_reviewed_items
 from sfbench.items.overlap import check_training_overlaps
 from sfbench.normalize.cases import validate_cases
 from sfbench.systems.smoke import run_smoke
+from sfbench.phoneme.scoring import calibrate as calibrate_phoneme, validate as validate_phoneme
 
 DEFAULT_ITEMS_PATH = Path("data/items/candidates_reviewed.jsonl")
 DEFAULT_CASES_PATH = Path("data/handchecks/normalizer_cases.jsonl")
@@ -91,6 +92,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     smoke = top.add_parser("smoke", help="run ten local Piper to Whisper smoke items from dev")
     smoke.add_argument("--voice", default="default")
+
+    phoneme = top.add_parser("phoneme", help="calibrate and validate phoneme error scoring")
+    phoneme_commands = phoneme.add_subparsers(dest="phoneme_command", required=True)
+    phoneme_commands.add_parser("calibrate", help="score calibration audio and freeze tau")
+    phoneme_commands.add_parser("validate", help="score held-out validation audio at frozen tau")
     return parser
 
 
@@ -142,6 +148,18 @@ def main(argv: list[str] | None = None) -> None:
                              for row in rows]))
         if any(row["score"].startswith("BLOCKED:") for row in rows):
             raise SystemExit(1)
+    elif args.command == "phoneme" and args.phoneme_command == "calibrate":
+        try:
+            calibrate_phoneme()
+        except (FileNotFoundError, ValueError, RuntimeError) as exc:
+            parser.error(str(exc))
+    elif args.command == "phoneme" and args.phoneme_command == "validate":
+        try:
+            passed = validate_phoneme()
+            if not passed:
+                raise SystemExit(1)
+        except (FileNotFoundError, ValueError, RuntimeError) as exc:
+            parser.error(str(exc))
 
 
 if __name__ == "__main__":

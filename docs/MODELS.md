@@ -4,6 +4,8 @@ Inference loaders verify every model file against this inventory before loading
 or invoking a model. SHA-256 values are for the exact files in the local model
 directories. Whisper is pinned to revision
 `97ff8e2b962f6284bb3254c54a7bb6c03379f54f`.
+The phoneme recognizer is `facebook/wav2vec2-lv-60-espeak-cv-ft`, pinned to
+revision `ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4` (Apache-2.0).
 
 | File | Source URL | Revision | SHA256 |
 | --- | --- | --- | --- |
@@ -20,3 +22,9 @@ directories. Whisper is pinned to revision
 | `models/whisper-small/tokenizer.json` | https://huggingface.co/openai/whisper-small/resolve/97ff8e2b962f6284bb3254c54a7bb6c03379f54f/tokenizer.json | `97ff8e2b962f6284bb3254c54a7bb6c03379f54f` | `27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566` |
 | `models/whisper-small/tokenizer_config.json` | https://huggingface.co/openai/whisper-small/resolve/97ff8e2b962f6284bb3254c54a7bb6c03379f54f/tokenizer_config.json | `97ff8e2b962f6284bb3254c54a7bb6c03379f54f` | `2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce` |
 | `models/whisper-small/vocab.json` | https://huggingface.co/openai/whisper-small/resolve/97ff8e2b962f6284bb3254c54a7bb6c03379f54f/vocab.json | `97ff8e2b962f6284bb3254c54a7bb6c03379f54f` | `8f680bba319e01a653d2e8a5dbc17a9157179e0576e6ce74ce0c06356c6e24f9` |
+| `models/phoneme-wav2vec2/config.json` | https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft/resolve/ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4/config.json | `ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4` | `4609fb49b7e1d28aecb2840da1926c40bd915bc6f1120a940afacf7159bbfb13` |
+| `models/phoneme-wav2vec2/preprocessor_config.json` | https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft/resolve/ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4/preprocessor_config.json | `ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4` | `a2254a5b58f72cd4de3632f8eee64f3f098b7c1402128d2f419e7d00ae13e335` |
+| `models/phoneme-wav2vec2/pytorch_model.bin` | https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft/resolve/ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4/pytorch_model.bin | `ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4` | `3173bde9e9ce490fa0f989e413c42f25bc1820c020adc1e6b9b87025b3cfcc5e` |
+| `models/phoneme-wav2vec2/special_tokens_map.json` | https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft/resolve/ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4/special_tokens_map.json | `ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4` | `bb7068de1150661a10b55f9e4b12a0e77af8bf91f5e45e1b58afaf1d0e17f675` |
+| `models/phoneme-wav2vec2/tokenizer_config.json` | https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft/resolve/ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4/tokenizer_config.json | `ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4` | `1273ec458332cc55226ec596904bae811420755ace7e5d69462b61c4f480b457` |
+| `models/phoneme-wav2vec2/vocab.json` | https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft/resolve/ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4/vocab.json | `ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4` | `d732ab2456c0c017930001dc9af0b41b3b93d25b2eb9740bf9d925508d7d87d0` |

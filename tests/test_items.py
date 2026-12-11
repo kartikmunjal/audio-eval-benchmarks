@@ -18,6 +18,7 @@ from sfbench.phoneme import (
     normalize_ipa,
     phone_error_rate,
 )
+from sfbench.phoneme.scoring import balanced_accuracy, select_tau
 
 
 def test_schema_validates_target_span_and_unassigned_split() -> None:
@@ -125,3 +126,13 @@ def test_phone_fold_v1_maps_stress_length_ties_and_rhotic_aliases() -> None:
 def test_minimum_variant_per_selects_best_accepted_pronunciation() -> None:
     assert minimum_variant_per("kæt", ["kɛt", "ˈkætː"]) == 0
     assert minimum_variant_per("kæt", ["kɛt"]) > 0
+
+
+def test_tau_selection_maximizes_calibration_balanced_accuracy() -> None:
+    rows = [
+        {"positive_per": 0.0, "negative_per": 0.5},
+        {"positive_per": 0.2, "negative_per": 0.2},
+    ]
+    tau, balanced, positive, negative = select_tau(rows)
+    assert tau == 0.0
+    assert (balanced, positive, negative) == balanced_accuracy(rows, tau)
