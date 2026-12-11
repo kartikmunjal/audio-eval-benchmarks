@@ -1,0 +1,34 @@
+Phoneme validation v2: speaker-disjoint held-out split
+Validation-set fingerprint: 1764f9f6a0cb6e224f317855255b2315cf592437b2efc167719db723dcce20a3
+Git commit: 175f22fe86112160aac8cec670b548369cf0eabf
+Systems: [{'name': 'facebook/wav2vec2-lv-60-espeak-cv-ft', 'version': 'revision:ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4;transformers:5.27.0;torch:2.14.0+cpu;inventory-mask:v2'}, {'name': 'openai/whisper-small', 'version': 'revision:97ff8e2b962f6284bb3254c54a7bb6c03379f54f;transformers:5.27.0;decode:greedy;max_new_tokens:24'}]
+Seed: 20261211
+Timestamp: 2026-12-11T14:06:56.569503+00:00
+Phone fold version: 1.0.0
+Tau (calibration only): 0.125
+Folded English inventory size: 187
+Folded English inventory SHA-256: 268df8da8baa62987b7aac0f83accee6ef291d4f0cf815ab7f71fe9cc02ff449
+Held-out positive accuracy: 21/29 = 0.724138
+Held-out negative accuracy: 27/29 = 0.931034
+PER by source group (mean minimum-variant PER on held-out positive recordings):
+| Source group | Tokens | Mean PER |
+| --- | ---: | ---: |
+| wikipron only | 1 | 0.200000 |
+| cmudict only | 0 | n/a |
+| both | 28 | 0.120933 |
+Ten worst errors (closest-to-threshold correct rows fill any shortfall):
+| Word | Class | Source | PER | Status | Hypothesis IPA |
+| --- | --- | --- | ---: | --- | --- |
+| day | positive | both | 1.333333 | ERROR | t iɛɜ |
+| of | positive | both | 0.500000 | ERROR | a v |
+| there | positive | both | 0.500000 | ERROR | ð eɪ |
+| program | negative | both | 0.000000 | ERROR | p ɹ oʊ ɡ ɹ æ m |
+| world | positive | both | 0.250000 | ERROR | w ɜː d |
+| Blarney | positive | wikipron only | 0.200000 | ERROR | b l ɑːɹ n i |
+| Hawthorn | positive | both | 0.200000 | ERROR | h ɑː θ ɔːɹ n |
+| ablaze | positive | both | 0.200000 | ERROR | ɐ b l eɪ z |
+| Spokane | positive | both | 0.166667 | ERROR | p oʊ k æ n |
+| September | negative | both | 0.111111 | ERROR | s ɛ p t ɛ m b ɚ |
+Gate (both >= 0.90): FAIL
+
+Validity scope: exact-word matches from frozen Whisper-small were required, which excludes hard-to-recognize recordings.
