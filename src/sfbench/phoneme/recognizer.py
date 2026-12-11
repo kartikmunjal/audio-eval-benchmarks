@@ -16,6 +16,32 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 MODEL_DIR = PROJECT_ROOT / "models" / "phoneme-wav2vec2"
 
 
+def mask_ctc_logits(logits, tokenizer, allowed_phones: set[str]):
+    """Mask CTC classes outside the supplied folded IPA inventory, preserving blank."""
+    import torch
+
+    vocab = tokenizer.get_vocab()
+    blank = getattr(tokenizer, "pad_token_id", None)
+    keep = []
+    from .folding import normalize_ipa
+    for token, token_id in vocab.items():
+        if token_id == blank or token in {"|", "<pad>"}:
+            keep.append(token_id)
+            continue
+        phones = normalize_ipa(token)
+        if phones and all(phone in allowed_phones for phone in phones):
+            keep.append(token_id)
+    if not keep:
+        raise ValueError("folded English inventory does not map to any CTC output classes")
+    masked = logits.clone()
+    keep_tensor = torch.as_tensor(sorted(set(keep)), device=logits.device)
+    all_ids = torch.arange(logits.shape[-1], device=logits.device)
+    disallowed = all_ids[~torch.isin(all_ids, keep_tensor)]
+    if disallowed.numel():
+        masked[..., disallowed] = float("-inf")
+    return masked
+
+
 def package_version(name: str) -> str:
     try:
         return version(name)
@@ -46,7 +72,7 @@ class Wav2Vec2PhonemeRecognizer:
         self._model = Wav2Vec2ForCTC.from_pretrained(str(MODEL_DIR), local_files_only=True).eval()
         self._torch = torch
 
-    def transcribe(self, audio_path: str | Path) -> str:
+    def transcribe(self, audio_path: str | Path, *, allowed_phones: set[str] | None = None) -> str:
         self._load()
         audio, sample_rate = sf.read(audio_path, dtype="float32", always_2d=True)
         mono = audio.mean(axis=1)
@@ -58,5 +84,7 @@ class Wav2Vec2PhonemeRecognizer:
         inputs = self._processor(mono, sampling_rate=16_000, return_tensors="pt")
         with self._torch.inference_mode():
             logits = self._model(**inputs).logits
+        if allowed_phones is not None:
+            logits = mask_ctc_logits(logits, self._processor.tokenizer, allowed_phones)
         prediction = logits.argmax(dim=-1)
         return self._processor.batch_decode(prediction)[0].strip()

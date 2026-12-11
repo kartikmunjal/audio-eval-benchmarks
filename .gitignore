@@ -7,6 +7,7 @@ models/
 vendor/
 data/external/
 data/validation_audio/audio/
+data/validation_audio_v2/audio/
 data/validation_audio/*candidate_pool.json
 results/raw/
 results/smoke/

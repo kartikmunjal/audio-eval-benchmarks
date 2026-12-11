@@ -130,7 +130,8 @@ class WhisperSmallRecognizer:
         )
         return self._pipeline
 
-    def transcribe(self, audio_path: str | Path) -> str:
+    def transcribe(self, audio_path: str | Path, *, max_new_tokens: int | None = None,
+                   num_beams: int | None = None) -> str:
         try:
             import numpy as np
             import soundfile as sf
@@ -143,5 +144,10 @@ class WhisperSmallRecognizer:
             old_positions = np.arange(len(mono), dtype=np.float64)
             new_positions = np.linspace(0, max(0, len(mono) - 1), sample_count)
             mono = np.interp(new_positions, old_positions, mono).astype(np.float32)
-        result = self._load()({"array": mono, "sampling_rate": 16_000}, generate_kwargs={"task": "transcribe"})
+        generate_kwargs = {"task": "transcribe"}
+        if max_new_tokens is not None:
+            generate_kwargs["max_new_tokens"] = max_new_tokens
+        if num_beams is not None:
+            generate_kwargs["num_beams"] = num_beams
+        result = self._load()({"array": mono, "sampling_rate": 16_000}, generate_kwargs=generate_kwargs)
         return str(result["text"]).strip()
