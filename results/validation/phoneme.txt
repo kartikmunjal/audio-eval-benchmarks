@@ -1,5 +1,5 @@
 Phoneme validation: held-out split
-Item-set fingerprint: d4941a97a3677729f408de0189f7bec96aca6b4fa86f1f997ebb085cd46f1970
+Validation-set fingerprint: d4941a97a3677729f408de0189f7bec96aca6b4fa86f1f997ebb085cd46f1970
 Git commit: e7b7e2b5c346dde29dbc418957465da15fb493ab
 Systems: [{'name': 'facebook/wav2vec2-lv-60-espeak-cv-ft', 'version': 'revision:ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4;transformers:5.27.0;torch:2.14.0+cpu'}]
 Seed: 20261209
@@ -30,3 +30,22 @@ Ten worst errors (then closest-to-threshold correct examples if fewer than ten e
 | chigga | positive | wikipron only | 0.750000 | ERROR | tʃ e̞ k e̞ |
 | Walsall | positive | wikipron only | 0.666667 | ERROR | w uː s oʊ |
 | four | positive | both | 0.666667 | ERROR | f uo5 |
+
+## v1 diagnostics
+
+Descriptive diagnostics use the frozen v1 calibration and held-out result rows; v1 was not rescored.
+Calibration positive accuracy at tau 0.125: 107/200 = 0.535000
+Calibration negative accuracy at tau 0.125: 194/200 = 0.970000
+V1 positives with tone digits in hypothesis IPA: 17/400
+Tone-digit file language metadata: File:en-us-downblend.ogg: missing from v1 manifest; File:en-us-far.ogg: missing from v1 manifest; File:en-us-full.ogg: missing from v1 manifest; File:en-us-have.ogg: missing from v1 manifest; File:en-us-he.ogg: missing from v1 manifest; File:En-us-peewah.mp3: missing from v1 manifest; File:En-us-pudder.ogg: missing from v1 manifest; File:en-us-saw.ogg: missing from v1 manifest; File:en-us-took.ogg: missing from v1 manifest; File:en-us-all.ogg: missing from v1 manifest; File:en-us-do-verb.ogg: missing from v1 manifest; File:en-us-four.ogg: missing from v1 manifest; File:en-us-her.ogg: missing from v1 manifest; File:en-us-hill.ogg: missing from v1 manifest; File:en-us-her.ogg: missing from v1 manifest; File:en-us-show.ogg: missing from v1 manifest; File:en-us-while.ogg: missing from v1 manifest
+V1 positive label-form counts (categories can overlap): initialisms=5, abbreviations=0, all-caps=5, single letters=0
+V1 positives in any listed form category: 5/400
+Label-form examples: BOTW, JDAM, MAGA, ERG, UK
+PER distribution by source group (all v1 positive recordings; linear-interpolated quartiles):
+| Source group | n | Q1 | Median | Q3 |
+| --- | ---: | ---: | ---: | ---: |
+| wikipron only | 100 | 0.250000 | 0.400000 | 0.500000 |
+| cmudict only | 0 | n/a | n/a | n/a |
+| both | 300 | 0.000000 | 0.000000 | 0.166667 |
+
+Metadata note: the v1 manifest has no language field; filename dialect tags (en-us/en-uk) are not a substitute for file language metadata.

@@ -1,0 +1,32 @@
+V2 non-PER validity screens
+Validation-set fingerprint: 1764f9f6a0cb6e224f317855255b2315cf592437b2efc167719db723dcce20a3
+Git commit: c45a339b3eb04963daeeb7bf4c36eaab3d74e0ad
+Systems: openai/whisper-small (revision:97ff8e2b962f6284bb3254c54a7bb6c03379f54f;transformers:5.27.0;decode:greedy;max_new_tokens:24); Commons file-metadata API
+Seed: 20261211
+Timestamp: 2026-12-11T14:03:22.313353+00:00
+
+Candidate records after label/negative construction: 1002
+v1 word and recording disjointness: kept 1131; excluded 398
+initialisms: kept 1114; excluded 17
+abbreviations: kept 1131; excluded 0
+all-caps tokens: kept 1114; excluded 17
+tokens with digits: kept 1131; excluded 0
+single letters: kept 1128; excluded 3
+Commons license and source URL metadata: kept 1001; excluded 1
+English language in Commons file description: kept 939; excluded 62
+US/UK accent in Commons file description: kept 615; excluded 324
+speaker present and disjoint from v1 uploader proxy: kept 86; excluded 529
+frozen Whisper transcript matches normalized label: kept 50; excluded 36
+Final screen-kept records: 50
+Distinct speaker metadata IDs: 23
+Calibration records: 21
+Calibration distinct speakers: 11
+Heldout records: 29
+Heldout distinct speakers: 12
+Positive source group wikipron only: 5
+Positive source group cmudict only: 0
+Positive source group both: 45
+Rows with US WikiPron variants: 48
+Rows with UK WikiPron variants: 45
+Speaker caveat: v1 lacks speaker metadata; v1 Commons uploader IDs were conservatively used as the exclusion proxy.
+Scope limit: the frozen Whisper-small exact-word screen removes difficult recordings.
