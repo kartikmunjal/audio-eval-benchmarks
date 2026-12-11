@@ -28,3 +28,17 @@ revision `ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4` (Apache-2.0).
 | `models/phoneme-wav2vec2/special_tokens_map.json` | https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft/resolve/ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4/special_tokens_map.json | `ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4` | `bb7068de1150661a10b55f9e4b12a0e77af8bf91f5e45e1b58afaf1d0e17f675` |
 | `models/phoneme-wav2vec2/tokenizer_config.json` | https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft/resolve/ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4/tokenizer_config.json | `ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4` | `1273ec458332cc55226ec596904bae811420755ace7e5d69462b61c4f480b457` |
 | `models/phoneme-wav2vec2/vocab.json` | https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft/resolve/ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4/vocab.json | `ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4` | `d732ab2456c0c017930001dc9af0b41b3b93d25b2eb9740bf9d925508d7d87d0` |
+
+The Amendment 2 natural-label rater is pinned to
+`Qwen/Qwen2.5-7B-Instruct-GGUF` revision
+`bb5d59e06d9551d752d08b292a50eb208b07ab1f`, quantization `Q4_K_M`. The
+upstream LFS SHA-256 and exact split filenames are:
+
+| Exact file | Size (bytes) | SHA256 |
+|---|---:|---|
+| `qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf` | 3,993,201,344 | `dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db` |
+| `qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf` | 689,872,288 | `539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a` |
+
+These checksums were read from Hugging Face file metadata at the pinned
+revision. The model is not stored in the repository; the rater script records
+the local file hashes in its result metadata after a successful run.

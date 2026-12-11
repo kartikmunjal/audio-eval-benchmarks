@@ -1,0 +1,361 @@
+{"_meta": true, "item_set_fingerprint": "790a21f5362d5010136140c7512d60be6f7e315fa043b0ef3e88e3e9b17588d3", "git_commit": "8467419b847bef6e0ea8a605df1f23b67f7d7228", "systems": [{"name": "sfbench natural written-form parser", "version": "project code"}], "seed": 20261209, "timestamp": "2026-12-11T19:40:46.349542+00:00", "result_file": "data/handchecks/natural_rater_parser.jsonl"}
+{"item_id": "natural-numbers-0001", "category": "numbers", "value": "2014", "usable": true}
+{"item_id": "natural-numbers-0002", "category": "numbers", "value": "1961", "usable": true}
+{"item_id": "natural-numbers-0003", "category": "numbers", "value": "1967", "usable": true}
+{"item_id": "natural-numbers-0004", "category": "numbers", "value": "1792", "usable": true}
+{"item_id": "natural-numbers-0005", "category": "numbers", "value": "10", "usable": true}
+{"item_id": "natural-numbers-0006", "category": "numbers", "value": "1895", "usable": true}
+{"item_id": "natural-numbers-0007", "category": "numbers", "value": "2001", "usable": true}
+{"item_id": "natural-numbers-0008", "category": "numbers", "value": "2004", "usable": true}
+{"item_id": "natural-numbers-0009", "category": "numbers", "value": "1", "usable": true}
+{"item_id": "natural-numbers-0010", "category": "numbers", "value": "12", "usable": true}
+{"item_id": "natural-numbers-0011", "category": "numbers", "value": "2", "usable": true}
+{"item_id": "natural-numbers-0012", "category": "numbers", "value": "9", "usable": true}
+{"item_id": "natural-numbers-0013", "category": "numbers", "value": "20", "usable": true}
+{"item_id": "natural-numbers-0014", "category": "numbers", "value": "20", "usable": true}
+{"item_id": "natural-numbers-0015", "category": "numbers", "value": "1990", "usable": true}
+{"item_id": "natural-numbers-0016", "category": "numbers", "value": "1949", "usable": true}
+{"item_id": "natural-numbers-0017", "category": "numbers", "value": "1877", "usable": true}
+{"item_id": "natural-numbers-0018", "category": "numbers", "value": "1641", "usable": true}
+{"item_id": "natural-numbers-0019", "category": "numbers", "value": "1945", "usable": true}
+{"item_id": "natural-numbers-0020", "category": "numbers", "value": "2019", "usable": true}
+{"item_id": "natural-numbers-0021", "category": "numbers", "value": "5000", "usable": true}
+{"item_id": "natural-numbers-0022", "category": "numbers", "value": "2015", "usable": true}
+{"item_id": "natural-numbers-0023", "category": "numbers", "value": "1465", "usable": true}
+{"item_id": "natural-numbers-0024", "category": "numbers", "value": "19", "usable": true}
+{"item_id": "natural-numbers-0025", "category": "numbers", "value": "7", "usable": true}
+{"item_id": "natural-numbers-0026", "category": "numbers", "value": "19", "usable": true}
+{"item_id": "natural-numbers-0027", "category": "numbers", "value": "1593", "usable": true}
+{"item_id": "natural-numbers-0028", "category": "numbers", "value": "1955", "usable": true}
+{"item_id": "natural-numbers-0029", "category": "numbers", "value": "1957", "usable": true}
+{"item_id": "natural-numbers-0030", "category": "numbers", "value": "2014", "usable": true}
+{"item_id": "natural-numbers-0031", "category": "numbers", "value": "1970", "usable": true}
+{"item_id": "natural-numbers-0032", "category": "numbers", "value": "2006", "usable": true}
+{"item_id": "natural-numbers-0033", "category": "numbers", "value": "1942", "usable": true}
+{"item_id": "natural-numbers-0034", "category": "numbers", "value": "1783", "usable": true}
+{"item_id": "natural-numbers-0035", "category": "numbers", "value": "13", "usable": true}
+{"item_id": "natural-numbers-0036", "category": "numbers", "value": "1561", "usable": true}
+{"item_id": "natural-numbers-0037", "category": "numbers", "value": "1698", "usable": true}
+{"item_id": "natural-numbers-0038", "category": "numbers", "value": "1945", "usable": true}
+{"item_id": "natural-numbers-0039", "category": "numbers", "value": "2007", "usable": true}
+{"item_id": "natural-numbers-0040", "category": "numbers", "value": "392", "usable": true}
+{"item_id": "natural-numbers-0041", "category": "numbers", "value": "1", "usable": true}
+{"item_id": "natural-numbers-0042", "category": "numbers", "value": "500", "usable": true}
+{"item_id": "natural-numbers-0043", "category": "numbers", "value": "31", "usable": true}
+{"item_id": "natural-numbers-0044", "category": "numbers", "value": "1871", "usable": true}
+{"item_id": "natural-numbers-0045", "category": "numbers", "value": "2020", "usable": true}
+{"item_id": "natural-numbers-0046", "category": "numbers", "value": "38", "usable": true}
+{"item_id": "natural-numbers-0047", "category": "numbers", "value": "63", "usable": true}
+{"item_id": "natural-numbers-0048", "category": "numbers", "value": "17", "usable": true}
+{"item_id": "natural-numbers-0049", "category": "numbers", "value": "8", "usable": true}
+{"item_id": "natural-numbers-0050", "category": "numbers", "value": "2020", "usable": true}
+{"item_id": "natural-numbers-0051", "category": "numbers", "value": "2", "usable": true}
+{"item_id": "natural-numbers-0052", "category": "numbers", "value": "77", "usable": true}
+{"item_id": "natural-numbers-0053", "category": "numbers", "value": "2014", "usable": true}
+{"item_id": "natural-numbers-0054", "category": "numbers", "value": "57", "usable": true}
+{"item_id": "natural-numbers-0055", "category": "numbers", "value": "1920", "usable": true}
+{"item_id": "natural-numbers-0056", "category": "numbers", "value": "2014", "usable": true}
+{"item_id": "natural-numbers-0057", "category": "numbers", "value": "26", "usable": true}
+{"item_id": "natural-numbers-0058", "category": "numbers", "value": "2003", "usable": true}
+{"item_id": "natural-numbers-0059", "category": "numbers", "value": "1933", "usable": true}
+{"item_id": "natural-numbers-0060", "category": "numbers", "value": "1990", "usable": true}
+{"item_id": "natural-dates_times-0001", "category": "dates_times", "value": "2022-05-26", "usable": true}
+{"item_id": "natural-dates_times-0002", "category": "dates_times", "value": "1982-07-30", "usable": true}
+{"item_id": "natural-dates_times-0003", "category": "dates_times", "value": "2004-11-23", "usable": true}
+{"item_id": "natural-dates_times-0004", "category": "dates_times", "value": "1708-06-08", "usable": true}
+{"item_id": "natural-dates_times-0005", "category": "dates_times", "value": "2020-01-20", "usable": true}
+{"item_id": "natural-dates_times-0006", "category": "dates_times", "value": "2023-06-28", "usable": true}
+{"item_id": "natural-dates_times-0007", "category": "dates_times", "value": "2023-10-16", "usable": true}
+{"item_id": "natural-dates_times-0008", "category": "dates_times", "value": "1548-12-04", "usable": true}
+{"item_id": "natural-dates_times-0009", "category": "dates_times", "value": "2010-08-07", "usable": true}
+{"item_id": "natural-dates_times-0010", "category": "dates_times", "value": "1970-01-26", "usable": true}
+{"item_id": "natural-dates_times-0011", "category": "dates_times", "value": "2008-02-06", "usable": true}
+{"item_id": "natural-dates_times-0012", "category": "dates_times", "value": "1927-05-16", "usable": true}
+{"item_id": "natural-dates_times-0013", "category": "dates_times", "value": "2012-04-19", "usable": true}
+{"item_id": "natural-dates_times-0014", "category": "dates_times", "value": "1972-04-20", "usable": true}
+{"item_id": "natural-dates_times-0015", "category": "dates_times", "value": "2023-07-31", "usable": true}
+{"item_id": "natural-dates_times-0016", "category": "dates_times", "value": "1894-12-18", "usable": true}
+{"item_id": "natural-dates_times-0017", "category": "dates_times", "value": "2018-11-08", "usable": true}
+{"item_id": "natural-dates_times-0018", "category": "dates_times", "value": "1994-09-13", "usable": true}
+{"item_id": "natural-dates_times-0019", "category": "dates_times", "value": "2022-05-08", "usable": true}
+{"item_id": "natural-dates_times-0020", "category": "dates_times", "value": "1962-04-11", "usable": true}
+{"item_id": "natural-dates_times-0021", "category": "dates_times", "value": "2020-09-05", "usable": true}
+{"item_id": "natural-dates_times-0022", "category": "dates_times", "value": "1976-08-09", "usable": true}
+{"item_id": "natural-dates_times-0023", "category": "dates_times", "value": "1947-06-10", "usable": true}
+{"item_id": "natural-dates_times-0024", "category": "dates_times", "value": "2009-10-10", "usable": true}
+{"item_id": "natural-dates_times-0025", "category": "dates_times", "value": "2006-04-21", "usable": true}
+{"item_id": "natural-dates_times-0026", "category": "dates_times", "value": "1966-04-06", "usable": true}
+{"item_id": "natural-dates_times-0027", "category": "dates_times", "value": "2011-10-12", "usable": true}
+{"item_id": "natural-dates_times-0028", "category": "dates_times", "value": "11:40", "usable": true}
+{"item_id": "natural-dates_times-0029", "category": "dates_times", "value": "1968-10-18", "usable": true}
+{"item_id": "natural-dates_times-0030", "category": "dates_times", "value": "2009-01-11", "usable": true}
+{"item_id": "natural-dates_times-0031", "category": "dates_times", "value": "1966-12-25", "usable": true}
+{"item_id": "natural-dates_times-0032", "category": "dates_times", "value": "1945-03-22", "usable": true}
+{"item_id": "natural-dates_times-0033", "category": "dates_times", "value": "2022-05-11", "usable": true}
+{"item_id": "natural-dates_times-0034", "category": "dates_times", "value": "2009-02-27", "usable": true}
+{"item_id": "natural-dates_times-0035", "category": "dates_times", "value": "1993-12-30", "usable": true}
+{"item_id": "natural-dates_times-0036", "category": "dates_times", "value": "2013-09-04", "usable": true}
+{"item_id": "natural-dates_times-0037", "category": "dates_times", "value": "2000-07-29", "usable": true}
+{"item_id": "natural-dates_times-0038", "category": "dates_times", "value": "1970-06-27", "usable": true}
+{"item_id": "natural-dates_times-0039", "category": "dates_times", "value": "1944-02-06", "usable": true}
+{"item_id": "natural-dates_times-0040", "category": "dates_times", "value": "2016-11-09", "usable": true}
+{"item_id": "natural-dates_times-0041", "category": "dates_times", "value": "1957-10-31", "usable": true}
+{"item_id": "natural-dates_times-0042", "category": "dates_times", "value": "1967-12-08", "usable": true}
+{"item_id": "natural-dates_times-0043", "category": "dates_times", "value": "1992-04-07", "usable": true}
+{"item_id": "natural-dates_times-0044", "category": "dates_times", "value": "2011-09-11", "usable": true}
+{"item_id": "natural-dates_times-0045", "category": "dates_times", "value": "2016-09-17", "usable": true}
+{"item_id": "natural-dates_times-0046", "category": "dates_times", "value": "1931-08-06", "usable": true}
+{"item_id": "natural-dates_times-0047", "category": "dates_times", "value": "1996-07-21", "usable": true}
+{"item_id": "natural-dates_times-0048", "category": "dates_times", "value": "2001-03-07", "usable": true}
+{"item_id": "natural-dates_times-0049", "category": "dates_times", "value": "1971-08-10", "usable": true}
+{"item_id": "natural-dates_times-0050", "category": "dates_times", "value": "1899-01-01", "usable": true}
+{"item_id": "natural-dates_times-0051", "category": "dates_times", "value": "2010-10-11", "usable": true}
+{"item_id": "natural-dates_times-0052", "category": "dates_times", "value": "2016-11-23", "usable": true}
+{"item_id": "natural-dates_times-0053", "category": "dates_times", "value": "1984-07-16", "usable": true}
+{"item_id": "natural-dates_times-0054", "category": "dates_times", "value": "2007-04-21", "usable": true}
+{"item_id": "natural-dates_times-0055", "category": "dates_times", "value": "1967-08-09", "usable": true}
+{"item_id": "natural-dates_times-0056", "category": "dates_times", "value": "08:16 PM", "usable": true}
+{"item_id": "natural-dates_times-0057", "category": "dates_times", "value": "2014-09-16", "usable": true}
+{"item_id": "natural-dates_times-0058", "category": "dates_times", "value": "1836-11-11", "usable": true}
+{"item_id": "natural-dates_times-0059", "category": "dates_times", "value": "1997-10-07", "usable": true}
+{"item_id": "natural-dates_times-0060", "category": "dates_times", "value": "1885-06-09", "usable": true}
+{"item_id": "natural-currency-0001", "category": "currency", "value": "110 USD", "usable": true}
+{"item_id": "natural-currency-0002", "category": "currency", "value": "100000 USD", "usable": true}
+{"item_id": "natural-currency-0003", "category": "currency", "value": "300000 GBP", "usable": true}
+{"item_id": "natural-currency-0004", "category": "currency", "value": "670 USD", "usable": true}
+{"item_id": "natural-currency-0005", "category": "currency", "value": "200 USD", "usable": true}
+{"item_id": "natural-currency-0006", "category": "currency", "value": "16500 USD", "usable": true}
+{"item_id": "natural-currency-0007", "category": "currency", "value": "500000 USD", "usable": true}
+{"item_id": "natural-currency-0008", "category": "currency", "value": "45.60 USD", "usable": true}
+{"item_id": "natural-currency-0009", "category": "currency", "value": "2307 GBP", "usable": true}
+{"item_id": "natural-currency-0010", "category": "currency", "value": "35000 USD", "usable": true}
+{"item_id": "natural-currency-0011", "category": "currency", "value": "1.12 EUR", "usable": true}
+{"item_id": "natural-currency-0012", "category": "currency", "value": "350 USD", "usable": true}
+{"item_id": "natural-currency-0013", "category": "currency", "value": "764897 USD", "usable": true}
+{"item_id": "natural-currency-0014", "category": "currency", "value": "7500 USD", "usable": true}
+{"item_id": "natural-currency-0015", "category": "currency", "value": "150 GBP", "usable": true}
+{"item_id": "natural-currency-0016", "category": "currency", "value": "101200 USD", "usable": true}
+{"item_id": "natural-currency-0017", "category": "currency", "value": "100000 USD", "usable": true}
+{"item_id": "natural-currency-0018", "category": "currency", "value": "1.20 USD", "usable": true}
+{"item_id": "natural-currency-0019", "category": "currency", "value": "3 USD", "usable": true}
+{"item_id": "natural-currency-0020", "category": "currency", "value": "12 USD", "usable": true}
+{"item_id": "natural-currency-0021", "category": "currency", "value": "1.50 USD", "usable": true}
+{"item_id": "natural-currency-0022", "category": "currency", "value": "2065 USD", "usable": true}
+{"item_id": "natural-currency-0023", "category": "currency", "value": "200000 GBP", "usable": true}
+{"item_id": "natural-currency-0024", "category": "currency", "value": "5 USD", "usable": true}
+{"item_id": "natural-currency-0025", "category": "currency", "value": "977 USD", "usable": true}
+{"item_id": "natural-currency-0026", "category": "currency", "value": "2000 EUR", "usable": true}
+{"item_id": "natural-currency-0027", "category": "currency", "value": "20000 USD", "usable": true}
+{"item_id": "natural-currency-0028", "category": "currency", "value": "1 USD", "usable": true}
+{"item_id": "natural-currency-0029", "category": "currency", "value": "1.50 USD", "usable": true}
+{"item_id": "natural-currency-0030", "category": "currency", "value": "1000 USD", "usable": true}
+{"item_id": "natural-currency-0031", "category": "currency", "value": "28 GBP", "usable": true}
+{"item_id": "natural-currency-0032", "category": "currency", "value": "700000 GBP", "usable": true}
+{"item_id": "natural-currency-0033", "category": "currency", "value": "4.10 USD", "usable": true}
+{"item_id": "natural-currency-0034", "category": "currency", "value": "55000 USD", "usable": true}
+{"item_id": "natural-currency-0035", "category": "currency", "value": "392000 USD", "usable": true}
+{"item_id": "natural-currency-0036", "category": "currency", "value": "4303.27 USD", "usable": true}
+{"item_id": "natural-currency-0037", "category": "currency", "value": "300 USD", "usable": true}
+{"item_id": "natural-currency-0038", "category": "currency", "value": "4 USD", "usable": true}
+{"item_id": "natural-currency-0039", "category": "currency", "value": "250000 USD", "usable": true}
+{"item_id": "natural-currency-0040", "category": "currency", "value": "7.50 USD", "usable": true}
+{"item_id": "natural-currency-0041", "category": "currency", "value": "23 USD", "usable": true}
+{"item_id": "natural-currency-0042", "category": "currency", "value": "2 GBP", "usable": true}
+{"item_id": "natural-currency-0043", "category": "currency", "value": "142000 USD", "usable": true}
+{"item_id": "natural-currency-0044", "category": "currency", "value": "1500 GBP", "usable": true}
+{"item_id": "natural-currency-0045", "category": "currency", "value": "877000 USD", "usable": true}
+{"item_id": "natural-currency-0046", "category": "currency", "value": "400000 USD", "usable": true}
+{"item_id": "natural-currency-0047", "category": "currency", "value": "8000 GBP", "usable": true}
+{"item_id": "natural-currency-0048", "category": "currency", "value": "56 GBP", "usable": true}
+{"item_id": "natural-currency-0049", "category": "currency", "value": "25000 GBP", "usable": true}
+{"item_id": "natural-currency-0050", "category": "currency", "value": "440575 USD", "usable": true}
+{"item_id": "natural-currency-0051", "category": "currency", "value": "374 USD", "usable": true}
+{"item_id": "natural-currency-0052", "category": "currency", "value": "115000 USD", "usable": true}
+{"item_id": "natural-currency-0053", "category": "currency", "value": "400000 USD", "usable": true}
+{"item_id": "natural-currency-0054", "category": "currency", "value": "2500 GBP", "usable": true}
+{"item_id": "natural-currency-0055", "category": "currency", "value": "423.50 USD", "usable": true}
+{"item_id": "natural-currency-0056", "category": "currency", "value": "5929259.14 USD", "usable": true}
+{"item_id": "natural-currency-0057", "category": "currency", "value": "7 USD", "usable": true}
+{"item_id": "natural-currency-0058", "category": "currency", "value": "70000 USD", "usable": true}
+{"item_id": "natural-currency-0059", "category": "currency", "value": "20 USD", "usable": true}
+{"item_id": "natural-currency-0060", "category": "currency", "value": "6800 USD", "usable": true}
+{"item_id": "natural-phone_id_acronym-0001", "category": "phone_id_acronym", "value": "MICU", "usable": true}
+{"item_id": "natural-phone_id_acronym-0002", "category": "phone_id_acronym", "value": "SIRIS", "usable": true}
+{"item_id": "natural-phone_id_acronym-0003", "category": "phone_id_acronym", "value": "RP", "usable": true}
+{"item_id": "natural-phone_id_acronym-0004", "category": "phone_id_acronym", "value": "VI", "usable": true}
+{"item_id": "natural-phone_id_acronym-0005", "category": "phone_id_acronym", "value": "DRLR", "usable": true}
+{"item_id": "natural-phone_id_acronym-0006", "category": "phone_id_acronym", "value": "SP", "usable": true}
+{"item_id": "natural-phone_id_acronym-0007", "category": "phone_id_acronym", "value": "ICF", "usable": true}
+{"item_id": "natural-phone_id_acronym-0008", "category": "phone_id_acronym", "value": "ISSN02685809", "usable": true}
+{"item_id": "natural-phone_id_acronym-0009", "category": "phone_id_acronym", "value": "EC", "usable": true}
+{"item_id": "natural-phone_id_acronym-0010", "category": "phone_id_acronym", "value": "BC", "usable": true}
+{"item_id": "natural-phone_id_acronym-0011", "category": "phone_id_acronym", "value": "VPRC", "usable": true}
+{"item_id": "natural-phone_id_acronym-0012", "category": "phone_id_acronym", "value": "RDS", "usable": true}
+{"item_id": "natural-phone_id_acronym-0013", "category": "phone_id_acronym", "value": "EP", "usable": true}
+{"item_id": "natural-phone_id_acronym-0014", "category": "phone_id_acronym", "value": "II", "usable": true}
+{"item_id": "natural-phone_id_acronym-0015", "category": "phone_id_acronym", "value": "AFL", "usable": true}
+{"item_id": "natural-phone_id_acronym-0016", "category": "phone_id_acronym", "value": "FICD", "usable": true}
+{"item_id": "natural-phone_id_acronym-0017", "category": "phone_id_acronym", "value": "US", "usable": true}
+{"item_id": "natural-phone_id_acronym-0018", "category": "phone_id_acronym", "value": "GVB", "usable": true}
+{"item_id": "natural-phone_id_acronym-0019", "category": "phone_id_acronym", "value": "PSRH", "usable": true}
+{"item_id": "natural-phone_id_acronym-0020", "category": "phone_id_acronym", "value": "USAID", "usable": true}
+{"item_id": "natural-phone_id_acronym-0021", "category": "phone_id_acronym", "value": "MTC", "usable": true}
+{"item_id": "natural-phone_id_acronym-0022", "category": "phone_id_acronym", "value": "PBWB", "usable": true}
+{"item_id": "natural-phone_id_acronym-0023", "category": "phone_id_acronym", "value": "KISS", "usable": true}
+{"item_id": "natural-phone_id_acronym-0024", "category": "phone_id_acronym", "value": "FAI", "usable": true}
+{"item_id": "natural-phone_id_acronym-0025", "category": "phone_id_acronym", "value": "CA", "usable": true}
+{"item_id": "natural-phone_id_acronym-0026", "category": "phone_id_acronym", "value": "MLB", "usable": true}
+{"item_id": "natural-phone_id_acronym-0027", "category": "phone_id_acronym", "value": "OSU", "usable": true}
+{"item_id": "natural-phone_id_acronym-0028", "category": "phone_id_acronym", "value": "MA", "usable": true}
+{"item_id": "natural-phone_id_acronym-0029", "category": "phone_id_acronym", "value": "PRI", "usable": true}
+{"item_id": "natural-phone_id_acronym-0030", "category": "phone_id_acronym", "value": "CUNA", "usable": true}
+{"item_id": "natural-phone_id_acronym-0031", "category": "phone_id_acronym", "value": "SBS", "usable": true}
+{"item_id": "natural-phone_id_acronym-0032", "category": "phone_id_acronym", "value": "VAST", "usable": true}
+{"item_id": "natural-phone_id_acronym-0033", "category": "phone_id_acronym", "value": "CIC", "usable": true}
+{"item_id": "natural-phone_id_acronym-0034", "category": "phone_id_acronym", "value": "ECW", "usable": true}
+{"item_id": "natural-phone_id_acronym-0035", "category": "phone_id_acronym", "value": "PDA", "usable": true}
+{"item_id": "natural-phone_id_acronym-0036", "category": "phone_id_acronym", "value": "NNKIEH", "usable": true}
+{"item_id": "natural-phone_id_acronym-0037", "category": "phone_id_acronym", "value": "TUS", "usable": true}
+{"item_id": "natural-phone_id_acronym-0038", "category": "phone_id_acronym", "value": "IGM", "usable": true}
+{"item_id": "natural-phone_id_acronym-0039", "category": "phone_id_acronym", "value": "TI99", "usable": true}
+{"item_id": "natural-phone_id_acronym-0040", "category": "phone_id_acronym", "value": "M40", "usable": true}
+{"item_id": "natural-phone_id_acronym-0041", "category": "phone_id_acronym", "value": "VERIFI", "usable": true}
+{"item_id": "natural-phone_id_acronym-0042", "category": "phone_id_acronym", "value": "MP", "usable": true}
+{"item_id": "natural-phone_id_acronym-0043", "category": "phone_id_acronym", "value": "AOS", "usable": true}
+{"item_id": "natural-phone_id_acronym-0044", "category": "phone_id_acronym", "value": "SC", "usable": true}
+{"item_id": "natural-phone_id_acronym-0045", "category": "phone_id_acronym", "value": "UK", "usable": true}
+{"item_id": "natural-phone_id_acronym-0046", "category": "phone_id_acronym", "value": "ZB", "usable": true}
+{"item_id": "natural-phone_id_acronym-0047", "category": "phone_id_acronym", "value": "DRLR", "usable": true}
+{"item_id": "natural-phone_id_acronym-0048", "category": "phone_id_acronym", "value": "MFS", "usable": true}
+{"item_id": "natural-phone_id_acronym-0049", "category": "phone_id_acronym", "value": "MP", "usable": true}
+{"item_id": "natural-phone_id_acronym-0050", "category": "phone_id_acronym", "value": "NCC", "usable": true}
+{"item_id": "natural-phone_id_acronym-0051", "category": "phone_id_acronym", "value": "VHS", "usable": true}
+{"item_id": "natural-phone_id_acronym-0052", "category": "phone_id_acronym", "value": "CNBC", "usable": true}
+{"item_id": "natural-phone_id_acronym-0053", "category": "phone_id_acronym", "value": "NK", "usable": true}
+{"item_id": "natural-phone_id_acronym-0054", "category": "phone_id_acronym", "value": "JTWC", "usable": true}
+{"item_id": "natural-phone_id_acronym-0055", "category": "phone_id_acronym", "value": "ITA", "usable": true}
+{"item_id": "natural-phone_id_acronym-0056", "category": "phone_id_acronym", "value": "CM", "usable": true}
+{"item_id": "natural-phone_id_acronym-0057", "category": "phone_id_acronym", "value": "FM1325", "usable": true}
+{"item_id": "natural-phone_id_acronym-0058", "category": "phone_id_acronym", "value": "CID07", "usable": true}
+{"item_id": "natural-phone_id_acronym-0059", "category": "phone_id_acronym", "value": "FF", "usable": true}
+{"item_id": "natural-phone_id_acronym-0060", "category": "phone_id_acronym", "value": "LCD", "usable": true}
+{"item_id": "natural-names-0001", "category": "names", "value": "Crossley", "usable": true}
+{"item_id": "natural-names-0002", "category": "names", "value": "Alfred Corn", "usable": true}
+{"item_id": "natural-names-0003", "category": "names", "value": "Patty Olson", "usable": true}
+{"item_id": "natural-names-0004", "category": "names", "value": "Jennifer Francis", "usable": true}
+{"item_id": "natural-names-0005", "category": "names", "value": "Conquest Mining", "usable": true}
+{"item_id": "natural-names-0006", "category": "names", "value": "John Case", "usable": true}
+{"item_id": "natural-names-0007", "category": "names", "value": "Angela Means", "usable": true}
+{"item_id": "natural-names-0008", "category": "names", "value": "Alfred Corn", "usable": true}
+{"item_id": "natural-names-0009", "category": "names", "value": "Dana", "usable": true}
+{"item_id": "natural-names-0010", "category": "names", "value": "Brenda Webster", "usable": true}
+{"item_id": "natural-names-0011", "category": "names", "value": "Alfred Corn", "usable": true}
+{"item_id": "natural-names-0012", "category": "names", "value": "Tim Owen", "usable": true}
+{"item_id": "natural-names-0013", "category": "names", "value": "Kevin Allen", "usable": true}
+{"item_id": "natural-names-0014", "category": "names", "value": "Crossley", "usable": true}
+{"item_id": "natural-names-0015", "category": "names", "value": "Clovis Whitfield", "usable": true}
+{"item_id": "natural-names-0016", "category": "names", "value": "Linda Chou", "usable": true}
+{"item_id": "natural-names-0017", "category": "names", "value": "Dana", "usable": true}
+{"item_id": "natural-names-0018", "category": "names", "value": "Jamie Campbell", "usable": true}
+{"item_id": "natural-names-0019", "category": "names", "value": "English National Ballet", "usable": true}
+{"item_id": "natural-names-0020", "category": "names", "value": "Daniela García", "usable": true}
+{"item_id": "natural-names-0021", "category": "names", "value": "Louis Austin", "usable": true}
+{"item_id": "natural-names-0022", "category": "names", "value": "Giovanni Antonio Farina", "usable": true}
+{"item_id": "natural-names-0023", "category": "names", "value": "Crossley", "usable": true}
+{"item_id": "natural-names-0024", "category": "names", "value": "English National Ballet", "usable": true}
+{"item_id": "natural-names-0025", "category": "names", "value": "Jackie Vernon", "usable": true}
+{"item_id": "natural-names-0026", "category": "names", "value": "Conquest Mining", "usable": true}
+{"item_id": "natural-names-0027", "category": "names", "value": "Jeremiah Hunt", "usable": true}
+{"item_id": "natural-names-0028", "category": "names", "value": "Charles Clifton", "usable": true}
+{"item_id": "natural-names-0029", "category": "names", "value": "Crossley", "usable": true}
+{"item_id": "natural-names-0030", "category": "names", "value": "Gregory Scott Cummins", "usable": true}
+{"item_id": "natural-names-0031", "category": "names", "value": "Arcadia Publishing", "usable": true}
+{"item_id": "natural-names-0032", "category": "names", "value": "Caleb Simper", "usable": true}
+{"item_id": "natural-names-0033", "category": "names", "value": "English National Ballet", "usable": true}
+{"item_id": "natural-names-0034", "category": "names", "value": "Peter Billingsley", "usable": true}
+{"item_id": "natural-names-0035", "category": "names", "value": "Crossley", "usable": true}
+{"item_id": "natural-names-0036", "category": "names", "value": "Andrew Ager", "usable": true}
+{"item_id": "natural-names-0037", "category": "names", "value": "John Case", "usable": true}
+{"item_id": "natural-names-0038", "category": "names", "value": "Crossley", "usable": true}
+{"item_id": "natural-names-0039", "category": "names", "value": "Charles Clifton", "usable": true}
+{"item_id": "natural-names-0040", "category": "names", "value": "Jeremiah Hunt", "usable": true}
+{"item_id": "natural-names-0041", "category": "names", "value": "Giovanni Antonio Farina", "usable": true}
+{"item_id": "natural-names-0042", "category": "names", "value": "Cynthia Maddox", "usable": true}
+{"item_id": "natural-names-0043", "category": "names", "value": "Nathaniel Willis", "usable": true}
+{"item_id": "natural-names-0044", "category": "names", "value": "Crossley", "usable": true}
+{"item_id": "natural-names-0045", "category": "names", "value": "English National Ballet", "usable": true}
+{"item_id": "natural-names-0046", "category": "names", "value": "Crossley", "usable": true}
+{"item_id": "natural-names-0047", "category": "names", "value": "Crossley", "usable": true}
+{"item_id": "natural-names-0048", "category": "names", "value": "Craig Hill", "usable": true}
+{"item_id": "natural-names-0049", "category": "names", "value": "Perry Webster Gilbert", "usable": true}
+{"item_id": "natural-names-0050", "category": "names", "value": "Zoom Corporation", "usable": true}
+{"item_id": "natural-names-0051", "category": "names", "value": "Shanice Love", "usable": true}
+{"item_id": "natural-names-0052", "category": "names", "value": "Arcadia Publishing", "usable": true}
+{"item_id": "natural-names-0053", "category": "names", "value": "Crossley", "usable": true}
+{"item_id": "natural-names-0054", "category": "names", "value": "Zoom Corporation", "usable": true}
+{"item_id": "natural-names-0055", "category": "names", "value": "Linda Chou", "usable": true}
+{"item_id": "natural-names-0056", "category": "names", "value": "Thomson Kirkwood", "usable": true}
+{"item_id": "natural-names-0057", "category": "names", "value": "English National Ballet", "usable": true}
+{"item_id": "natural-names-0058", "category": "names", "value": "Peter Billingsley", "usable": true}
+{"item_id": "natural-names-0059", "category": "names", "value": "Tim Owen", "usable": true}
+{"item_id": "natural-names-0060", "category": "names", "value": "Crossley", "usable": true}
+{"item_id": "natural-domain_terms-0001", "category": "domain_terms", "value": "bankruptcy", "usable": true}
+{"item_id": "natural-domain_terms-0002", "category": "domain_terms", "value": "infection", "usable": true}
+{"item_id": "natural-domain_terms-0003", "category": "domain_terms", "value": "capital", "usable": true}
+{"item_id": "natural-domain_terms-0004", "category": "domain_terms", "value": "portfolio", "usable": true}
+{"item_id": "natural-domain_terms-0005", "category": "domain_terms", "value": "infection", "usable": true}
+{"item_id": "natural-domain_terms-0006", "category": "domain_terms", "value": "capital", "usable": true}
+{"item_id": "natural-domain_terms-0007", "category": "domain_terms", "value": "testimony", "usable": true}
+{"item_id": "natural-domain_terms-0008", "category": "domain_terms", "value": "credit", "usable": true}
+{"item_id": "natural-domain_terms-0009", "category": "domain_terms", "value": "copyright", "usable": true}
+{"item_id": "natural-domain_terms-0010", "category": "domain_terms", "value": "contract", "usable": true}
+{"item_id": "natural-domain_terms-0011", "category": "domain_terms", "value": "credit", "usable": true}
+{"item_id": "natural-domain_terms-0012", "category": "domain_terms", "value": "contract", "usable": true}
+{"item_id": "natural-domain_terms-0013", "category": "domain_terms", "value": "profit", "usable": true}
+{"item_id": "natural-domain_terms-0014", "category": "domain_terms", "value": "dementia", "usable": true}
+{"item_id": "natural-domain_terms-0015", "category": "domain_terms", "value": "contract", "usable": true}
+{"item_id": "natural-domain_terms-0016", "category": "domain_terms", "value": "jurisdiction", "usable": true}
+{"item_id": "natural-domain_terms-0017", "category": "domain_terms", "value": "attorney", "usable": true}
+{"item_id": "natural-domain_terms-0018", "category": "domain_terms", "value": "parole", "usable": true}
+{"item_id": "natural-domain_terms-0019", "category": "domain_terms", "value": "treatment", "usable": true}
+{"item_id": "natural-domain_terms-0020", "category": "domain_terms", "value": "settlement", "usable": true}
+{"item_id": "natural-domain_terms-0021", "category": "domain_terms", "value": "capital", "usable": true}
+{"item_id": "natural-domain_terms-0022", "category": "domain_terms", "value": "settlement", "usable": true}
+{"item_id": "natural-domain_terms-0023", "category": "domain_terms", "value": "liability", "usable": true}
+{"item_id": "natural-domain_terms-0024", "category": "domain_terms", "value": "settlement", "usable": true}
+{"item_id": "natural-domain_terms-0025", "category": "domain_terms", "value": "settlement", "usable": true}
+{"item_id": "natural-domain_terms-0026", "category": "domain_terms", "value": "profit", "usable": true}
+{"item_id": "natural-domain_terms-0027", "category": "domain_terms", "value": "Copyright", "usable": true}
+{"item_id": "natural-domain_terms-0028", "category": "domain_terms", "value": "conviction", "usable": true}
+{"item_id": "natural-domain_terms-0029", "category": "domain_terms", "value": "patent", "usable": true}
+{"item_id": "natural-domain_terms-0030", "category": "domain_terms", "value": "parole", "usable": true}
+{"item_id": "natural-domain_terms-0031", "category": "domain_terms", "value": "ordinance", "usable": true}
+{"item_id": "natural-domain_terms-0032", "category": "domain_terms", "value": "Loan", "usable": true}
+{"item_id": "natural-domain_terms-0033", "category": "domain_terms", "value": "taxation", "usable": true}
+{"item_id": "natural-domain_terms-0034", "category": "domain_terms", "value": "appeal", "usable": true}
+{"item_id": "natural-domain_terms-0035", "category": "domain_terms", "value": "Tuberculosis", "usable": true}
+{"item_id": "natural-domain_terms-0036", "category": "domain_terms", "value": "settlement", "usable": true}
+{"item_id": "natural-domain_terms-0037", "category": "domain_terms", "value": "insurance", "usable": true}
+{"item_id": "natural-domain_terms-0038", "category": "domain_terms", "value": "settlement", "usable": true}
+{"item_id": "natural-domain_terms-0039", "category": "domain_terms", "value": "debt", "usable": true}
+{"item_id": "natural-domain_terms-0040", "category": "domain_terms", "value": "accounting", "usable": true}
+{"item_id": "natural-domain_terms-0041", "category": "domain_terms", "value": "portfolio", "usable": true}
+{"item_id": "natural-domain_terms-0042", "category": "domain_terms", "value": "insurance", "usable": true}
+{"item_id": "natural-domain_terms-0043", "category": "domain_terms", "value": "barrister", "usable": true}
+{"item_id": "natural-domain_terms-0044", "category": "domain_terms", "value": "treatment", "usable": true}
+{"item_id": "natural-domain_terms-0045", "category": "domain_terms", "value": "profit", "usable": true}
+{"item_id": "natural-domain_terms-0046", "category": "domain_terms", "value": "capital", "usable": true}
+{"item_id": "natural-domain_terms-0047", "category": "domain_terms", "value": "insurance", "usable": true}
+{"item_id": "natural-domain_terms-0048", "category": "domain_terms", "value": "capital", "usable": true}
+{"item_id": "natural-domain_terms-0049", "category": "domain_terms", "value": "Settlement", "usable": true}
+{"item_id": "natural-domain_terms-0050", "category": "domain_terms", "value": "investment", "usable": true}
+{"item_id": "natural-domain_terms-0051", "category": "domain_terms", "value": "copyright", "usable": true}
+{"item_id": "natural-domain_terms-0052", "category": "domain_terms", "value": "capital", "usable": true}
+{"item_id": "natural-domain_terms-0053", "category": "domain_terms", "value": "attorney", "usable": true}
+{"item_id": "natural-domain_terms-0054", "category": "domain_terms", "value": "injunction", "usable": true}
+{"item_id": "natural-domain_terms-0055", "category": "domain_terms", "value": "Bankruptcy", "usable": true}
+{"item_id": "natural-domain_terms-0056", "category": "domain_terms", "value": "contract", "usable": true}
+{"item_id": "natural-domain_terms-0057", "category": "domain_terms", "value": "capital", "usable": true}
+{"item_id": "natural-domain_terms-0058", "category": "domain_terms", "value": "contract", "usable": true}
+{"item_id": "natural-domain_terms-0059", "category": "domain_terms", "value": "settlement", "usable": true}
+{"item_id": "natural-domain_terms-0060", "category": "domain_terms", "value": "contract", "usable": true}
