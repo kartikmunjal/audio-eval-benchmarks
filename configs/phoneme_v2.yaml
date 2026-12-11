@@ -1,0 +1,6 @@
+tau: 0.125
+phone_fold_version: 1.0.0
+calibration_file: results/validation/phoneme_v2_calibration.jsonl
+calibration_sha256: ff62066ba8058efca5949976e815931a55a41a6892875aae29354ea6ccec2873
+seed: 20261211
+validation_set_fingerprint: 1764f9f6a0cb6e224f317855255b2315cf592437b2efc167719db723dcce20a3
