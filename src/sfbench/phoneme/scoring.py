@@ -189,7 +189,7 @@ def render_heldout_report(results_path: Path, output_path: Path = REPORT_PATH) -
         f"Negative accuracy: {negative_correct}/{len(rows)} = {negative_accuracy:.6f}",
         f"Gate (both >= 0.90): {'PASS' if gate else 'FAIL'}",
         "",
-        "PER by source group (mean minimum-variant PER on positive held-out recordings):",
+        "Exploratory PER by source group (mean minimum-variant PER on positive held-out recordings):",
         "| Source group | Tokens | Mean PER |",
         "| --- | ---: | ---: |",
     ]
@@ -222,7 +222,7 @@ def render_heldout_report(results_path: Path, output_path: Path = REPORT_PATH) -
                 if len(worst) == 10:
                     break
     lines.extend(["", "Ten worst errors (then closest-to-threshold correct examples if fewer than ten errors):",
-                  "| Word | Class | Source | PER | Status | Hypothesis IPA |",
+                  "| Word | Class | Source | Exploratory PER | Status | Hypothesis IPA |",
                   "| --- | --- | --- | ---: | --- | --- |"])
     for _severity, example_class, row, wrong in worst:
         per = row[f"{example_class}_per"]

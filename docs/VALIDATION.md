@@ -1,5 +1,20 @@
 # Normalizer validation record
 
+## Phoneme measure status
+
+The phoneme measure failed its preregistered gate in both versions and is exploratory for the whole study. The reported counts and Wilson 95% confidence intervals below are the values printed by the validation code; intervals are included to show the uncertainty around each class accuracy.
+
+| Version and split | Positive accuracy | Negative accuracy | Gate |
+|---|---:|---:|---|
+| v1 held-out | 107/200 = 0.535 (Wilson 95% CI 0.466–0.603) | 189/200 = 0.945 (0.904–0.969) | Fail |
+| v2 held-out | 21/29 = 0.724 (Wilson 95% CI 0.543–0.853) | 27/29 = 0.931 (0.780–0.981) | Fail |
+
+The v1 diagnosis identified poor positive recognition despite high negative accuracy. Its worst errors included initialisms and short/common words, while 17/400 positive hypotheses contained tone digits not represented in the reference inventory. The v1 manifest also lacked file language metadata, preventing a reliable language check. The v2 inventory mask and speaker-disjoint refresh improved positive accuracy, but the positive result still failed the 0.90 gate. V2 additionally required a frozen Whisper-small exact-word transcript, which excludes difficult recordings; its negative construction also contains two pronunciation-overlap pairs documented in `results/validation/phoneme_v2_screens.txt`.
+
+Per PREREG Amendment 4, PER is descriptive only in all later analyses. Any PER output must be labeled **exploratory** and must not be used as a confirmatory measure or for selection. No rescore, tau reselection, or v3 evaluation is authorized by this status.
+
+The validation reports print point-estimate numerator and denominator counts. Wilson intervals in the table above were computed from those reported counts; they are descriptive uncertainty intervals, not a replacement gate.
+
 Validation cases were drafted by Codex and independently verified by Claude. They were not verified by a human. Expected-fail cases are included. Agreement compares scorer pass/fail with `expected_pass`; expected-pass value cases must also agree with `proposed_value` under the preregistered category rules. A scorer pass on an expected-fail case counts as two errors.
 
 ## Round 1

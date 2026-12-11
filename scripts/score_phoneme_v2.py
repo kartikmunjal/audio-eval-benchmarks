@@ -151,7 +151,7 @@ def validate_once() -> bool:
         f"Folded English inventory SHA-256: {meta['folded_english_inventory_sha256']}",
         f"Held-out positive accuracy: {positive}/{len(rows)} = {p_acc:.6f}",
         f"Held-out negative accuracy: {negative}/{len(rows)} = {n_acc:.6f}",
-        "PER by source group (mean minimum-variant PER on held-out positive recordings):",
+        "Exploratory PER by source group (mean minimum-variant PER on held-out positive recordings):",
         "| Source group | Tokens | Mean PER |", "| --- | ---: | ---: |",
     ]
     for group in ("wikipron only", "cmudict only", "both"):
@@ -173,7 +173,7 @@ def validate_once() -> bool:
                     mistakes.append(entry)
         mistakes.sort(key=lambda x: (x[3] != "ERROR", -x[0], x[2]["word"], x[1]))
     lines.extend(["Ten worst errors (closest-to-threshold correct rows fill any shortfall):",
-                  "| Word | Class | Source | PER | Status | Hypothesis IPA |", "| --- | --- | --- | ---: | --- | --- |"])
+                  "| Word | Class | Source | Exploratory PER | Status | Hypothesis IPA |", "| --- | --- | --- | ---: | --- | --- |"])
     for _, kind, row, status in mistakes[:10]:
         lines.append(f"| {row['word']} | {kind} | {row['source_group']} | {row[f'{kind}_per']:.6f} | {status} | {row['hypothesis_ipa'].replace('|', r'\\|')} |")
     passed = p_acc >= .90 and n_acc >= .90

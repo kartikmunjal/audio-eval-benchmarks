@@ -5,18 +5,21 @@ Systems: openai/whisper-small (revision:97ff8e2b962f6284bb3254c54a7bb6c03379f54f
 Seed: 20261211
 Timestamp: 2026-12-11T14:03:22.313353+00:00
 
-Candidate records after label/negative construction: 1002
-v1 word and recording disjointness: kept 1131; excluded 398
-initialisms: kept 1114; excluded 17
-abbreviations: kept 1131; excluded 0
-all-caps tokens: kept 1114; excluded 17
-tokens with digits: kept 1131; excluded 0
-single letters: kept 1128; excluded 3
-Commons license and source URL metadata: kept 1001; excluded 1
-English language in Commons file description: kept 939; excluded 62
-US/UK accent in Commons file description: kept 615; excluded 324
-speaker present and disjoint from v1 uploader proxy: kept 86; excluded 529
-frozen Whisper transcript matches normalized label: kept 50; excluded 36
+Sequential candidate funnel (each row starts from the previous row's remaining records):
+Total unique candidate records: 1529
+v1 word and recording disjointness: in 1529; excluded 398; remaining 1131
+initialisms: in 1131; excluded 17; remaining 1114
+abbreviations: in 1114; excluded 0; remaining 1114
+all-caps tokens: in 1114; excluded 0; remaining 1114
+tokens with digits: in 1114; excluded 0; remaining 1114
+single letters: in 1114; excluded 3; remaining 1111
+positive and close-negative pronunciation eligibility: in 1111; excluded 109; remaining 1002
+Commons license and source URL metadata: in 1002; excluded 1; remaining 1001
+English language in Commons file description: in 1001; excluded 62; remaining 939
+US/UK accent in Commons file description: in 939; excluded 324; remaining 615
+speaker present and disjoint from v1 uploader proxy: in 615; excluded 529; remaining 86
+frozen Whisper transcript matches normalized label: in 86; excluded 36; remaining 50
+Note: the previous report showed marginal lexical-screen counts over the pre-eligibility pool: for example, 1131 kept + 398 excluded = 1529. The 1002 count is after label/pronunciation eligibility and is the proper base for metadata screens. Marginal counts overlapped and were not a sequential funnel; no records were added or removed from the frozen v2 set.
 Final screen-kept records: 50
 Distinct speaker metadata IDs: 23
 Calibration records: 21
@@ -30,3 +33,5 @@ Rows with US WikiPron variants: 48
 Rows with UK WikiPron variants: 45
 Speaker caveat: v1 lacks speaker metadata; v1 Commons uploader IDs were conservatively used as the exclusion proxy.
 Scope limit: the frozen Whisper-small exact-word screen removes difficult recordings.
+
+Known limitation — negative construction audit (50 frozen v2 records): 2 negative pairs share a pronunciation with the recorded positive word. Hawthorn / hawthorne (three shared IPA variants); program / programme (one shared IPA variant). These labels can make phoneme discrimination impossible for those items. The v2 result and labels are unchanged.
