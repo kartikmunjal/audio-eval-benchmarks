@@ -12,6 +12,12 @@ from sfbench.items.pronunciations import (
     lookup_tsv,
     merge_pronunciations,
 )
+from sfbench.phoneme import (
+    PHONE_FOLD_VERSION,
+    minimum_variant_per,
+    normalize_ipa,
+    phone_error_rate,
+)
 
 
 def test_schema_validates_target_span_and_unassigned_split() -> None:
@@ -104,3 +110,18 @@ def test_wikipron_and_cmudict_merge_keeps_all_variants_and_provenance() -> None:
     assert variant_sources == ["both", "wikipron", "cmudict"]
     assert merge_pronunciations([], ["ˈkæt"])[0] == "cmudict"
     assert merge_pronunciations([], [])[0] == "none"
+
+
+def test_phone_fold_v1_maps_stress_length_ties_and_rhotic_aliases() -> None:
+    assert PHONE_FOLD_VERSION == "1.0.0"
+    assert normalize_ipa("ˈt͡ʃɹː") == ["tʃ", "r"]
+    assert normalize_ipa("d͜ʒ") == ["dʒ"]
+    assert normalize_ipa("ɚ") == normalize_ipa("ər")
+    assert normalize_ipa("ɝ") == normalize_ipa("ɜr")
+    assert normalize_ipa("ɡ ɫ") == ["g", "l"]
+    assert phone_error_rate("ˈkæt", "kæt") == 0
+
+
+def test_minimum_variant_per_selects_best_accepted_pronunciation() -> None:
+    assert minimum_variant_per("kæt", ["kɛt", "ˈkætː"]) == 0
+    assert minimum_variant_per("kæt", ["kɛt"]) > 0
