@@ -148,7 +148,7 @@ def calibrate() -> tuple[float, float, float, float]:
 def _read_config(config_path: Path = CONFIG_PATH) -> dict[str, str]:
     import re
     values = {}
-    for key, value in re.findall(r"^([a-z_]+):\s*(.*?)\s*$", config_path.read_text(encoding="utf-8"), re.M):
+    for key, value in re.findall(r"^([a-z0-9_]+):\s*(.*?)\s*$", config_path.read_text(encoding="utf-8"), re.M):
         values[key] = value
     if "tau" not in values or "calibration_sha256" not in values:
         raise ValueError(f"{config_path} is missing frozen tau or calibration hash")
