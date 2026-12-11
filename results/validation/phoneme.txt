@@ -1,0 +1,32 @@
+Phoneme validation: held-out split
+Item-set fingerprint: d4941a97a3677729f408de0189f7bec96aca6b4fa86f1f997ebb085cd46f1970
+Git commit: e7b7e2b5c346dde29dbc418957465da15fb493ab
+Systems: [{'name': 'facebook/wav2vec2-lv-60-espeak-cv-ft', 'version': 'revision:ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4;transformers:5.27.0;torch:2.14.0+cpu'}]
+Seed: 20261209
+Timestamp: 2026-12-11T03:01:34.971141+00:00
+Phone fold version: 1.0.0
+Tau: 0.125
+Positive accuracy: 107/200 = 0.535000
+Negative accuracy: 189/200 = 0.945000
+Gate (both >= 0.90): FAIL
+
+PER by source group (mean minimum-variant PER on positive held-out recordings):
+| Source group | Tokens | Mean PER |
+| --- | ---: | ---: |
+| wikipron only | 49 | 0.421466 |
+| cmudict only | 0 | n/a |
+| both | 151 | 0.141262 |
+
+Ten worst errors (then closest-to-threshold correct examples if fewer than ten errors):
+| Word | Class | Source | PER | Status | Hypothesis IPA |
+| --- | --- | --- | ---: | --- | --- |
+| ERG | positive | wikipron only | 2.000000 | ERROR | i ɑ dʒ i |
+| UK | positive | both | 2.000000 | ERROR | j uː n aɪ ɾ ᵻ d k ɪ ŋ d ə m |
+| show | positive | both | 1.666667 | ERROR | s. ɑu5 |
+| hurr | positive | wikipron only | 1.500000 | ERROR | x o5 |
+| hill | positive | both | 1.333333 | ERROR | x iɛ5 |
+| do | positive | both | 1.000000 | ERROR | t y5 |
+| her | positive | both | 1.000000 | ERROR | x o5 |
+| chigga | positive | wikipron only | 0.750000 | ERROR | tʃ e̞ k e̞ |
+| Walsall | positive | wikipron only | 0.666667 | ERROR | w uː s oʊ |
+| four | positive | both | 0.666667 | ERROR | f uo5 |
