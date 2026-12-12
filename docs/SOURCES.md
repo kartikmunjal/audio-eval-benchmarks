@@ -15,6 +15,21 @@ BY-SA 3.0 and GFDL terms; retain attribution to Wikipedia contributors and
 comply with the applicable share-alike license when redistributing derived
 sentences.
 
+### Domain-term frequency screen (Amendment 6)
+
+The builder uses `wordfreq==3.1.1`, English `large` wordlist, and
+`zipf_frequency(term, "en", wordlist="large")`. The fixed eligibility limit is
+Zipf frequency `<= 3.5`; terms with no frequency entry are excluded. The limit
+is a source-code constant set before candidate sampling. The package is
+available from [PyPI](https://pypi.org/project/wordfreq/), and its source and
+data documentation are in the [wordfreq repository](https://github.com/rspeer/wordfreq).
+The bundled `large_en.msgpack.gz` table SHA-256 is
+`dffae8066b78dce0a6667cf5f58e567054f902674667090a7ac8a8a44628b05c`; the
+downloaded 3.1.1 wheel SHA-256 was
+`4b1c6ecffc6198be3396d5cf871c4423ca71c907c231348d352dd54d62b97473`.
+The resource was downloaded successfully; no manual Windows download is
+needed. `wordfreq` is distributed under Apache-2.0.
+
 ## WikiPron / Wiktionary
 
 Pronunciation data were fetched from [CUNY-CL/WikiPron](https://github.com/CUNY-CL/wikipron), pinned to commit [`d282e848a211ea31cfd730f0ced8bc8cdab9e83d`](https://github.com/CUNY-CL/wikipron/tree/d282e848a211ea31cfd730f0ced8bc8cdab9e83d). Re-fetch the exact files with `python3 scripts/fetch_wikipron.py`; downloads are stored under the gitignored `data/external/wikipron/` directory.

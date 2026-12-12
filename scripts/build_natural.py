@@ -14,7 +14,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from sfbench.items.natural_labels import numeric_targets, parse_natural_target, sentence_texts, word_count
+from sfbench.items.natural_labels import (numeric_targets, numeric_targets_with_stats,
+                                           parse_natural_target, sentence_texts, word_count)
 from sfbench.items.pronunciations import fold_token, item_tokens
 from sfbench.items.schema import Item, write_jsonl
 
@@ -27,8 +28,11 @@ CONFIG = "20231101.en"
 REVISION = "b04c8d1ceb2f5cd4588862100d08de323dccfbaa"
 SEED = 20261209
 SAMPLE_ROW_GROUPS = 100
-EXTRACTOR_VERSION = "3.2.0"
+EXTRACTOR_VERSION = "6.0.0"
 REVISION_CUTOFF = "2023-11-01T00:00:00Z"
+DOMAIN_MAX_ZIPF = 3.5
+DOMAIN_WORDLIST = "large"
+DOMAIN_FREQUENCY_SOURCE = "wordfreq 3.1.1 English large wordlist"
 
 DOMAIN_TERMS = {
     "myocardial infarction", "hypertension", "cardiomyopathy", "leukemia", "lymphoma",
@@ -51,6 +55,37 @@ DOMAIN_TERMS = {
     "liability", "credit", "leverage", "arbitrage", "commodity", "exchange rate", "market capitalization",
     "profit", "revenue", "earnings", "debt", "loan", "financial statement", "accounting", "audit",
     "taxation", "monetary policy", "stock market", "insurance", "premium", "pension", "annuity",
+}
+
+MEDICAL_TERMS = {
+    "myocardial infarction", "hypertension", "cardiomyopathy", "leukemia", "lymphoma",
+    "chemotherapy", "radiotherapy", "antibiotic", "antidepressant", "osteoporosis",
+    "pneumonia", "tuberculosis", "diabetes mellitus", "multiple sclerosis", "parkinson's disease",
+    "alzheimer's disease", "ultrasound", "biopsy", "pathology", "oncology", "neurology",
+    "nephrology", "dialysis", "stroke", "epilepsy", "anemia", "asthma", "bronchitis",
+    "cirrhosis", "hepatitis", "melanoma", "carcinoma", "metastasis", "vaccine", "immunotherapy",
+    "analgesic", "anesthesia", "anticoagulant", "dementia", "infection", "inflammation", "syndrome",
+    "prognosis", "diagnosis", "treatment", "clinical trial", "placebo", "gene therapy", "transplant",
+    "cardiology",
+}
+LEGAL_TERMS = {
+    "plaintiff", "defendant", "litigation", "jurisdiction", "statute", "ordinance", "tort", "contract",
+    "negligence", "jurisprudence", "prosecution", "indictment", "probation", "parole", "appeal", "warrant",
+    "subpoena", "affidavit", "testimony", "deposition", "injunction", "bankruptcy", "copyright", "trademark",
+    "patent", "habeas corpus", "due process", "civil law", "common law", "criminal law", "precedent",
+    "attorney", "solicitor", "barrister", "arbitration", "mediation", "settlement", "judgment", "verdict",
+    "conviction", "acquittal", "felony", "misdemeanor", "constitutional law",
+}
+FINANCE_TERMS = DOMAIN_TERMS - MEDICAL_TERMS - LEGAL_TERMS
+DOMAIN_CONTEXT_CUES = {
+    "medical": re.compile(r"\b(?:patient|medical|clinical|diagnos\w*|physician|hospital|symptom\w*|therapy|therapeutic|disease|tumou?r|surgery|medication|patholog\w*|oncolog\w*|blood|cancer|treatment|drug|health)\b", re.I),
+    "legal": re.compile(r"\b(?:court|judge|legal|lawyer|attorney|statute|litigation|lawsuit|plaintiff|defendant|prosecut\w*|jurisdiction|trial|sentence|indict\w*|counsel|law)\b", re.I),
+    "finance": re.compile(r"\b(?:financial|finance|invest\w*|stock|market|share\w*|revenue|yield|bank|accounting|capital|asset|liabilit\w*|loan|credit|debt|tax|monetary|portfolio|securit\w*|economic)\b", re.I),
+}
+INTRINSIC_TECHNICAL_TERMS = {
+    "myocardial infarction", "cardiomyopathy", "multiple sclerosis", "parkinson's disease",
+    "alzheimer's disease", "clinical trial", "habeas corpus", "due process", "constitutional law",
+    "market capitalization", "monetary policy", "financial statement",
 }
 
 PERSON_CUES = re.compile(
@@ -237,19 +272,16 @@ def _full_ipa(target: str, lexicon: dict[str, list[str]]) -> list[str] | None:
     return [" ".join(choice) for choice in itertools.islice(itertools.product(*(values[:3] for values in variants)), 5)]
 
 
-def _article_kind(title: str, text: str) -> str | None:
+def _full_person_name(title: str, text: str) -> str | None:
     lead = sentence_texts(text)[:1]
     clean_title = re.sub(r"\s*\([^)]*\)\s*$", "", title).strip()
-    if not lead or not clean_title:
+    name_tokens = CAPITAL_TOKEN.findall(clean_title)
+    if not lead or len(name_tokens) < 2:
         return None
     opening = lead[0]
     if not re.match(r"^" + re.escape(clean_title) + r"(?!\w)", opening, re.I):
         return None
-    if PERSON_CUES.search(opening):
-        return "person"
-    if COMPANY_CUES.search(opening):
-        return "company"
-    return None
+    return clean_title if PERSON_CUES.search(opening) else None
 
 
 def _title_span(title: str, sentence: str) -> str | None:
@@ -260,8 +292,30 @@ def _title_span(title: str, sentence: str) -> str | None:
     return match.group() if match else None
 
 
-def _domain_pattern(lexicon: dict[str, list[str]]) -> re.Pattern[str]:
-    terms = [term for term in DOMAIN_TERMS if _full_ipa(term, lexicon)]
+def _wordfreq_zipf(term: str) -> float:
+    try:
+        from wordfreq import zipf_frequency
+    except ImportError as exc:
+        raise RuntimeError("Install the wikipedia-data extra with pinned wordfreq to apply the Amendment 6 frequency screen") from exc
+    return float(zipf_frequency(term, "en", wordlist=DOMAIN_WORDLIST))
+
+
+def _domain_term_eligible(term: str, sentence: str, frequency_fn=_wordfreq_zipf) -> bool:
+    zipf = frequency_fn(term)
+    if zipf <= 0 or zipf > DOMAIN_MAX_ZIPF:
+        return False
+    folded = term.casefold()
+    if folded in INTRINSIC_TECHNICAL_TERMS:
+        return True
+    family = "medical" if folded in MEDICAL_TERMS else "legal" if folded in LEGAL_TERMS else "finance"
+    context = re.sub(re.escape(term), " ", sentence, count=1, flags=re.I)
+    return bool(DOMAIN_CONTEXT_CUES[family].search(context))
+
+
+def _domain_pattern(lexicon: dict[str, list[str]], frequency_fn=_wordfreq_zipf,
+                    apply_frequency: bool = True, require_pronunciation: bool = True) -> re.Pattern[str]:
+    terms = [term for term in DOMAIN_TERMS if (not require_pronunciation or _full_ipa(term, lexicon)) and
+             (not apply_frequency or 0 < frequency_fn(term) <= DOMAIN_MAX_ZIPF)]
     terms.sort(key=lambda value: (-len(value.split()), -len(value), value.casefold()))
     if not terms:
         return re.compile(r"(?!)")
@@ -270,6 +324,33 @@ def _domain_pattern(lexicon: dict[str, list[str]]) -> re.Pattern[str]:
 
 def _term_spans(sentence: str, pattern: re.Pattern[str]) -> list[str]:
     return [match.group() for match in pattern.finditer(sentence)]
+
+
+def _dedupe_entity_candidates(candidates: dict[str, list[tuple]]) -> tuple[dict[str, list[tuple]], dict[str, int]]:
+    """Keep at most one person, technical term, or identifier/acronym per split."""
+    unique = {category: [] for category in candidates}
+    excluded = {category: 0 for category in candidates}
+    seen: set[str] = set()
+    for category in ("names", "domain_terms", "phone_id_acronym", "numbers", "dates_times", "currency"):
+        for row in candidates[category]:
+            article, _sentence, target, _accepted = row
+            if category == "names":
+                entity = re.sub(r"[^a-z0-9]+", "", re.sub(r"\s*\([^)]*\)\s*$", "", article["title"], flags=re.I).casefold())
+                key = "person:" + entity
+            elif category == "domain_terms":
+                key = "term:" + fold_token(target)
+            elif category == "phone_id_acronym":
+                identifier = re.sub(r"[^A-Za-z0-9]", "", target).upper()
+                key = "acronym:" + identifier
+            else:
+                key = ""
+            if key and key in seen:
+                excluded[category] += 1
+                continue
+            if key:
+                seen.add(key)
+            unique[category].append(row)
+    return unique, excluded
 
 
 def _article_revision_ids(titles: list[str]) -> dict[str, str]:
@@ -317,75 +398,100 @@ def build(groups: int = SAMPLE_ROW_GROUPS, seed: int = SEED,
     _verify_revision()
     lexicon = _load_wikipron()
     categories = ("numbers", "dates_times", "currency", "phone_id_acronym", "names", "domain_terms")
-    cache_path = ROOT / f"data/external/wikipedia-natural-candidates-g{groups}-s{seed}.json"
+    cache_path = ROOT / f"data/external/wikipedia-natural-candidates-amendment6-g{groups}-s{seed}.json"
+    frequency_fn = _wordfreq_zipf
     if cache_path.is_file():
         cached = json.loads(cache_path.read_text(encoding="utf-8"))
-        if cached.get("revision") != REVISION:
-            raise ValueError("cached Wikipedia candidates do not match the pinned source revision")
-        if cached.get("extractor_version") == EXTRACTOR_VERSION:
-            candidates = {category: [({"id": row["article_id"], "title": row["article_title"]},
-                                       row["sentence"], row["target"], row["accepted_spoken"])
-                               for row in cached["candidates"][category]] for category in categories}
-            unlabeled = {category: set(cached["unlabeled"].get(category, [])) for category in categories}
-            print(f"Reusing cached extracted candidates from {cache_path.relative_to(ROOT)}", flush=True)
-        else:
-            cache_path.unlink()
-            candidates = None
+        if cached.get("revision") != REVISION or cached.get("extractor_version") != EXTRACTOR_VERSION:
+            raise ValueError("Amendment 6 candidate cache does not match the pinned source or builder rules")
+        candidates = {category: [({"id": row["article_id"], "title": row["article_title"]},
+                                  row["sentence"], row["target"], row["accepted_spoken"])
+                       for row in cached["candidates"][category]] for category in categories}
+        funnel = cached["funnel"]
+        unlabeled = {category: set(cached["unlabeled"].get(category, [])) for category in categories}
+        sentences_scanned = cached["sentences_scanned"]
+        print(f"Reusing Amendment 6 candidates from {cache_path.relative_to(ROOT)}", flush=True)
     else:
         candidates = None
 
     if candidates is None:
         articles = _sampled_articles(groups, seed)
-        domain_pattern = _domain_pattern(lexicon)
+        domain_pattern = _domain_pattern(lexicon, apply_frequency=False, require_pronunciation=False)
+        frequencies = {term.casefold(): frequency_fn(term) for term in DOMAIN_TERMS}
         candidates = {category: [] for category in categories}
         seen: set[tuple[str, str, str, str]] = set()
         unlabeled = {category: set() for category in categories}
+        funnel = {category: {"raw": 0, "rule_excluded": 0, "unlabelable": 0}
+                  for category in categories}
+        sentences_scanned = 0
         randomizer = random.Random(seed + 1)
         randomizer.shuffle(articles)
 
         for article_index, article in enumerate(articles, start=1):
             title, text = article["title"], article["text"]
-            kind = _article_kind(title, text)
+            person_name = _full_person_name(title, text)
+            clean_title = re.sub(r"\s*\([^)]*\)\s*$", "", title).strip()
             for sentence in sentence_texts(text):
+                sentences_scanned += 1
                 words = word_count(sentence)
                 if not 8 <= words <= 40:
                     continue
-                for category, spans in numeric_targets(sentence).items():
+                spans_by_category, target_stats = numeric_targets_with_stats(sentence)
+                for category in ("numbers", "dates_times", "currency", "phone_id_acronym"):
+                    funnel[category]["raw"] += target_stats[category]["raw"]
+                    funnel[category]["rule_excluded"] += target_stats[category]["excluded"]
+                for category, spans in spans_by_category.items():
                     for target in spans:
                         parsed = parse_natural_target(category, target)
                         if not parsed:
                             unlabeled[category].add(target)
-                            continue
-                        if len(spans) != 1:
+                            funnel[category]["unlabelable"] += 1
                             continue
                         key = (category, str(article["id"]), sentence, target)
                         if key not in seen:
                             candidates[category].append((article, sentence, target, parsed[1]))
                             seen.add(key)
-                if kind:
-                    target = _title_span(title, sentence)
-                    ipa = _full_ipa(target, lexicon) if target else None
-                    if target and ipa:
-                        key = ("names", str(article["id"]), sentence, target)
-                        if key not in seen:
-                            candidates["names"].append((article, sentence, target, ipa))
-                            seen.add(key)
-                domain_spans = _term_spans(sentence, domain_pattern)
-                if len(domain_spans) == 1:
-                    target = domain_spans[0]
+                name_target = _title_span(clean_title, sentence)
+                if name_target:
+                    funnel["names"]["raw"] += 1
+                    if person_name is None or name_target.casefold() != person_name.casefold():
+                        funnel["names"]["rule_excluded"] += 1
+                    else:
+                        ipa = _full_ipa(person_name, lexicon)
+                        if not ipa:
+                            funnel["names"]["unlabelable"] += 1
+                            unlabeled["names"].add(person_name)
+                        else:
+                            key = ("names", str(article["id"]), sentence, person_name)
+                            if key not in seen:
+                                candidates["names"].append((article, sentence, name_target, ipa))
+                                seen.add(key)
+                for domain_match in domain_pattern.finditer(sentence):
+                    target = domain_match.group()
+                    funnel["domain_terms"]["raw"] += 1
+                    zipf = frequencies[target.casefold()]
+                    if zipf <= 0 or zipf > DOMAIN_MAX_ZIPF:
+                        funnel["domain_terms"]["rule_excluded"] += 1
+                        continue
+                    if not _domain_term_eligible(target, sentence, frequency_fn):
+                        funnel["domain_terms"]["rule_excluded"] += 1
+                        continue
+                    ipa = _full_ipa(target, lexicon)
+                    if not ipa:
+                        funnel["domain_terms"]["unlabelable"] += 1
+                        unlabeled["domain_terms"].add(target)
+                        continue
                     key = ("domain_terms", str(article["id"]), sentence, target)
                     if key not in seen:
-                        candidates["domain_terms"].append((article, sentence, target, _full_ipa(target, lexicon) or []))
+                        candidates["domain_terms"].append((article, sentence, target, ipa))
                         seen.add(key)
             if article_index % 5000 == 0:
-                print(f"Scanned {article_index} sampled articles; candidates: "
-                      f"{ {category: len(values) for category, values in candidates.items()} }", flush=True)
-            if all(len(candidates[category]) >= 120 for category in categories):
-                print(f"Candidate target reached after {article_index} sampled articles", flush=True)
-                break
+                print(f"Scanned {article_index}/{len(articles)} sampled articles; sentences={sentences_scanned}", flush=True)
         cached = {
             "revision": REVISION,
             "extractor_version": EXTRACTOR_VERSION,
+            "sentences_scanned": sentences_scanned,
+            "funnel": funnel,
             "candidates": {category: [
                 {"article_id": row[0]["id"], "article_title": row[0]["title"],
                  "sentence": row[1], "target": row[2], "accepted_spoken": row[3]}
@@ -395,39 +501,36 @@ def build(groups: int = SAMPLE_ROW_GROUPS, seed: int = SEED,
         cache_path.parent.mkdir(parents=True, exist_ok=True)
         cache_path.write_text(json.dumps(cached, ensure_ascii=False), encoding="utf-8")
 
-    selected: dict[str, list[tuple[dict, str, str, list[str]]]] = {}
+    candidates, duplicate_counts = _dedupe_entity_candidates(candidates)
     randomizer = random.Random(seed + 1)
     excluded = {target.casefold() for target in (excluded_targets or set())}
     for category in categories:
         candidates[category] = [row for row in candidates[category] if row[2].casefold() not in excluded]
         randomizer.shuffle(candidates[category])
-        selected[category] = candidates[category][:60]
-    candidate_titles = list(dict.fromkeys(row[0]["title"] for category in categories for row in selected[category]))
-    revisions = _article_revision_ids(candidate_titles)
+    selected: dict[str, list[tuple[dict, str, str, list[str]]]] = {}
+    revision_screen: dict[str, dict[str, int]] = {}
+    revisions: dict[str, str] = {}
     for category in categories:
-        selected[category] = [row for row in selected[category] if row[0]["title"].casefold() in revisions]
-    cursors = {category: 60 for category in categories}
-    while any(len(selected[category]) < 60 for category in categories):
-        extra: dict[str, list[tuple[dict, str, str, list[str]]]] = {}
-        for category in categories:
-            missing = 60 - len(selected[category])
-            if not missing:
-                continue
-            start = cursors[category]
-            stop = min(len(candidates[category]), start + missing + 10)
-            extra[category] = candidates[category][start:stop]
-            cursors[category] = stop
-        if not extra or all(not rows for rows in extra.values()):
-            break
-        extra_titles = list(dict.fromkeys(row[0]["title"] for rows in extra.values() for row in rows))
-        revisions.update(_article_revision_ids(extra_titles))
-        for category in extra:
-            valid = [row for row in candidates[category] if row[0]["title"].casefold() in revisions]
-            selected[category] = valid[:60]
+        available = candidates[category]
+        valid: list[tuple[dict, str, str, list[str]]] = []
+        cursor = 0
+        while cursor < len(available) and len(valid) < 60:
+            stop = min(len(available), cursor + max(20, (60 - len(valid)) + 10))
+            batch = available[cursor:stop]
+            batch_titles = list(dict.fromkeys(row[0]["title"] for row in batch))
+            revisions.update(_article_revision_ids(batch_titles))
+            valid.extend(row for row in batch if row[0]["title"].casefold() in revisions)
+            cursor = stop
+        selected[category] = valid[:60]
+        checked = min(cursor, len(available))
+        revision_screen[category] = {
+            "checked": checked,
+            "valid": len(valid),
+            "missing": checked - len(valid),
+            "unexamined": len(available) - checked,
+        }
+
     shortfalls = {category: len(rows) for category, rows in selected.items() if len(rows) < 60}
-    if shortfalls:
-        counts = {category: len(rows) for category, rows in candidates.items()}
-        raise ValueError(f"Wikipedia sample is short of 60 items per category with pre-dump revisions; candidates={counts}; shortfalls={shortfalls}; retry with more --groups")
 
     items: list[Item] = []
     counters = {category: 0 for category in categories}
@@ -452,9 +555,31 @@ def build(groups: int = SAMPLE_ROW_GROUPS, seed: int = SEED,
                 source="wikipedia", reviewed=False, article_title=article["title"], revision_id=revision_id,
             ))
     counts = {category: sum(item.category == category for item in items) for category in categories}
-    if any(count != 60 for count in counts.values()):
-        raise ValueError(f"label parsing reduced a category below 60 items: {counts}")
     write_jsonl(items, OUTPUT)
+
+    print(f"Sentences scanned: {sentences_scanned}")
+    print(f"Domain frequency source: {DOMAIN_FREQUENCY_SOURCE}; wordlist={DOMAIN_WORDLIST}; maximum Zipf={DOMAIN_MAX_ZIPF}")
+    print("Sequential funnel per category: raw candidates -> rule-eligible -> parser-labelable -> unique pool -> revision-screened -> sampled")
+    for category in categories:
+        raw = funnel[category]["raw"]
+        rule_excluded = funnel[category]["rule_excluded"]
+        after_rules = max(0, raw - rule_excluded)
+        unlabelable = funnel[category]["unlabelable"]
+        parser_labeled = max(0, after_rules - unlabelable)
+        duplicates = duplicate_counts[category]
+        after_unique = max(0, parser_labeled - duplicates)
+        revision = revision_screen[category]
+        sampled = counts[category]
+        print(f"{category}: raw {raw}; rules excluded {rule_excluded}; rule-eligible {after_rules}; "
+              f"parser-unlabelable {unlabelable}; parser-labelable {parser_labeled}; "
+              f"duplicate entities/terms/acronyms {duplicates}; unique pool {after_unique}; "
+              f"revision checked {revision['checked']}; no pre-cutoff revision {revision['missing']}; "
+              f"revision-valid in checked pool {revision['valid']}; "
+              f"not checked after 60-item quota {revision['unexamined']}; sampled {sampled}")
+    print(f"Wrote {len(items)} natural items to {OUTPUT.relative_to(ROOT)} (seed={seed})")
+    for category in categories:
+        print(f"Final {category}: {counts[category]}/60")
+    print(f"Shortfalls (no rule relaxed): {json.dumps(shortfalls, sort_keys=True)}")
     return items, counts, sorted({f"{category}: {span}" for category, spans in unlabeled.items() for span in spans})
 
 

@@ -20,16 +20,17 @@ sys.path.insert(0, str(ROOT / "src"))
 from sfbench.items.natural_labels import parse_natural_target
 
 DATA = ROOT / "data/heldout/natural.jsonl"
-CACHE = ROOT / "data/external/wikipedia-natural-candidates-g100-s20261209.json"
 HANDCHECKS = ROOT / "data/handchecks"
 PACKET = HANDCHECKS / "natural_rater_packet.jsonl"
+ID_MAP = HANDCHECKS / "natural_rater_id_map.jsonl"
 PARSER = HANDCHECKS / "natural_rater_parser.jsonl"
-QWEN = HANDCHECKS / "natural_rater_qwen.jsonl"
+QWEN = HANDCHECKS / "natural_rater_qwen_rebuild.jsonl"
 CLAUDE = HANDCHECKS / "natural_rater_claude.jsonl"
 PROMPT = HANDCHECKS / "natural_qwen_rater_prompt.txt"
 ADJUDICATION = HANDCHECKS / "natural_adjudication.jsonl"
 CATEGORIES = ("numbers", "dates_times", "currency", "phone_id_acronym", "names", "domain_terms")
 SEED = 20261209
+PACKET_SEED = 20261212
 MODEL_REPO = "Qwen/Qwen2.5-7B-Instruct-GGUF"
 MODEL_REVISION = "bb5d59e06d9551d752d08b292a50eb208b07ab1f"
 MODEL_DIR = ROOT / "models/qwen"
@@ -80,39 +81,37 @@ def prepare() -> None:
     # This is the final-evaluation entry point and the only code in this script
     # that opens the held-out natural split.
     rows = read_jsonl(DATA)
-    packet, parser_rows = [], []
+    packet, parser_rows, id_map = [], [], []
+    import random
+    rng = random.Random(PACKET_SEED)
+    opaque_ids = set()
     for row in rows:
-        packet.append({"item_id": row["id"], "sentence": row["written"], "span": row["target_span"]})
+        opaque_id = f"{rng.getrandbits(32):08x}"
+        while opaque_id in opaque_ids:
+            opaque_id = f"{rng.getrandbits(32):08x}"
+        opaque_ids.add(opaque_id)
+        packet.append({"id": opaque_id, "sentence": row["written"], "span": row["target_span"]})
+        id_map.append({"id": opaque_id, "item_id": row["id"], "category": row["category"]})
         category = row["category"]
         if category in {"names", "domain_terms"}:
             value = row["value"]
         else:
             parsed = parse_natural_target(category, row["target_span"])
             value = parsed[0] if parsed else None
-        parser_rows.append({"item_id": row["id"], "category": category, "value": value,
+        parser_rows.append({"item_id": opaque_id, "category": category, "value": value,
                             "usable": bool(value is not None)})
+    rng.shuffle(packet)
     HANDCHECKS.mkdir(parents=True, exist_ok=True)
     PACKET.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in packet), encoding="utf-8")
+    ID_MAP.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in id_map), encoding="utf-8")
     PARSER.write_text(json.dumps(metadata(PARSER, "sfbench natural written-form parser", "project code")) + "\n" +
                       "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in parser_rows), encoding="utf-8")
     CLAUDE.touch(exist_ok=True)
 
-    cache = json.loads(CACHE.read_text(encoding="utf-8"))
-    candidates = cache["candidates"]
-    unlabeled = cache.get("unlabeled", {})
-    print("Natural split selection funnel (counts from frozen builder cache and evaluation code)")
-    print("Sentences scanned: unavailable; the frozen build cache did not persist this count")
-    for category in CATEGORIES:
-        found = len(candidates.get(category, [])) + len(unlabeled.get(category, []))
-        parseable = len(candidates.get(category, []))
-        unparseable = len(unlabeled.get(category, []))
-        sampled = sum(row["category"] == category for row in rows)
-        print(f"{category}: candidate spans found={found}; parser-labelable={parseable}; "
-              f"parser-unlabelable={unparseable}; sampled into final set={sampled}")
-    print(f"Total sampled: {len(rows)}")
-    print("Parser success filter for inclusion: yes for numeric/currency/date/ID candidates; "
-          "names and domain terms use their separate title/lexicon eligibility rules.")
     print(f"Blind packet rows: {len(packet)}")
+    for category in CATEGORIES:
+        print(f"Blind packet rows in category {category}: "
+              f"{sum(row['category'] == category for row in parser_rows)}")
     print(f"Parser rater rows: {len(parser_rows)}")
     print(f"Claude placeholder: {CLAUDE.relative_to(ROOT)} (empty; awaiting user-supplied ratings)")
 
@@ -187,8 +186,8 @@ def _parse_qwen_reply(item_id: str, raw_reply: str) -> dict:
 
 def run_qwen() -> None:
     packet = read_jsonl(PACKET)
-    if len(packet) != 360:
-        raise SystemExit(f"Expected the frozen 360-row packet; found {len(packet)}")
+    if not packet or len(packet) > 360:
+        raise SystemExit(f"Expected between 1 and 360 rows in the frozen packet; found {len(packet)}")
     model_paths = [MODEL_DIR / name for name in MODEL_FILES]
     hashes = {}
     for path, expected in zip(model_paths, MODEL_SHA256):
@@ -206,7 +205,7 @@ def run_qwen() -> None:
 
     prompt_text = PROMPT.read_text(encoding="utf-8")
     prompt_hash = fingerprint(PROMPT)
-    item_ids = [item["item_id"] for item in packet]
+    item_ids = [item["id"] for item in packet]
     rows: list[dict] = []
     header = None
     if QWEN.exists() and QWEN.stat().st_size:
@@ -240,8 +239,8 @@ def run_qwen() -> None:
         _write_qwen_header(header, rows)
 
     done = {row["item_id"] for row in rows}
-    missing = [item for item in packet if item["item_id"] not in done]
-    print(f"Resuming Qwen rater: {len(rows)}/360 already written; {len(missing)} remain", flush=True)
+    missing = [item for item in packet if item["id"] not in done]
+    print(f"Resuming Qwen rater: {len(rows)}/{len(packet)} already written; {len(missing)} remain", flush=True)
     if not missing:
         started = datetime.fromisoformat(header["start_timestamp"])
         header["end_timestamp"] = datetime.now(timezone.utc).isoformat()
@@ -302,12 +301,12 @@ def run_qwen() -> None:
                     response = _http_json("POST", base_url + "/v1/chat/completions",
                                           payload=payload, timeout=3600)
                     raw_reply = response["choices"][0]["message"]["content"]
-                    result = _parse_qwen_reply(item["item_id"], raw_reply)
+                    result = _parse_qwen_reply(item["id"], raw_reply)
                     output.write(json.dumps(result, ensure_ascii=False) + "\n")
                     output.flush()
                     os.fsync(output.fileno())
                     rows.append(result)
-                    print(f"Qwen rated {len(rows)}/360: {item['item_id']}; "
+                    print(f"Qwen rated {len(rows)}/{len(packet)}: {item['id']}; "
                           f"category={result['category']}; usable={result['usable']}; "
                           f"parse_error={result['parse_error']}", flush=True)
             header["end_timestamp"] = datetime.now(timezone.utc).isoformat()

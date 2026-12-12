@@ -7,15 +7,15 @@ seed `20261209`. The optional `wikipedia-data` extra supplies PyArrow for
 reading byte ranges directly from the pinned shards.
 
 The builder uses `src/sfbench/items/natural_labels.py` to parse the literal
-written target. That module does not import the transcript normalizer. It
-accepts dates and times, numeric values, a defined set of currency formats,
-phone numbers, alphanumeric IDs, and acronyms. A target the written-form
-parser cannot label is dropped and printed by the builder. For names, the
-builder requires the article title to lead a sentence with a person or company
-cue and requires WikiPron
-coverage for every token in the article title. Domain terms come from a
-curated medical, legal, and finance vocabulary and are also retained only
-when every token has WikiPron coverage.
+written target. It excludes years, date/time fragments, product digits,
+pre-decimal currency, Roman numerals, and acronym fragments. Currency targets
+include scale words and their canonical value reflects the scale. Names are
+full person names only, supported by a person-description cue, and are
+deduplicated by person. Domain terms must pass the fixed wordfreq threshold,
+occur in a matching technical context (or be intrinsically technical), and
+have WikiPron coverage for every token. Domain terms and acronyms/IDs are
+deduplicated across the split. The exact source and threshold are recorded in
+[`SOURCES.md`](SOURCES.md).
 
 Each output row uses `split="natural"`, `source="wikipedia"`, and
 `reviewed=false`, with the article title and a MediaWiki revision ID from the
@@ -27,18 +27,48 @@ and GFDL terms. The dataset snapshot and attribution instructions are in
 dev/test items. `sfbench items check-overlap TRAIN.jsonl` includes natural rows
 in the frozen benchmark set checked by the training guard.
 
-## Amendment 2 three-rater label agreement
+## Amendment 6 blind packet and Qwen rerun
+
+The original Qwen request did not include `item_id`, a category field, or
+separate metadata. Its exact per-item JSON fields were:
+
+```json
+{
+  "model": "/home/kartik/code/spoken-form-bench/models/qwen/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+  "messages": [{"role": "user", "content": "the exact contents of data/handchecks/natural_qwen_rater_prompt.txt, with {sentence} and {span} replaced by the current row values"}],
+  "temperature": 0.0,
+  "seed": 20261209,
+  "max_tokens": 64
+}
+```
+
+The prompt text contains only the sentence and span placeholders; output IDs
+were added locally after each response. The previous packet and request order
+were grouped by category, so category/order was exposed by the sequence of
+requests. The Qwen output committed in `d35f0b7` is therefore **contaminated**
+and retained only as historical output; it is not used as the Amendment 6
+rerating. The replacement packet contains only `id`, `sentence`, and `span`,
+uses deterministic opaque 8-hex IDs and a fixed shuffle seed, and keeps its
+separate ID map out of the rater input. The replacement output is
+`data/handchecks/natural_rater_qwen_rebuild.jsonl`.
+
+## Three-rater label agreement
 
 The blind rater packet is `data/handchecks/natural_rater_packet.jsonl`; it
-contains only item id, sentence, and span. Rater 1's parser baseline is in
+contains only opaque id, sentence, and span. The separate
+`data/handchecks/natural_rater_id_map.jsonl` is never read by either model
+rater. Rater 1's parser baseline is in
 `data/handchecks/natural_rater_parser.jsonl`. Qwen's prompt is committed at
 `data/handchecks/natural_qwen_rater_prompt.txt`. Rater 3's placeholder is
 `data/handchecks/natural_rater_claude.jsonl`. The local final-evaluation and
 scoring command is `scripts/natural_rater_agreement.py`; run `prepare`, then
-`run-qwen`, and run `score` only after all 360 Claude answers have been supplied.
+`run-qwen`, and run `score` only after all Claude answers have been supplied.
 It refuses to compute agreement while the Claude file is empty or absent.
 
-### Part A selection funnel
+### Prior Amendment 2 selection funnel (superseded)
+
+The following counts describe the earlier 360-item draft only. That set and
+its grouped-order Qwen rating are superseded by the Amendment 6 rebuild below.
 
 The following counts were printed by `uv run python
 scripts/natural_rater_agreement.py prepare`, using the frozen candidate cache
@@ -53,6 +83,28 @@ and natural split:
 | names | 120 | 120 | 0 | 60 |
 | domain_terms | 1,445 | 1,445 | 0 | 60 |
 | **Total** | **24,005** | **24,005** | **0** | **360** |
+
+### Amendment 6 selection funnel
+
+The builder printed this ordered funnel over the 100 seeded row groups from
+the pinned dump (2,242,545 sentences). Revision lookup stops once 60 valid
+items are available for a category; `not checked after quota` is shown so the
+revision stage does not imply a full-pool revision scan.
+
+| Category | Raw | Rule excluded | Rule eligible | Parser unlabelable | Parser labelable | Duplicate entities/terms/acronyms | Unique pool | Revision checked | No pre-cutoff revision | Revision valid in checked pool | Not checked after quota | Sampled |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| numbers | 1,486,033 | 1,056,873 | 429,160 | 0 | 429,160 | 0 | 429,160 | 70 | 1 | 69 | 413,609 | 60 |
+| dates_times | 131,024 | 20 | 131,004 | 104 | 130,900 | 0 | 130,900 | 70 | 1 | 69 | 130,562 | 60 |
+| currency | 17,290 | 123 | 17,167 | 0 | 17,167 | 0 | 17,167 | 70 | 2 | 68 | 17,005 | 60 |
+| phone_id_acronym | 359,419 | 63,639 | 295,780 | 0 | 295,780 | 241,812 | 53,968 | 70 | 2 | 68 | 33,226 | 60 |
+| names | 222,917 | 211,030 | 11,887 | 9,347 | 2,540 | 1,069 | 1,471 | 70 | 2 | 68 | 1,401 | 60 |
+| domain_terms | 57,405 | 55,973 | 1,432 | 232 | 1,200 | 1,098 | 102 | 35 | 0 | 35 | 0 | 35 |
+
+The final set contains 335 items. The domain-term shortfall is 25: only 35
+unique eligible items in the sampled pool had a pre-cutoff Wikipedia revision.
+No Amendment 6 filter was relaxed. `data/heldout/natural.jsonl` was rebuilt
+from the pinned dump with seed `20261209`; the natural-vs-controlled overlap
+check passed with no overlaps.
 
 The exact count of sentences scanned was not persisted in the frozen builder
 cache and cannot be recovered from the selected 360 rows. It is therefore
@@ -77,7 +129,7 @@ remaining items are written side by side to
 `data/handchecks/natural_adjudication.jsonl`. Kappa is not computed until the
 Claude ratings file is supplied.
 
-The local Qwen run completed on CPU using llama.cpp `b12939`, 8 threads, a
+The prior local Qwen run completed on CPU using llama.cpp `b12939`, 8 threads, a
 2048-token context, seed `20261209`, temperature `0`, and a 64-token output
 limit. It wrote all 360 rows in 2,376.234 seconds. Its output is
 `data/handchecks/natural_rater_qwen.jsonl`; the metadata header records the
@@ -99,3 +151,4 @@ timestamps.
 Qwen marked 318 rows usable and 42 unusable. The malformed reply was preserved
 verbatim on its `parse_error` row. These are rater outputs only; agreement and
 kappa have not been computed because the Claude ratings file is still empty.
+The counts above describe the contaminated historical output only.
