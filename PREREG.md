@@ -158,3 +158,16 @@ Known bias of screen 2: requiring Whisper to recognize the word drops hard-to-re
 4. Systems. TTS: Piper en_US-lessac-medium, CosyVoice2-0.5B, Qwen3-TTS-12Hz-0.6B-Base; commercial TTS (Deepgram, ElevenLabs, Edge) only after TERMS.md clears them. Recognizers: whisper-small (frozen, revision 97ff8e2) and the five synth2real B100 adapters as the Whisper family; one open non-Whisper recognizer as a second family (named and pinned before any run); commercial STT only after TERMS.md. Each TTS uses one fixed default voice, recorded with its version. Decoding is greedy with fixed settings for every recognizer.
 
 5. TTS base-model selection for the follow-on study uses the dev split only: the model with the most hard-span failures among those that generate stably (truncation or babble on no more than 2% of dev items). The test split is not used for this choice.
+
+## Amendment 6 (2026-12-12, natural split rebuild, before any system is scored on it)
+
+Inspection of the unreviewed natural-split draft (commit 473b787) found: currency spans missing scale words and carrying trailing punctuation, so their values were wrong; "numbers" dominated by years and fragments of dates or product names; "domain terms" dominated by common everyday words; "names" heavily repeated and often organisations; acronym spans that were fragments or Roman numerals. The rater packet also leaked the parser's category through item ids and row order. No system had been scored on the draft. The draft is kept in git history and replaced by a rebuild under these rules:
+
+1. Currency spans include scale words (thousand, million, billion, and abbreviations such as m, bn) and exclude trailing punctuation; the value includes the scale. Pre-decimal amounts (for example "£56 13s") are excluded.
+2. Numbers exclude years, any number inside a date or time expression, and digits that are part of a name, model or product (these are excluded or go to phone_id_acronym).
+3. Names are full person names only (no organisations), the complete name span, at most one item per person.
+4. Domain terms must be technical terms used in their technical sense with low general-English frequency (threshold fixed in the builder before sampling), at most one item per term.
+5. Acronyms and IDs are whole tokens (no fragments of hyphenated forms) and exclude Roman numerals.
+6. At most one item per entity, term or acronym across the whole split.
+7. Rater packets use random opaque ids and shuffled order; the id-to-item mapping is kept out of every rater's input.
+The selection funnel is reported again, in order, on one base. The split stays evaluation-only and scope-limited to spans the parser can read.
