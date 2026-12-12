@@ -76,3 +76,26 @@ when all three raters agree on category and value and all mark it usable;
 remaining items are written side by side to
 `data/handchecks/natural_adjudication.jsonl`. Kappa is not computed until the
 Claude ratings file is supplied.
+
+The local Qwen run completed on CPU using llama.cpp `b12939`, 8 threads, a
+2048-token context, seed `20261209`, temperature `0`, and a 64-token output
+limit. It wrote all 360 rows in 2,376.234 seconds. Its output is
+`data/handchecks/natural_rater_qwen.jsonl`; the metadata header records the
+model and executable hashes, prompt hash, runtime configuration, and start/end
+timestamps.
+
+| Qwen output category | Rows |
+|---|---:|
+| numbers | 16 |
+| dates_times | 101 |
+| currency | 60 |
+| phone_id_acronym | 5 |
+| names | 101 |
+| domain_terms | 33 |
+| not_a_target | 43 |
+| parse_error | 1 |
+| **Total** | **360** |
+
+Qwen marked 318 rows usable and 42 unusable. The malformed reply was preserved
+verbatim on its `parse_error` row. These are rater outputs only; agreement and
+kappa have not been computed because the Claude ratings file is still empty.

@@ -40,5 +40,15 @@ upstream LFS SHA-256 and exact split filenames are:
 | `qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf` | 689,872,288 | `539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a` |
 
 These checksums were read from Hugging Face file metadata at the pinned
-revision. The model is not stored in the repository; the rater script records
-the local file hashes in its result metadata after a successful run.
+revision. The model files are stored locally under `models/qwen/` and are not
+committed; the rater records their local file hashes in its result metadata.
+
+The local CPU inference runtime for the Amendment 2 rater is llama.cpp tag
+`b12939`. Archive: `vendor/llama.cpp/llama-b12939-bin-ubuntu-x64.tar.gz`,
+SHA-256 `eebe8be35ecdb31d4c34ee1c80bcc3e8b197c5373874a37818e170d60679cdd6`.
+The extracted server executable is
+`vendor/llama.cpp/llama-b12939/llama-server`, SHA-256
+`4ef9692fff41516d4ff02d884bc6fbd80896f188d20ac3fb92cb6349d25b024a`.
+The archive hash has not been checked against a publisher signature or
+publisher checksum. The server and archive are local execution assets and are
+not committed.
