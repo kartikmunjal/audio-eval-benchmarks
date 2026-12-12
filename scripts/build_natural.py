@@ -281,6 +281,8 @@ def _full_person_name(title: str, text: str) -> str | None:
     opening = lead[0]
     if not re.match(r"^" + re.escape(clean_title) + r"(?!\w)", opening, re.I):
         return None
+    if COMPANY_CUES.search(opening):
+        return None
     return clean_title if PERSON_CUES.search(opening) else None
 
 

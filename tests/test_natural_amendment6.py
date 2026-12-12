@@ -33,6 +33,10 @@ def test_year_date_fragments_and_product_digits_are_excluded():
 def test_names_require_complete_person_name_and_person_cue():
     assert _full_person_name("Ada Lovelace", "Ada Lovelace was an English mathematician.") == "Ada Lovelace"
     assert _full_person_name("Acme Corporation", "Acme Corporation was a technology company.") is None
+    assert _full_person_name(
+        "Acme Corporation",
+        "Acme Corporation is an entertainment company and was a famous actor.",
+    ) is None
     assert _full_person_name("Lovelace", "Lovelace was a mathematician.") is None
 
 
