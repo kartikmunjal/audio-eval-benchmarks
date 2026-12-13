@@ -28,6 +28,7 @@ class Item:
     reviewed: bool = False
     article_title: str | None = None
     revision_id: str | None = None
+    label_source: str | None = None
 
     def __post_init__(self) -> None:
         if not self.id.strip():
@@ -51,15 +52,20 @@ class Item:
         if not isinstance(self.reviewed, bool):
             raise ValueError("reviewed must be a boolean")
         if self.split == "natural":
-            if self.source != "wikipedia" or self.reviewed or not self.article_title or not self.revision_id:
+            if self.source != "wikipedia" or not self.article_title or not self.revision_id:
                 raise ValueError("natural items require Wikipedia source, article title, and revision id")
-        elif self.source == "wikipedia" or self.article_title is not None or self.revision_id is not None:
+            if self.reviewed and self.label_source not in {"unanimous", "adjudicated"}:
+                raise ValueError("reviewed natural items require unanimous or adjudicated label source")
+            if not self.reviewed and self.label_source is not None:
+                raise ValueError("unreviewed natural items cannot have a label source")
+        elif (self.source == "wikipedia" or self.article_title is not None or
+              self.revision_id is not None or self.label_source is not None):
             raise ValueError("article provenance is only valid for natural items")
 
     @classmethod
     def from_dict(cls, row: dict[str, Any]) -> Item:
         expected = {"id", "category", "written", "target_span", "value", "accepted_spoken", "split", "source", "reviewed"}
-        optional = {"article_title", "revision_id"}
+        optional = {"article_title", "revision_id", "label_source"}
         missing = expected - row.keys()
         extra = row.keys() - expected - optional
         if missing or extra:
@@ -91,6 +97,6 @@ def write_jsonl(items: Iterable[Item], path: str | Path) -> None:
     with destination.open("w", encoding="utf-8", newline="\n") as stream:
         for item in items:
             row = {key: value for key, value in asdict(item).items()
-                   if value is not None or key not in {"article_title", "revision_id"}}
+                   if value is not None or key not in {"article_title", "revision_id", "label_source"}}
             stream.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")))
             stream.write("\n")

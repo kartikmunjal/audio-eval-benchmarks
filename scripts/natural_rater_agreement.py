@@ -514,31 +514,51 @@ def score() -> None:
     emit("Invalid values and parse errors count as value disagreements; parse errors remain category labels.")
 
     pairs = ((0, 1, "parser / Qwen"), (0, 2, "parser / Claude"), (1, 2, "Qwen / Claude"))
-    subsets = [("pooled", records)] + [
-        (category, [record for record in records if record["natural_category"] == category])
-        for category in CATEGORIES
-    ]
-    for name, subset in subsets:
-        emit(f"[{name}]")
-        for left, right, pair_name in pairs:
-            _print_stat(f"Cohen kappa {pair_name}", subset,
-                        lambda rs, l=left, r=right: cohens_kappa(
-                            [x["raters"][l]["category"] for x in rs],
-                            [x["raters"][r]["category"] for x in rs]), report)
-        _print_stat("Fleiss kappa", subset,
-                    lambda rs: fleiss_kappa([[rater["category"] for rater in record["raters"]]
-                                             for record in rs]), report)
-        for left, right, pair_name in pairs:
-            eligible = [record for record in subset if _value_pair_included(
-                record["raters"][left], record["raters"][right])]
-            _print_stat(f"Exact value agreement {pair_name}", eligible,
-                        lambda rs, l=left, r=right: sum(
-                            _value_pair_agrees(record["raters"][l], record["raters"][r])
+    emit("[pooled]")
+    for left, right, pair_name in pairs:
+        _print_stat(f"Cohen kappa {pair_name}", records,
+                    lambda rs, l=left, r=right: cohens_kappa(
+                        [record["raters"][l]["category"] for record in rs],
+                        [record["raters"][r]["category"] for record in rs]), report)
+    _print_stat("Fleiss kappa", records,
+                lambda rs: fleiss_kappa([[rater["category"] for rater in record["raters"]]
+                                         for record in rs]), report)
+    for left, right, pair_name in pairs:
+        eligible = [record for record in records if _value_pair_included(
+            record["raters"][left], record["raters"][right])]
+        _print_stat(f"Pooled exact value agreement {pair_name}", eligible,
+                    lambda rs, l=left, r=right: sum(
+                        _value_pair_agrees(record["raters"][l], record["raters"][r])
+                        for record in rs) / len(rs) if rs else float("nan"), report)
+    eligible_all = [record for record in records if _value_triple_included(record["raters"])]
+    _print_stat("Pooled three-way exact value agreement", eligible_all,
+                lambda rs: sum(_value_triple_agrees(record["raters"]) for record in rs) / len(rs)
+                if rs else float("nan"), report)
+
+    confusion_labels = (*CATEGORIES, "not_a_target", "parse_error")
+    emit("Three-way pairwise category confusion matrices (rows=left rater; columns=right rater):")
+    for left, right, pair_name in pairs:
+        matrix = [[sum(record["raters"][left]["category"] == row_label and
+                       record["raters"][right]["category"] == column_label
+                       for record in records)
+                   for column_label in confusion_labels]
+                  for row_label in confusion_labels]
+        emit(f"[{pair_name}]")
+        emit("| left \\ right | " + " | ".join(confusion_labels) + " |")
+        emit("|---|" + "---:|" * len(confusion_labels))
+        for label, counts in zip(confusion_labels, matrix):
+            emit("| " + label + " | " + " | ".join(str(count) for count in counts) + " |")
+
+    emit("Per-parser-category agreement share (bootstrap CI over items):")
+    for category in CATEGORIES:
+        subset = [record for record in records if record["raters"][0]["category"] == category]
+        emit(f"[parser label={category}; n={len(subset)}]")
+        for rater_index, rater_name in ((1, "Qwen"), (2, "Claude")):
+            _print_stat(f"{rater_name} matches parser category", subset,
+                        lambda rs, idx=rater_index: sum(
+                            record["raters"][idx]["category"] == record["raters"][0]["category"]
                             for record in rs) / len(rs) if rs else float("nan"), report)
-        eligible_all = [record for record in subset if _value_triple_included(record["raters"])]
-        _print_stat("Three-way exact value agreement", eligible_all,
-                    lambda rs: sum(_value_triple_agrees(record["raters"]) for record in rs) / len(rs)
-                    if rs else float("nan"), report)
+    emit("Per-category kappa is undefined when one rater's label is constant; pooled kappas are reported above.")
 
     accepted, adjudication = [], []
     for record in records:
