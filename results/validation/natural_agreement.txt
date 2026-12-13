@@ -1,0 +1,85 @@
+Provenance:
+item_set_fingerprint: f2fb0f4f72ef62b512c9a1487f1a43803a7925702b4f22fc54aefced78ef6bba
+git_commit: 53df66233136e19974b92c91bf2bf5b54ef64cf7
+systems: [{"name": "sfbench natural written-form parser", "version": "project code"}, {"name": "Qwen/Qwen2.5-7B-Instruct-GGUF", "version": "repo:Qwen/Qwen2.5-7B-Instruct-GGUF;revision:bb5d59e06d9551d752d08b292a50eb208b07ab1f;quantization:Q4_K_M;llama.cpp:b12939;server_sha256:4ef9692fff41516d4ff02d884bc6fbd80896f188d20ac3fb92cb6349d25b024a"}, {"name": "Claude", "version": "user-supplied fresh-chat ratings; model version not recorded"}]
+seed: 20261209
+timestamp: 2026-12-13T04:35:35.658136+00:00
+
+Three-rater category and value agreement (10,000 item bootstrap resamples; seed 20261209)
+parser invalid values: 0; parse errors: 0
+Qwen invalid values: 7; parse errors: 4
+Claude invalid values: 4; parse errors: 0
+Claude invalid ids and values: [["3b5e672e", "2015"], ["6ef54fac", "1996"], ["10ee7cdc", "-0245"], ["075b1da7", "0684"]]
+Invalid values and parse errors count as value disagreements; parse errors remain category labels.
+[pooled]
+Cohen kappa parser / Qwen: 0.616229 (95% bootstrap CI 0.559561, 0.669168; n=335)
+Cohen kappa parser / Claude: 0.960478 (95% bootstrap CI 0.935262, 0.981959; n=335)
+Cohen kappa Qwen / Claude: 0.643515 (95% bootstrap CI 0.587644, 0.695316; n=335)
+Fleiss kappa: 0.737886 (95% bootstrap CI 0.697811, 0.774805; n=335)
+Exact value agreement parser / Qwen: 0.805907 (95% bootstrap CI 0.755274, 0.856540; n=237)
+Exact value agreement parser / Claude: 0.987302 (95% bootstrap CI 0.974603, 0.996825; n=315)
+Exact value agreement Qwen / Claude: 0.806034 (95% bootstrap CI 0.754310, 0.853448; n=232)
+Three-way exact value agreement: 0.803493 (95% bootstrap CI 0.751092, 0.851528; n=229)
+[numbers]
+Cohen kappa parser / Qwen: 0.000000 (95% bootstrap CI 0.000000, 0.000000; n=60)
+Cohen kappa parser / Claude: 0.000000 (95% bootstrap CI 0.000000, 0.000000; n=60)
+Cohen kappa Qwen / Claude: 0.384858 (95% bootstrap CI 0.114642, 0.626002; n=60)
+Fleiss kappa: 0.148713 (95% bootstrap CI 0.003690, 0.269103; n=60)
+Exact value agreement parser / Qwen: 0.857143 (95% bootstrap CI 0.755102, 0.938776; n=49)
+Exact value agreement parser / Claude: 0.946429 (95% bootstrap CI 0.875000, 1.000000; n=56)
+Exact value agreement Qwen / Claude: 0.862745 (95% bootstrap CI 0.764706, 0.941176; n=51)
+Three-way exact value agreement: 0.857143 (95% bootstrap CI 0.755102, 0.938776; n=49)
+[dates_times]
+Cohen kappa parser / Qwen: 0.000000 (95% bootstrap CI 0.000000, 0.000000; n=60)
+Cohen kappa parser / Claude: nan (95% bootstrap CI nan, nan; n=60)
+Cohen kappa Qwen / Claude: 0.000000 (95% bootstrap CI 0.000000, 0.000000; n=60)
+Fleiss kappa: -0.005587 (95% bootstrap CI -0.022727, -0.005587; n=60)
+Exact value agreement parser / Qwen: 0.966667 (95% bootstrap CI 0.916667, 1.000000; n=60)
+Exact value agreement parser / Claude: 1.000000 (95% bootstrap CI 1.000000, 1.000000; n=58)
+Exact value agreement Qwen / Claude: 0.966102 (95% bootstrap CI 0.915254, 1.000000; n=59)
+Three-way exact value agreement: 0.966102 (95% bootstrap CI 0.915254, 1.000000; n=59)
+[currency]
+Cohen kappa parser / Qwen: 0.000000 (95% bootstrap CI 0.000000, 0.000000; n=60)
+Cohen kappa parser / Claude: nan (95% bootstrap CI nan, nan; n=60)
+Cohen kappa Qwen / Claude: 0.000000 (95% bootstrap CI 0.000000, 0.000000; n=60)
+Fleiss kappa: -0.011236 (95% bootstrap CI -0.028571, -0.005587; n=60)
+Exact value agreement parser / Qwen: 0.423729 (95% bootstrap CI 0.305085, 0.559322; n=59)
+Exact value agreement parser / Claude: 1.000000 (95% bootstrap CI 1.000000, 1.000000; n=53)
+Exact value agreement Qwen / Claude: 0.365385 (95% bootstrap CI 0.230769, 0.500000; n=52)
+Three-way exact value agreement: 0.365385 (95% bootstrap CI 0.230769, 0.500000; n=52)
+[phone_id_acronym]
+Cohen kappa parser / Qwen: 0.000000 (95% bootstrap CI 0.000000, 0.000000; n=60)
+Cohen kappa parser / Claude: 0.000000 (95% bootstrap CI 0.000000, 0.000000; n=60)
+Cohen kappa Qwen / Claude: 0.059041 (95% bootstrap CI 0.005848, 0.125039; n=60)
+Fleiss kappa: -0.205066 (95% bootstrap CI -0.280941, -0.134999; n=60)
+Exact value agreement parser / Qwen: 0.714286 (95% bootstrap CI 0.428571, 1.000000; n=7)
+Exact value agreement parser / Claude: 0.981132 (95% bootstrap CI 0.943396, 1.000000; n=53)
+Exact value agreement Qwen / Claude: 0.750000 (95% bootstrap CI 0.375000, 1.000000; n=8)
+Three-way exact value agreement: 0.714286 (95% bootstrap CI 0.428571, 1.000000; n=7)
+[names]
+Cohen kappa parser / Qwen: nan (95% bootstrap CI nan, nan; n=60)
+Cohen kappa parser / Claude: nan (95% bootstrap CI nan, nan; n=60)
+Cohen kappa Qwen / Claude: nan (95% bootstrap CI nan, nan; n=60)
+Fleiss kappa: nan (95% bootstrap CI nan, nan; n=60)
+Exact value agreement parser / Qwen: 0.983333 (95% bootstrap CI 0.950000, 1.000000; n=60)
+Exact value agreement parser / Claude: 1.000000 (95% bootstrap CI 1.000000, 1.000000; n=60)
+Exact value agreement Qwen / Claude: 0.983333 (95% bootstrap CI 0.950000, 1.000000; n=60)
+Three-way exact value agreement: 0.983333 (95% bootstrap CI 0.950000, 1.000000; n=60)
+[domain_terms]
+Cohen kappa parser / Qwen: 0.000000 (95% bootstrap CI 0.000000, 0.000000; n=35)
+Cohen kappa parser / Claude: nan (95% bootstrap CI nan, nan; n=35)
+Cohen kappa Qwen / Claude: 0.000000 (95% bootstrap CI 0.000000, 0.000000; n=35)
+Fleiss kappa: -0.329624 (95% bootstrap CI -0.388889, -0.285714; n=35)
+Exact value agreement parser / Qwen: 1.000000 (95% bootstrap CI 1.000000, 1.000000; n=2)
+Exact value agreement parser / Claude: 1.000000 (95% bootstrap CI 1.000000, 1.000000; n=35)
+Exact value agreement Qwen / Claude: 1.000000 (95% bootstrap CI 1.000000, 1.000000; n=2)
+Three-way exact value agreement: 1.000000 (95% bootstrap CI 1.000000, 1.000000; n=2)
+Acceptance by natural category:
+numbers: accepted=42; queued=18
+dates_times: accepted=57; queued=3
+currency: accepted=19; queued=41
+phone_id_acronym: accepted=5; queued=55
+names: accepted=59; queued=1
+domain_terms: accepted=2; queued=33
+Accepted by unanimous rule: 184
+Sent to author adjudication: 151

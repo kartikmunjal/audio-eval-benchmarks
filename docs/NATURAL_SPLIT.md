@@ -118,9 +118,8 @@ for category labels, plus pairwise and three-way exact value agreement after
 normalization, pooled and per category. It uses 10,000 item bootstrap
 resamples with seed `20261209` for 95% intervals. An item is accepted only
 when all three raters agree on category and value and all mark it usable, and
-all values pass the category format check. Remaining items are written side by side to
-`data/handchecks/natural_adjudication.jsonl`. Kappa is not computed until the
-Claude ratings file is supplied.
+all values pass the category format check. Remaining items are written side by
+side to `data/handchecks/natural_adjudication.jsonl`.
 
 #### Invalid-value scoring rule (set before agreement scoring)
 
@@ -182,5 +181,17 @@ seconds (including pauses between resumes). Output is
 | **Total** | **335** |
 
 Qwen marked 315 rows usable and 20 unusable. Four malformed replies were
-preserved verbatim in their `parse_error` rows. The Claude rating file is
-still empty, so no inter-rater agreement or kappa was computed.
+preserved verbatim in their `parse_error` rows.
+
+### Agreement and adjudication
+
+The final pooled and per-category Cohen/Fleiss kappa and exact-value agreement
+estimates, with 10,000-resample 95% bootstrap intervals, are recorded in
+`results/validation/natural_agreement.txt`. The run found 7 invalid Qwen values
+and 4 Qwen parse errors; the parser had 0 invalid values and 0 parse errors;
+Claude had the 4 invalid date/time values listed above and 0 parse errors.
+Using the unanimous category/value/usable rule, 184 items were accepted and
+151 were queued for author adjudication. The queue in
+`data/handchecks/natural_adjudication.jsonl` contains each item's sentence,
+span, mapped item id, and all three rater answers side by side. Counts by
+natural category are in the result report.
