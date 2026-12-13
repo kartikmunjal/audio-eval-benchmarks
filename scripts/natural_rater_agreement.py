@@ -10,7 +10,7 @@ import re
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -28,6 +28,7 @@ QWEN = HANDCHECKS / "natural_rater_qwen_rebuild.jsonl"
 CLAUDE = HANDCHECKS / "natural_rater_claude.jsonl"
 PROMPT = HANDCHECKS / "natural_qwen_rater_prompt.txt"
 ADJUDICATION = HANDCHECKS / "natural_adjudication.jsonl"
+AGREEMENT_REPORT = ROOT / "results/validation/natural_agreement.txt"
 CATEGORIES = ("numbers", "dates_times", "currency", "phone_id_acronym", "names", "domain_terms")
 SEED = 20261209
 PACKET_SEED = 20261212
@@ -106,14 +107,12 @@ def prepare() -> None:
     ID_MAP.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in id_map), encoding="utf-8")
     PARSER.write_text(json.dumps(metadata(PARSER, "sfbench natural written-form parser", "project code")) + "\n" +
                       "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in parser_rows), encoding="utf-8")
-    CLAUDE.touch(exist_ok=True)
-
     print(f"Blind packet rows: {len(packet)}")
     for category in CATEGORIES:
         print(f"Blind packet rows in category {category}: "
               f"{sum(row['category'] == category for row in parser_rows)}")
     print(f"Parser rater rows: {len(parser_rows)}")
-    print(f"Claude placeholder: {CLAUDE.relative_to(ROOT)} (empty; awaiting user-supplied ratings)")
+    print(f"Claude ratings path: {CLAUDE.relative_to(ROOT)} (prepare does not write to this file)")
 
 
 def normalize_value(category: str, value: object) -> str | None:
@@ -373,10 +372,74 @@ def bootstrap_ci(values: list[float], statistic, seed: int = SEED) -> tuple[floa
     return samples[int(.025 * (len(samples) - 1))], samples[int(.975 * (len(samples) - 1))]
 
 
-def _print_stat(label: str, items: list[dict], statistic) -> None:
+def value_is_valid(category: str, value: object) -> bool:
+    """Check a rater value against the committed prompt's format rules."""
+    if category == "not_a_target":
+        return value is None
+    if not isinstance(value, str) or not value or value.strip() != value:
+        return False
+    if category == "numbers":
+        return re.fullmatch(r"-?\d+(?:\.\d+)?", value) is not None
+    if category == "dates_times":
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+            try:
+                date.fromisoformat(value)
+                return True
+            except ValueError:
+                return False
+        return re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d(?: (?:AM|PM))?", value) is not None
+    if category == "currency":
+        return re.fullmatch(r"\d+(?:\.\d+)? [A-Z]{3}", value) is not None
+    if category == "phone_id_acronym":
+        return re.fullmatch(r"[A-Z0-9]+", value) is not None
+    if category in {"names", "domain_terms"}:
+        return True
+    return False
+
+
+def _print_stat(label: str, items: list[dict], statistic, report: list[str]) -> None:
     point = statistic(items)
     lo, hi = bootstrap_ci(items, statistic)
-    print(f"{label}: {point:.6f} (95% bootstrap CI {lo:.6f}, {hi:.6f}; n={len(items)})")
+    line = f"{label}: {point:.6f} (95% bootstrap CI {lo:.6f}, {hi:.6f}; n={len(items)})"
+    print(line)
+    report.append(line)
+
+
+def _rater_key_rows(rows: list[dict], id_field: str) -> dict[str, dict]:
+    result = {}
+    for row in rows:
+        opaque_id = row.get(id_field)
+        if not isinstance(opaque_id, str) or opaque_id in result:
+            raise SystemExit(f"Rater file has a missing or duplicate {id_field}.")
+        result[opaque_id] = dict(row)
+    return result
+
+
+def _value_pair_included(left: dict, right: dict) -> bool:
+    left_invalid = left["invalid_value"] or left["parse_error"]
+    right_invalid = right["invalid_value"] or right["parse_error"]
+    return ((left["category"] == right["category"] and left["usable"] and right["usable"])
+            or left_invalid or right_invalid)
+
+
+def _value_pair_agrees(left: dict, right: dict) -> bool:
+    return (left["category"] == right["category"] and
+            not left["invalid_value"] and not right["invalid_value"] and
+            not left["parse_error"] and not right["parse_error"] and
+            left["usable"] and right["usable"] and left["value"] == right["value"])
+
+
+def _value_triple_included(triple: list[dict]) -> bool:
+    has_invalid = any(r["invalid_value"] or r["parse_error"] for r in triple)
+    same_category = len({r["category"] for r in triple}) == 1
+    all_usable = all(r["usable"] for r in triple)
+    return (same_category and all_usable) or has_invalid
+
+
+def _value_triple_agrees(triple: list[dict]) -> bool:
+    return (len({r["category"] for r in triple}) == 1 and
+            all(not r["invalid_value"] and not r["parse_error"] and r["usable"] for r in triple) and
+            len({r["value"] for r in triple}) == 1)
 
 
 def score() -> None:
@@ -385,66 +448,152 @@ def score() -> None:
         raise SystemExit("Claude ratings are not in place yet; agreement statistics were not computed.")
     all_raters = [read_jsonl(path) for path in files]
     parsed = [rows[1:] if rows and rows[0].get("_meta") else rows for rows in all_raters]
-    maps = [{row["item_id"]: row for row in rows} for rows in parsed]
-    ids = list(maps[0])
-    if any(set(mapping) != set(ids) for mapping in maps[1:]):
+    maps = [
+        _rater_key_rows(parsed[0], "item_id"),
+        _rater_key_rows(parsed[1], "item_id"),
+        _rater_key_rows(parsed[2], "id"),
+    ]
+    id_map_rows = read_jsonl(ID_MAP)
+    opaque_to_source = {row["id"]: row for row in id_map_rows}
+    if len(opaque_to_source) != len(id_map_rows):
+        raise SystemExit("The opaque ID mapping contains duplicate ids.")
+    opaque_ids = list(opaque_to_source)
+    ids = set(opaque_ids)
+    if any(set(mapping) != ids for mapping in maps):
         raise SystemExit("Rater outputs must contain the same item ids.")
-    records = []
-    for item_id in ids:
-        triple = [mapping[item_id] for mapping in maps]
-        for row in triple:
-            row["value"] = normalize_value(row["category"], row.get("value"))
-        records.append({"item_id": item_id, "raters": triple})
+    packet_rows = read_jsonl(PACKET)
+    packet = {row["id"]: row for row in packet_rows}
+    if len(packet) != len(packet_rows) or set(packet) != ids:
+        raise SystemExit("The packet and opaque ID mapping do not contain identical ids.")
 
-    print("Three-rater category agreement (10,000 item bootstrap resamples; seed 20261209)")
+    records = []
+    invalid_counts = [0, 0, 0]
+    parse_error_counts = [0, 0, 0]
+    for opaque_id in opaque_ids:
+        source = opaque_to_source[opaque_id]
+        triple = []
+        for index, rater_map in enumerate(maps):
+            row = rater_map[opaque_id]
+            category = row.get("category")
+            if not isinstance(category, str):
+                raise SystemExit(f"Rater row {opaque_id} has no category string.")
+            if not isinstance(row.get("usable"), bool):
+                raise SystemExit(f"Rater row {opaque_id} has no boolean usable field.")
+            parse_error = bool(row.get("parse_error", False) or category == "parse_error")
+            invalid_value = False if parse_error else not value_is_valid(category, row.get("value"))
+            if parse_error:
+                parse_error_counts[index] += 1
+            elif invalid_value:
+                invalid_counts[index] += 1
+            normalized = row.get("value") if invalid_value or parse_error else normalize_value(category, row.get("value"))
+            triple.append({
+                "category": category, "value": normalized, "usable": row["usable"],
+                "invalid_value": invalid_value, "parse_error": parse_error,
+            })
+        records.append({
+            "opaque_id": opaque_id, "item_id": source["item_id"],
+            "natural_category": source["category"],
+            "sentence": packet[opaque_id]["sentence"], "span": packet[opaque_id]["span"],
+            "raters": triple,
+        })
+
+    report: list[str] = []
+    def emit(line: str) -> None:
+        print(line)
+        report.append(line)
+
+    emit("Three-rater category and value agreement (10,000 item bootstrap resamples; seed 20261209)")
+    rater_names = ("parser", "Qwen", "Claude")
+    for name, invalid_count, parse_count in zip(rater_names, invalid_counts, parse_error_counts):
+        emit(f"{name} invalid values: {invalid_count}; parse errors: {parse_count}")
+    claude_invalid = [
+        (record["opaque_id"], record["raters"][2]["value"])
+        for record in records if record["raters"][2]["invalid_value"]
+    ]
+    emit("Claude invalid ids and values: " + json.dumps(claude_invalid, ensure_ascii=False))
+    emit("Invalid values and parse errors count as value disagreements; parse errors remain category labels.")
+
     pairs = ((0, 1, "parser / Qwen"), (0, 2, "parser / Claude"), (1, 2, "Qwen / Claude"))
-    for name, subset in [("pooled", records)] + [(category, [r for r in records
-                                       if any(x["category"] == category for x in r["raters"])])
-                                      for category in CATEGORIES]:
-        print(f"[{name}]")
+    subsets = [("pooled", records)] + [
+        (category, [record for record in records if record["natural_category"] == category])
+        for category in CATEGORIES
+    ]
+    for name, subset in subsets:
+        emit(f"[{name}]")
         for left, right, pair_name in pairs:
             _print_stat(f"Cohen kappa {pair_name}", subset,
                         lambda rs, l=left, r=right: cohens_kappa(
                             [x["raters"][l]["category"] for x in rs],
-                            [x["raters"][r]["category"] for x in rs]))
+                            [x["raters"][r]["category"] for x in rs]), report)
         _print_stat("Fleiss kappa", subset,
-                    lambda rs: fleiss_kappa([[x["category"] for x in r["raters"]] for r in rs]))
+                    lambda rs: fleiss_kappa([[rater["category"] for rater in record["raters"]]
+                                             for record in rs]), report)
         for left, right, pair_name in pairs:
-            eligible = [r for r in subset if r["raters"][left]["category"] == r["raters"][right]["category"]
-                        and r["raters"][left]["usable"] and r["raters"][right]["usable"]]
-            _print_stat(f"Exact value agreement {pair_name} among same-category usable items", eligible,
+            eligible = [record for record in subset if _value_pair_included(
+                record["raters"][left], record["raters"][right])]
+            _print_stat(f"Exact value agreement {pair_name}", eligible,
                         lambda rs, l=left, r=right: sum(
-                            x["raters"][l]["value"] == x["raters"][r]["value"] for x in rs) / len(rs)
-                        if rs else float("nan"))
-        eligible_all = [r for r in subset if len({x["category"] for x in r["raters"]}) == 1
-                        and all(x["usable"] for x in r["raters"])]
-        _print_stat("Three-way exact value agreement among unanimous-category usable items", eligible_all,
-                    lambda rs: sum(len({x["value"] for x in r["raters"]}) == 1 for r in rs) / len(rs)
-                    if rs else float("nan"))
+                            _value_pair_agrees(record["raters"][l], record["raters"][r])
+                            for record in rs) / len(rs) if rs else float("nan"), report)
+        eligible_all = [record for record in subset if _value_triple_included(record["raters"])]
+        _print_stat("Three-way exact value agreement", eligible_all,
+                    lambda rs: sum(_value_triple_agrees(record["raters"]) for record in rs) / len(rs)
+                    if rs else float("nan"), report)
 
     accepted, adjudication = [], []
     for record in records:
         raters = record["raters"]
         unanimous = (len({r["category"] for r in raters}) == 1 and
                      len({r["value"] for r in raters}) == 1 and
-                     all(r["usable"] is True for r in raters))
+                     all(r["usable"] is True and not r["invalid_value"] and not r["parse_error"]
+                         for r in raters))
         (accepted if unanimous else adjudication).append(record)
     versions = []
-    for path, name, rows in zip(files, ("parser", "Qwen", "Claude"), all_raters):
+    for name, rows in zip(rater_names, all_raters):
         if rows and rows[0].get("_meta"):
             versions.extend(rows[0].get("systems", []))
         else:
-            versions.append({"name": name, "version": "user-supplied ratings"})
+            versions.append({"name": name, "version": "user-supplied fresh-chat ratings; model version not recorded"})
     adjudication_meta = metadata(ADJUDICATION, "natural three-rater adjudication", "agreement script")
     adjudication_meta["systems"] = versions
     ADJUDICATION.write_text(json.dumps(adjudication_meta) + "\n" +
-                            "".join(json.dumps({"item_id": record["item_id"],
-                                                "parser": record["raters"][0],
-                                                "qwen": record["raters"][1],
-                                                "claude": record["raters"][2]}, ensure_ascii=False) + "\n"
+                            "".join(json.dumps({
+                                "item_id": record["item_id"],
+                                "sentence": record["sentence"],
+                                "span": record["span"],
+                                "parser": record["raters"][0],
+                                "qwen": record["raters"][1],
+                                "claude": record["raters"][2],
+                            }, ensure_ascii=False) + "\n"
                                      for record in adjudication), encoding="utf-8")
-    print(f"Accepted by unanimous rule: {len(accepted)}")
-    print(f"Sent to author adjudication: {len(adjudication)}")
+    emit("Acceptance by natural category:")
+    for category in CATEGORIES:
+        category_records = [record for record in records if record["natural_category"] == category]
+        accepted_count = sum(record in accepted for record in category_records)
+        queued_count = sum(record in adjudication for record in category_records)
+        emit(f"{category}: accepted={accepted_count}; queued={queued_count}")
+    emit(f"Accepted by unanimous rule: {len(accepted)}")
+    emit(f"Sent to author adjudication: {len(adjudication)}")
+
+    report_meta = {
+        "item_set_fingerprint": fingerprint(DATA),
+        "git_commit": commit(),
+        "systems": versions,
+        "seed": SEED,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+    }
+    report_lines = [
+        "Provenance:",
+        f"item_set_fingerprint: {report_meta['item_set_fingerprint']}",
+        f"git_commit: {report_meta['git_commit']}",
+        f"systems: {json.dumps(report_meta['systems'], ensure_ascii=False)}",
+        f"seed: {report_meta['seed']}",
+        f"timestamp: {report_meta['timestamp']}",
+        "",
+        *report,
+    ]
+    AGREEMENT_REPORT.parent.mkdir(parents=True, exist_ok=True)
+    AGREEMENT_REPORT.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
 
 
 def main() -> None:

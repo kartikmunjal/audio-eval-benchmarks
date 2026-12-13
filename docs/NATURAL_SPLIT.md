@@ -62,8 +62,9 @@ rater. Rater 1's parser baseline is in
 `data/handchecks/natural_qwen_rater_prompt.txt`. Rater 3's placeholder is
 `data/handchecks/natural_rater_claude.jsonl`. The local final-evaluation and
 scoring command is `scripts/natural_rater_agreement.py`; run `prepare`, then
-`run-qwen`, and run `score` only after all Claude answers have been supplied.
-It refuses to compute agreement while the Claude file is empty or absent.
+`run-qwen`, then `score` after Claude ratings are supplied. The score command
+validates opaque ids, preserves invalid rater values, and does not write to any
+rater input file.
 
 ### Prior Amendment 2 selection funnel (superseded)
 
@@ -108,16 +109,6 @@ target/value `2100` in a controlled item; the builder was rerun with
 `data/heldout/natural.jsonl` was rebuilt from the pinned dump with seed
 `20261209`.
 
-The exact count of sentences scanned was not persisted in the frozen builder
-cache and cannot be recovered from the selected 360 rows. It is therefore
-reported as unavailable rather than estimated. Parser success **was a filter
-for inclusion** for numeric, date/time, currency, and phone/ID/acronym
-candidates: the builder only admitted successfully parsed spans. Names and
-domain terms used separate article-cue/title and WikiPron eligibility rules;
-written-form parser success was not their inclusion filter. No items were
-refilled or changed for this audit. The cache's parser-unlabelable values are
-unique span strings (not occurrence counts).
-
 ### Raters and scoring
 
 The model prompt requires one of the six categories or `not_a_target`, a
@@ -126,10 +117,23 @@ fixed seed. The scoring script reports pairwise Cohen kappa and Fleiss kappa
 for category labels, plus pairwise and three-way exact value agreement after
 normalization, pooled and per category. It uses 10,000 item bootstrap
 resamples with seed `20261209` for 95% intervals. An item is accepted only
-when all three raters agree on category and value and all mark it usable;
-remaining items are written side by side to
+when all three raters agree on category and value and all mark it usable, and
+all values pass the category format check. Remaining items are written side by side to
 `data/handchecks/natural_adjudication.jsonl`. Kappa is not computed until the
 Claude ratings file is supplied.
+
+#### Invalid-value scoring rule (set before agreement scoring)
+
+After the Claude-format validator flagged four values, and before any
+agreement was computed, we fixed this rule for all three raters: a value that
+does not match its category's prompt format is retained unchanged in its rater
+file, counted as a value disagreement, and disqualifies the item from automatic
+acceptance. Its category still contributes to category agreement. Qwen parse
+errors likewise count as disagreements and remain category labels. The four
+Claude values flagged by the validator were `2015` (`3b5e672e`), `1996`
+(`6ef54fac`), `0684` (`075b1da7`), and `-0245` (`10ee7cdc`); they are year-like
+strings where the prompt requires a full date or time. The Claude file was not
+edited.
 
 The contaminated historical Qwen run completed on CPU using llama.cpp `b12939`, 8 threads, a
 2048-token context, seed `20261209`, temperature `0`, and a 64-token output
