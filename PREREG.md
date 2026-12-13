@@ -159,6 +159,8 @@ Known bias of screen 2: requiring Whisper to recognize the word drops hard-to-re
 
 5. TTS base-model selection for the follow-on study uses the dev split only: the model with the most hard-span failures among those that generate stably (truncation or babble on no more than 2% of dev items). The test split is not used for this choice.
 
+## Ammendment 5a
+UsefulSensors/moonshine-base as the second family (revision pinned and recorded in docs/MODELS.md before any phase 1 run)
 ## Amendment 6 (2026-12-12, natural split rebuild, before any system is scored on it)
 
 Inspection of the unreviewed natural-split draft (commit 473b787) found: currency spans missing scale words and carrying trailing punctuation, so their values were wrong; "numbers" dominated by years and fragments of dates or product names; "domain terms" dominated by common everyday words; "names" heavily repeated and often organisations; acronym spans that were fragments or Roman numerals. The rater packet also leaked the parser's category through item ids and row order. No system had been scored on the draft. The draft is kept in git history and replaced by a rebuild under these rules:
