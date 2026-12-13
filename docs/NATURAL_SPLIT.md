@@ -185,9 +185,11 @@ preserved verbatim in their `parse_error` rows.
 
 ### Agreement and adjudication
 
-The final pooled and per-category Cohen/Fleiss kappa and exact-value agreement
-estimates, with 10,000-resample 95% bootstrap intervals, are recorded in
-`results/validation/natural_agreement.txt`. The run found 7 invalid Qwen values
+The pooled Cohen/Fleiss kappa and exact-value agreement estimates, pairwise
+category confusion matrices, and parser-category agreement shares with
+10,000-resample 95% bootstrap intervals are recorded in
+`results/validation/natural_agreement.txt`. Per-category kappa is undefined
+when one rater's labels are constant. The run found 7 invalid Qwen values
 and 4 Qwen parse errors; the parser had 0 invalid values and 0 parse errors;
 Claude had the 4 invalid date/time values listed above and 0 parse errors.
 Using the unanimous category/value/usable rule, 184 items were accepted and
@@ -195,3 +197,39 @@ Using the unanimous category/value/usable rule, 184 items were accepted and
 `data/handchecks/natural_adjudication.jsonl` contains each item's sentence,
 span, mapped item id, and all three rater answers side by side. Counts by
 natural category are in the result report.
+
+The pre-adjudication `data/heldout/natural.jsonl` remains unchanged. The final
+reviewed split is `data/heldout/natural_final.jsonl`: it contains 184
+`label_source=unanimous` items and 125 `label_source=adjudicated` items. The
+final category counts are:
+
+| Category | Items |
+|---|---:|
+| numbers | 50 |
+| dates_times | 58 |
+| currency | 56 |
+| phone_id_acronym | 50 |
+| names | 60 |
+| domain_terms | 35 |
+| **Total** | **309** |
+
+Claude served as the adjudicator. Claude saw the rater outputs, so adjudication
+was not blind, and it was not performed by a human. The Claude rater
+instructions used the same category definitions as the parser.
+
+There were 26 exclusions, grouped by the reason that made each item unsuitable:
+
+| Reason group | Count | Items and reasons |
+|---|---:|---|
+| Numeric, calendar, or temporal fragments | 7 | `natural-numbers-0024`, `0029`, `0035`, and `0057` are years; `natural-dates_times-0023` is a Bikram date; `natural-dates_times-0052` is a duration/table entry rather than a clock time; `natural-phone_id_acronym-0005` is the date AD 684, not an ID. |
+| Currency unresolved or unsupported | 5 | `natural-currency-0006` omits the crore scale; `0008` omits the million scale in a range; `0026` has an ambiguous elided million scale; `0027` uses pre-decimal £5/3/-; `0056` is cut off at `$31.` |
+| Invalid, non-acronym, or ambiguous IDs | 9 | `natural-phone_id_acronym-0002` is emphasis; `0007` a coin-legend fragment; `0017` a designation fragment; `0034` “PART”; `0035` a designation fragment; `0042` “WRECK”; `0044` a surname; `0054` “MSS” meaning manuscripts; `0059` “BYU31” joins a team name and score. |
+| Non-standalone number notation or markup | 5 | `natural-numbers-0018` is a table decimal fragment; `0033` a 5-0 score; `0038` a 14:1 ratio; `0039` a citation; `0052` the digit in `1,3-dioxane`. |
+
+Eleven adjudicated items violated the Amendment 6 builder rules and were caught
+by review: the year/date exclusions `natural-numbers-0024`, `0029`, `0035`,
+`0057`; the chemical-name digit `natural-numbers-0052`; omitted or unsupported
+currency scales/pre-decimal currency `natural-currency-0006`, `0008`, `0027`;
+the date misclassified as an ID `natural-phone_id_acronym-0005`; and designation
+fragments `natural-phone_id_acronym-0017` and `0035`. A bare `$` is interpreted
+as USD by the natural-label parser.
