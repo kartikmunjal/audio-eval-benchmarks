@@ -93,18 +93,20 @@ revision stage does not imply a full-pool revision scan.
 
 | Category | Raw | Rule excluded | Rule eligible | Parser unlabelable | Parser labelable | Duplicate entities/terms/acronyms | Unique pool | Revision checked | No pre-cutoff revision | Revision valid in checked pool | Not checked after quota | Sampled |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| numbers | 1,486,033 | 1,056,873 | 429,160 | 0 | 429,160 | 0 | 429,160 | 70 | 1 | 69 | 413,609 | 60 |
+| numbers | 1,486,033 | 1,056,873 | 429,160 | 0 | 429,160 | 0 | 429,160 | 70 | 0 | 70 | 413,559 | 60 |
 | dates_times | 131,024 | 20 | 131,004 | 104 | 130,900 | 0 | 130,900 | 70 | 1 | 69 | 130,562 | 60 |
 | currency | 17,290 | 123 | 17,167 | 0 | 17,167 | 0 | 17,167 | 70 | 2 | 68 | 17,005 | 60 |
-| phone_id_acronym | 359,419 | 63,639 | 295,780 | 0 | 295,780 | 241,812 | 53,968 | 70 | 2 | 68 | 33,226 | 60 |
+| phone_id_acronym | 359,419 | 63,639 | 295,780 | 0 | 295,780 | 241,812 | 53,968 | 70 | 3 | 67 | 33,226 | 60 |
 | names | 222,917 | 211,030 | 11,887 | 9,347 | 2,540 | 1,069 | 1,471 | 70 | 2 | 68 | 1,401 | 60 |
 | domain_terms | 57,405 | 55,973 | 1,432 | 232 | 1,200 | 1,098 | 102 | 35 | 0 | 35 | 0 | 35 |
 
 The final set contains 335 items. The domain-term shortfall is 25: only 35
 unique eligible items in the sampled pool had a pre-cutoff Wikipedia revision.
-No Amendment 6 filter was relaxed. `data/heldout/natural.jsonl` was rebuilt
-from the pinned dump with seed `20261209`; the natural-vs-controlled overlap
-check passed with no overlaps.
+No Amendment 6 filter was relaxed. The initial overlap check found the written
+target/value `2100` in a controlled item; the builder was rerun with
+`--exclude-target 2100` and the overlap check then passed with no overlaps.
+`data/heldout/natural.jsonl` was rebuilt from the pinned dump with seed
+`20261209`.
 
 The exact count of sentences scanned was not persisted in the frozen builder
 cache and cannot be recovered from the selected 360 rows. It is therefore
@@ -129,7 +131,7 @@ remaining items are written side by side to
 `data/handchecks/natural_adjudication.jsonl`. Kappa is not computed until the
 Claude ratings file is supplied.
 
-The prior local Qwen run completed on CPU using llama.cpp `b12939`, 8 threads, a
+The contaminated historical Qwen run completed on CPU using llama.cpp `b12939`, 8 threads, a
 2048-token context, seed `20261209`, temperature `0`, and a 64-token output
 limit. It wrote all 360 rows in 2,376.234 seconds. Its output is
 `data/handchecks/natural_rater_qwen.jsonl`; the metadata header records the
@@ -149,6 +151,32 @@ timestamps.
 | **Total** | **360** |
 
 Qwen marked 318 rows usable and 42 unusable. The malformed reply was preserved
-verbatim on its `parse_error` row. These are rater outputs only; agreement and
-kappa have not been computed because the Claude ratings file is still empty.
-The counts above describe the contaminated historical output only.
+verbatim on its `parse_error` row. These are contaminated historical rater
+outputs only; agreement and kappa have not been computed. The counts above
+describe the contaminated historical output only.
+
+### Amendment 6 Qwen rerating
+
+The replacement Qwen run used the same local Q4_K_M model, llama.cpp `b12939`,
+CPU backend, 8 threads, 2048-token context, seed `20261209`, temperature `0`,
+and 64-token output limit. It completed all 335 opaque-ID packet rows. The
+metadata records the item-set fingerprint, source commit `a7404c7`, system
+version, seed, timestamps, and a resumable elapsed wall time of 2,569.262
+seconds (including pauses between resumes). Output is
+`data/handchecks/natural_rater_qwen_rebuild.jsonl`.
+
+| Qwen output category | Rows |
+|---|---:|
+| numbers | 43 |
+| dates_times | 67 |
+| currency | 60 |
+| phone_id_acronym | 6 |
+| names | 101 |
+| domain_terms | 38 |
+| not_a_target | 16 |
+| parse_error | 4 |
+| **Total** | **335** |
+
+Qwen marked 315 rows usable and 20 unusable. Four malformed replies were
+preserved verbatim in their `parse_error` rows. The Claude rating file is
+still empty, so no inter-rater agreement or kappa was computed.

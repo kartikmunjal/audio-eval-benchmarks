@@ -1,0 +1,336 @@
+{"_meta": true, "item_set_fingerprint": "f2fb0f4f72ef62b512c9a1487f1a43803a7925702b4f22fc54aefced78ef6bba", "git_commit": "a7404c7", "systems": [{"name": "Qwen/Qwen2.5-7B-Instruct-GGUF", "version": "repo:Qwen/Qwen2.5-7B-Instruct-GGUF;revision:bb5d59e06d9551d752d08b292a50eb208b07ab1f;quantization:Q4_K_M;llama.cpp:b12939;server_sha256:4ef9692fff41516d4ff02d884bc6fbd80896f188d20ac3fb92cb6349d25b024a"}], "seed": 20261209, "timestamp": "2026-12-12T23:29:51.825282+00:00", "result_file": "data/handchecks/natural_rater_qwen_rebuild.jsonl", "model_files": {"qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db", "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"}, "qwen_revision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f", "llama_cpp_tag": "b12939", "llama_archive": "llama-b12939-bin-ubuntu-x64.tar.gz", "llama_archive_sha256": "eebe8be35ecdb31d4c34ee1c80bcc3e8b197c5373874a37818e170d60679cdd6", "llama_server_binary_sha256": "4ef9692fff41516d4ff02d884bc6fbd80896f188d20ac3fb92cb6349d25b024a", "backend": "CPU", "threads": 8, "context_size": 2048, "temperature": 0.0, "max_tokens": 64, "prompt_file": "data/handchecks/natural_qwen_rater_prompt.txt", "prompt_sha256": "54a524c6c63aae4e322496f8b31537de410f557d2d48c1751ef9f9a0e50196ac", "start_timestamp": "2026-12-12T23:29:51.825457+00:00", "end_timestamp": "2026-12-13T00:12:41.087514+00:00", "total_run_seconds": 2569.262057, "llama_model_id": "/home/kartik/code/spoken-form-bench/models/qwen/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf"}
+{"item_id": "88fcba75", "category": "dates_times", "value": "1896-08-23", "usable": true, "parse_error": false}
+{"item_id": "ba6f2c2e", "category": "domain_terms", "value": "CIN", "usable": true, "parse_error": false}
+{"item_id": "0f021c7b", "category": "names", "value": "liquidity", "usable": true, "parse_error": false}
+{"item_id": "46b97d54", "category": "dates_times", "value": "2002-10-25", "usable": true, "parse_error": false}
+{"item_id": "9e4cc8f0", "category": "names", "value": "Ian Brown", "usable": true, "parse_error": false}
+{"item_id": "0c2a6c66", "category": "currency", "value": "12.5 GBP", "usable": true, "parse_error": false}
+{"item_id": "5e5a2fb6", "category": "domain_terms", "value": "US425", "usable": true, "parse_error": false}
+{"item_id": "deb01408", "category": "names", "value": "Amanda Benoit-Wark", "usable": true, "parse_error": false}
+{"item_id": "55076541", "category": "currency", "value": "74900 CNY", "usable": true, "parse_error": false}
+{"item_id": "52f90ed9", "category": "names", "value": "Adele Goldberg", "usable": true, "parse_error": false}
+{"item_id": "6de5d461", "category": "names", "value": "Laura Albert", "usable": true, "parse_error": false}
+{"item_id": "5a3c25da", "category": "dates_times", "value": "2020-10-20", "usable": true, "parse_error": false}
+{"item_id": "b05c9243", "category": "names", "value": "Johnny Kelly", "usable": true, "parse_error": false}
+{"item_id": "ccf001e8", "category": "domain_terms", "value": "BPO", "usable": true, "parse_error": false}
+{"item_id": "531a8480", "category": "names", "value": "CAC", "usable": true, "parse_error": false}
+{"item_id": "557fec09", "category": "names", "value": "Brenda Webster", "usable": true, "parse_error": false}
+{"item_id": "215b4fa1", "category": "currency", "value": "3.5 USD", "usable": true, "parse_error": false}
+{"item_id": "58e14a54", "category": "names", "value": "cirrhosis", "usable": true, "parse_error": false}
+{"item_id": "50d011f9", "category": "domain_terms", "value": "SA-10", "usable": true, "parse_error": false}
+{"item_id": "2dbebc92", "category": "numbers", "value": "30", "usable": true, "parse_error": false}
+{"item_id": "68227074", "category": "dates_times", "value": "1768-11-28", "usable": true, "parse_error": false}
+{"item_id": "cb7589f5", "category": "numbers", "value": "33", "usable": true, "parse_error": false}
+{"item_id": "c6c5f7a1", "category": "names", "value": "Van Burnham", "usable": true, "parse_error": false}
+{"item_id": "15b7c0d6", "category": "dates_times", "value": "1943-01-06", "usable": true, "parse_error": false}
+{"item_id": "20e46692", "category": "dates_times", "value": "1970-06-22", "usable": true, "parse_error": false}
+{"item_id": "d5296298", "category": "domain_terms", "value": "QRK", "usable": true, "parse_error": false}
+{"item_id": "445b3e5e", "category": "domain_terms", "value": "3", "usable": true, "parse_error": false}
+{"item_id": "b5a0366e", "category": "domain_terms", "value": "PART", "usable": true, "parse_error": false}
+{"item_id": "152b149a", "category": "names", "value": "Howard Ross", "usable": true, "parse_error": false}
+{"item_id": "9dec91d5", "category": "numbers", "value": "42", "usable": true, "parse_error": false}
+{"item_id": "4f89a629", "category": "domain_terms", "value": "US360", "usable": true, "parse_error": false}
+{"item_id": "67162601", "category": "names", "value": "Alan Taylor", "usable": true, "parse_error": false}
+{"item_id": "6053421c", "category": "numbers", "value": "3", "usable": true, "parse_error": false}
+{"item_id": "214b2c3e", "category": "currency", "value": "100000 GBP", "usable": true, "parse_error": false}
+{"item_id": "da4d7a15", "category": "names", "value": "Lymphoma", "usable": true, "parse_error": false}
+{"item_id": "c1d40bf7", "category": "names", "value": "Placebo", "usable": true, "parse_error": false}
+{"item_id": "0506fec3", "category": "names", "value": "carcinoma", "usable": true, "parse_error": false}
+{"item_id": "ac3fe203", "category": "not_a_target", "value": null, "usable": false, "parse_error": false}
+{"item_id": "8cdb8aa2", "category": "domain_terms", "value": "AF", "usable": true, "parse_error": false}
+{"item_id": "a73e0e69", "category": "numbers", "value": "75", "usable": true, "parse_error": false}
+{"item_id": "4fce23e5", "category": "currency", "value": "5 USD", "usable": true, "parse_error": false}
+{"item_id": "329bbc55", "category": "dates_times", "value": "1944-06-03", "usable": true, "parse_error": false}
+{"item_id": "44452462", "category": "currency", "value": "80 GBP", "usable": true, "parse_error": false}
+{"item_id": "e81ac7ca", "category": "names", "value": "RNLB", "usable": true, "parse_error": false}
+{"item_id": "827cc501", "category": "dates_times", "value": "2010-12-31", "usable": true, "parse_error": false}
+{"item_id": "2c1e4e09", "category": "names", "value": "Liu Yuzhong", "usable": true, "parse_error": false}
+{"item_id": "41b95662", "category": "dates_times", "value": "2012-02-28", "usable": true, "parse_error": false}
+{"item_id": "3c9bec0f", "category": "currency", "value": "10 USD", "usable": true, "parse_error": false}
+{"item_id": "6dacf162", "category": "names", "value": "William Dench", "usable": true, "parse_error": false}
+{"item_id": "24a6b92c", "category": "dates_times", "value": "1958-10-02", "usable": true, "parse_error": false}
+{"item_id": "9709214b", "category": "domain_terms", "value": "POL", "usable": true, "parse_error": false}
+{"item_id": "3e16cb5c", "category": "currency", "value": "54.899 USD", "usable": true, "parse_error": false}
+{"item_id": "4580df2b", "category": "currency", "value": "80 USD", "usable": true, "parse_error": false}
+{"item_id": "723cab96", "category": "dates_times", "value": "2021-05-28", "usable": true, "parse_error": false}
+{"item_id": "c431c8cb", "category": "dates_times", "value": "2106-06-01", "usable": true, "parse_error": false}
+{"item_id": "96b2a732", "category": "dates_times", "value": "1981-02-16", "usable": true, "parse_error": false}
+{"item_id": "be5266b7", "category": "numbers", "value": "100", "usable": true, "parse_error": false}
+{"item_id": "37cce180", "category": "names", "value": "Ken Lo", "usable": true, "parse_error": false}
+{"item_id": "c3823776", "category": "currency", "value": "1000 USD", "usable": true, "parse_error": false}
+{"item_id": "e18a02eb", "category": "dates_times", "value": "1945-05-08", "usable": true, "parse_error": false}
+{"item_id": "53dd6681", "category": "numbers", "value": "31", "usable": true, "parse_error": false}
+{"item_id": "75660d97", "category": "currency", "value": "4591 INR", "usable": true, "parse_error": false}
+{"item_id": "5d0f5e5c", "category": "names", "value": "CUERE", "usable": true, "parse_error": false}
+{"item_id": "ef9d13bc", "category": "domain_terms", "value": "SPPC", "usable": true, "parse_error": false}
+{"item_id": "e85c34fe", "category": "names", "value": "Baxter Holt", "usable": true, "parse_error": false}
+{"item_id": "a8aa2f2f", "category": "currency", "value": "90 USD", "usable": true, "parse_error": false}
+{"item_id": "b2b49bae", "category": "currency", "value": "140 USD", "usable": true, "parse_error": false}
+{"item_id": "9ed9cc45", "category": "dates_times", "value": "2011-08-21", "usable": true, "parse_error": false}
+{"item_id": "474a67b9", "category": "currency", "value": "12.5 USD", "usable": true, "parse_error": false}
+{"item_id": "e7a459e6", "category": "dates_times", "value": "1867-09-18", "usable": true, "parse_error": false}
+{"item_id": "d2f52bac", "category": "names", "value": "Mark Riley", "usable": true, "parse_error": false}
+{"item_id": "761fb5f0", "category": "names", "value": "Omer Fast", "usable": true, "parse_error": false}
+{"item_id": "54df2fe0", "category": "currency", "value": "450 USD", "usable": true, "parse_error": false}
+{"item_id": "0e20cefa", "category": "names", "value": "neurology", "usable": true, "parse_error": false}
+{"item_id": "bcefbf5b", "category": "domain_terms", "value": "19", "usable": true, "parse_error": false}
+{"item_id": "afc47cb1", "category": "domain_terms", "value": "MD 16 V 538 TB", "usable": true, "parse_error": false}
+{"item_id": "b831b0d8", "category": "domain_terms", "value": "ALL", "usable": true, "parse_error": false}
+{"item_id": "da52b02f", "category": "domain_terms", "value": "420", "usable": true, "parse_error": false}
+{"item_id": "825390e7", "category": "numbers", "value": "24", "usable": true, "parse_error": false}
+{"item_id": "8f2c800e", "category": "numbers", "value": "6", "usable": true, "parse_error": false}
+{"item_id": "fd366481", "category": "dates_times", "value": "2015-05-04", "usable": true, "parse_error": false}
+{"item_id": "ccb9426b", "category": "currency", "value": "1000 USD", "usable": true, "parse_error": false}
+{"item_id": "154fc542", "category": "numbers", "value": "60", "usable": true, "parse_error": false}
+{"item_id": "03209c3d", "category": "dates_times", "value": "2011-03-26", "usable": true, "parse_error": false}
+{"item_id": "29411043", "category": "dates_times", "value": "1844-10-07", "usable": true, "parse_error": false}
+{"item_id": "7aed7044", "category": "names", "value": "Gwen Buck", "usable": true, "parse_error": false}
+{"item_id": "b2df7f5c", "category": "dates_times", "value": "1997-01-14", "usable": true, "parse_error": false}
+{"item_id": "f77e7393", "category": "currency", "value": "1.3 USD", "usable": true, "parse_error": false}
+{"item_id": "09cafd22", "category": "phone_id_acronym", "value": "CBLI1110", "usable": true, "parse_error": false}
+{"item_id": "1f8b809f", "category": "names", "value": "Antônio Carlos", "usable": true, "parse_error": false}
+{"item_id": "4c33c518", "category": "names", "value": "nephrology", "usable": true, "parse_error": false}
+{"item_id": "80b6799c", "category": "currency", "value": "50 USD", "usable": true, "parse_error": false}
+{"item_id": "73663f93", "category": "currency", "value": "100 USD", "usable": true, "parse_error": false}
+{"item_id": "fb190298", "category": "names", "value": "US275", "usable": true, "parse_error": false}
+{"item_id": "63209c90", "category": "names", "value": "MSS", "usable": true, "parse_error": false}
+{"item_id": "d59ef04e", "category": "names", "value": "Keith O'Neill", "usable": true, "parse_error": false}
+{"item_id": "b2aa5bcd", "category": "dates_times", "value": "1918-11-07", "usable": true, "parse_error": false}
+{"item_id": "d31a9c37", "category": "names", "value": "José María Arroyo", "usable": true, "parse_error": false}
+{"item_id": "0362a313", "category": "not_a_target", "value": null, "usable": false, "parse_error": false}
+{"item_id": "42ba9989", "category": "dates_times", "value": "2019-07-29", "usable": true, "parse_error": false}
+{"item_id": "9ba6bce9", "category": "not_a_target", "value": null, "usable": false, "parse_error": false}
+{"item_id": "8c13efcc", "category": "currency", "value": "360000 USD", "usable": true, "parse_error": false}
+{"item_id": "44c5054a", "category": "dates_times", "value": "1968-04-06", "usable": true, "parse_error": false}
+{"item_id": "3e71df00", "category": "dates_times", "value": "1970-07-17", "usable": true, "parse_error": false}
+{"item_id": "063da144", "category": "names", "value": "NIWRC", "usable": true, "parse_error": false}
+{"item_id": "3897011f", "category": "domain_terms", "value": "GJ", "usable": true, "parse_error": false}
+{"item_id": "2adbafed", "category": "names", "value": "misdemeanor", "usable": true, "parse_error": false}
+{"item_id": "562184e0", "category": "currency", "value": "128.5 USD", "usable": true, "parse_error": false}
+{"item_id": "3bff86eb", "category": "names", "value": "GZIP", "usable": true, "parse_error": false}
+{"item_id": "ffc7717b", "category": "dates_times", "value": "2019-07-08", "usable": true, "parse_error": false}
+{"item_id": "76df49aa", "category": "numbers", "value": "20", "usable": true, "parse_error": false}
+{"item_id": "f7b03355", "category": "dates_times", "value": "1908-04-07", "usable": true, "parse_error": false}
+{"item_id": "42fdd2d5", "category": "phone_id_acronym", "value": "670", "usable": true, "parse_error": false}
+{"item_id": "ee8613fb", "category": "dates_times", "value": "2011-09-25", "usable": true, "parse_error": false}
+{"item_id": "4ddfcaf0", "category": "numbers", "value": "120", "usable": true, "parse_error": false}
+{"item_id": "9bd76eca", "category": "currency", "value": "40 USD", "usable": true, "parse_error": false}
+{"item_id": "6b9c59b5", "category": "dates_times", "value": "1707-09-22", "usable": true, "parse_error": false}
+{"item_id": "3b5e672e", "category": "dates_times", "value": "201415", "usable": true, "parse_error": false}
+{"item_id": "7e46c9b6", "category": "names", "value": "Mandy Lieu", "usable": true, "parse_error": false}
+{"item_id": "d633ad5d", "category": "names", "value": "Shawn David Nelson", "usable": true, "parse_error": false}
+{"item_id": "5dd32c5f", "category": "numbers", "value": "28", "usable": true, "parse_error": false}
+{"item_id": "446deda2", "category": "currency", "value": "100 USD", "usable": true, "parse_error": false}
+{"item_id": "c4a14d57", "category": "not_a_target", "value": null, "usable": false, "parse_error": false}
+{"item_id": "6f7e9570", "category": "domain_terms", "value": "RCHA", "usable": true, "parse_error": false}
+{"item_id": "8260a6f8", "category": "currency", "value": "100 USD", "usable": true, "parse_error": false}
+{"item_id": "35ad5e23", "category": "names", "value": "John Dickenson", "usable": true, "parse_error": false}
+{"item_id": "a8577f30", "category": "names", "value": "Sandra Simonds", "usable": true, "parse_error": false}
+{"item_id": "a2957273", "category": "not_a_target", "value": null, "usable": false, "parse_error": false}
+{"item_id": "e84ac70a", "category": "names", "value": "anemia", "usable": true, "parse_error": false}
+{"item_id": "ffe79873", "category": "currency", "value": "400000 USD", "usable": true, "parse_error": false}
+{"item_id": "9c408b68", "category": "names", "value": "Peter Marsh", "usable": true, "parse_error": false}
+{"item_id": "675abddf", "category": "dates_times", "value": "2010-08-16", "usable": true, "parse_error": false}
+{"item_id": "a91e9316", "category": "dates_times", "value": "1991-08-26", "usable": true, "parse_error": false}
+{"item_id": "196fe948", "category": "numbers", "value": "5", "usable": true, "parse_error": false}
+{"item_id": "1ddad520", "category": "dates_times", "value": "1991-08-23", "usable": true, "parse_error": false}
+{"item_id": "977a5fbd", "category": "names", "value": "antibiotic", "usable": true, "parse_error": false}
+{"item_id": "6ef54fac", "category": "dates_times", "value": "1996", "usable": true, "parse_error": false}
+{"item_id": "d4a2638c", "category": "currency", "value": "300 AUD", "usable": true, "parse_error": false}
+{"item_id": "c7813320", "category": "numbers", "value": "16", "usable": true, "parse_error": false}
+{"item_id": "cdd1796e", "category": "currency", "value": "31 USD", "usable": true, "parse_error": false}
+{"item_id": "8a9bc33e", "category": "numbers", "value": "50", "usable": true, "parse_error": false}
+{"item_id": "f00ae2da", "category": "dates_times", "value": "1964-10-17", "usable": true, "parse_error": false}
+{"item_id": "a37e3254", "category": "numbers", "value": "66", "usable": true, "parse_error": false}
+{"item_id": "e8617331", "category": "names", "value": "JBZ", "usable": true, "parse_error": false}
+{"item_id": "18470d69", "category": "numbers", "value": "3", "usable": true, "parse_error": false}
+{"item_id": "c50e365a", "category": "dates_times", "value": "1942-02-12", "usable": true, "parse_error": false}
+{"item_id": "faf76196", "category": "names", "value": "Jurisprudence", "usable": true, "parse_error": false}
+{"item_id": "6541e0a7", "category": "names", "value": "杜聰", "usable": true, "parse_error": false}
+{"item_id": "7cb48d35", "category": "numbers", "value": "63", "usable": true, "parse_error": false}
+{"item_id": "3e982efe", "category": "domain_terms", "value": "HP", "usable": true, "parse_error": false}
+{"item_id": "b6955559", "category": "currency", "value": "1.2 USD", "usable": true, "parse_error": false}
+{"item_id": "a017e051", "category": "names", "value": "myocardial infarction", "usable": true, "parse_error": false}
+{"item_id": "d2249326", "category": "names", "value": "Abner Jones", "usable": true, "parse_error": false}
+{"item_id": "60b49629", "category": "names", "value": "Ken Osborne", "usable": true, "parse_error": false}
+{"item_id": "a087b3e7", "category": "dates_times", "value": "2", "usable": true, "parse_error": false}
+{"item_id": "d9746f74", "category": "currency", "value": "60000 USD", "usable": true, "parse_error": false}
+{"item_id": "018c4eb3", "category": "dates_times", "value": "1996-11-08", "usable": true, "parse_error": false}
+{"item_id": "d7c8e72e", "category": "dates_times", "value": "1678-01-27", "usable": true, "parse_error": false}
+{"item_id": "1a5af0c4", "category": "names", "value": "Steve Sexton", "usable": true, "parse_error": false}
+{"item_id": "7bb80b47", "category": "names", "value": "Will Harris", "usable": true, "parse_error": false}
+{"item_id": "4f9f8f4b", "category": "numbers", "value": "6", "usable": true, "parse_error": false}
+{"item_id": "3edc1c32", "category": "names", "value": "Adam Lopez", "usable": true, "parse_error": false}
+{"item_id": "f21d6adb", "category": "numbers", "value": "55", "usable": true, "parse_error": false}
+{"item_id": "a2fc3abe", "category": "domain_terms", "value": "subpoena", "usable": true, "parse_error": false}
+{"item_id": "ed9ce06c", "category": "domain_terms", "value": "PFF", "usable": true, "parse_error": false}
+{"item_id": "e6279ef0", "category": "numbers", "value": "20", "usable": true, "parse_error": false}
+{"item_id": "c96f3dba", "category": "numbers", "value": "15", "usable": true, "parse_error": false}
+{"item_id": "d3a7e569", "category": "names", "value": "Barbara Dalton", "usable": true, "parse_error": false}
+{"item_id": "eb606204", "category": "dates_times", "value": "1937-03-13", "usable": true, "parse_error": false}
+{"item_id": "1920c43a", "category": "not_a_target", "value": null, "usable": false, "parse_error": false}
+{"item_id": "a77bc196", "category": "names", "value": "epilepsy", "usable": true, "parse_error": false}
+{"item_id": "8c8c662b", "category": "currency", "value": "500 JPY", "usable": true, "parse_error": false}
+{"item_id": "526ffcfc", "category": "names", "value": "Glen Baxter", "usable": true, "parse_error": false}
+{"item_id": "db71a05d", "category": "names", "value": "pseudomembranous bronchitis", "usable": true, "parse_error": false}
+{"item_id": "1741e162", "category": "numbers", "value": "18", "usable": true, "parse_error": false}
+{"item_id": "fbf1b77e", "category": "names", "value": "Oncology", "usable": true, "parse_error": false}
+{"item_id": "9a9688fc", "category": "domain_terms", "value": "GR-1089-CORE", "usable": true, "parse_error": false}
+{"item_id": "86392348", "category": "not_a_target", "value": null, "usable": false, "parse_error": false}
+{"item_id": "d6f1a3f3", "category": "dates_times", "value": "1993-06-30", "usable": true, "parse_error": false}
+{"item_id": "6eeef1ea", "category": "not_a_target", "value": null, "usable": false, "parse_error": false}
+{"item_id": "a788c143", "category": "dates_times", "value": "1902-05-09", "usable": true, "parse_error": false}
+{"item_id": "35da98b6", "category": "dates_times", "value": "1908-04-13", "usable": true, "parse_error": false}
+{"item_id": "f07a0de5", "category": "domain_terms", "value": "BI", "usable": true, "parse_error": false}
+{"item_id": "99540b2b", "category": "phone_id_acronym", "value": "PDND", "usable": true, "parse_error": false}
+{"item_id": "3607cd19", "category": "currency", "value": "4840520 GBP", "usable": true, "parse_error": false}
+{"item_id": "da01f0aa", "category": "names", "value": "Elizabeth Bradley", "usable": true, "parse_error": false}
+{"item_id": "2fc34149", "category": "domain_terms", "value": "NCR-315", "usable": true, "parse_error": false}
+{"item_id": "7c5f5dc8", "category": "currency", "value": "155 USD", "usable": true, "parse_error": false}
+{"item_id": "217f76ff", "category": "numbers", "value": "32000", "usable": true, "parse_error": false}
+{"item_id": "11fe78bc", "category": "not_a_target", "value": null, "usable": false, "parse_error": false}
+{"item_id": "f2dd5457", "category": "names", "value": "YSRCP", "usable": true, "parse_error": false}
+{"item_id": "6a50209b", "category": "domain_terms", "value": "WSX", "usable": true, "parse_error": false}
+{"item_id": "5e4744c1", "category": "domain_terms", "value": "cardiology", "usable": true, "parse_error": false}
+{"item_id": "93d6e6e8", "category": "numbers", "value": "14", "usable": true, "parse_error": false}
+{"item_id": "1a2fd178", "category": "dates_times", "value": "1932-05-06", "usable": true, "parse_error": false}
+{"item_id": "bf1c5dd3", "category": "parse_error", "value": null, "usable": false, "parse_error": true, "raw_reply": "```json\n{\n  \"category\": \"dates_times\",\n  \"value\": \"02:26\",\n  \"usable\": true\n}\n```"}
+{"item_id": "85e62290", "category": "names", "value": "Monica Vaughan", "usable": true, "parse_error": false}
+{"item_id": "5da46938", "category": "names", "value": "SEEA", "usable": true, "parse_error": false}
+{"item_id": "fc29b91c", "category": "names", "value": "Xu Wen", "usable": true, "parse_error": false}
+{"item_id": "590f7615", "category": "dates_times", "value": "13:30", "usable": true, "parse_error": false}
+{"item_id": "5b8a456c", "category": "phone_id_acronym", "value": "ISOI", "usable": true, "parse_error": false}
+{"item_id": "b0fd672e", "category": "parse_error", "value": null, "usable": false, "parse_error": true, "raw_reply": "```json\n{\n  \"category\": \"currency\",\n  \"value\": \"100 USD\",\n  \"usable\": true\n}\n```"}
+{"item_id": "52132bbe", "category": "parse_error", "value": null, "usable": false, "parse_error": true, "raw_reply": "```json\n{\n  \"category\": \"currency\",\n  \"value\": \"30000 USD\",\n  \"usable\": true\n}\n```"}
+{"item_id": "22f83465", "category": "dates_times", "value": "2017-01-01", "usable": true, "parse_error": false}
+{"item_id": "a5da51a0", "category": "names", "value": "Billy Bates", "usable": true, "parse_error": false}
+{"item_id": "ddb273ed", "category": "names", "value": "Daniel Hayward", "usable": true, "parse_error": false}
+{"item_id": "8a65c93b", "category": "domain_terms", "value": "CLADEA", "usable": true, "parse_error": false}
+{"item_id": "f0845ffb", "category": "dates_times", "value": "1998-10-01", "usable": true, "parse_error": false}
+{"item_id": "a83e59ae", "category": "domain_terms", "value": "FM1880", "usable": true, "parse_error": false}
+{"item_id": "3fa8fc38", "category": "dates_times", "value": "2023-01-13", "usable": true, "parse_error": false}
+{"item_id": "7639ce47", "category": "names", "value": "Caroline Knox", "usable": true, "parse_error": false}
+{"item_id": "0a53b3ab", "category": "names", "value": "Mary O'Donoghue", "usable": true, "parse_error": false}
+{"item_id": "d47985d6", "category": "currency", "value": "130000 USD", "usable": true, "parse_error": false}
+{"item_id": "d3d7a433", "category": "names", "value": "IDRS", "usable": true, "parse_error": false}
+{"item_id": "ca60a9da", "category": "dates_times", "value": "1974-04-19", "usable": true, "parse_error": false}
+{"item_id": "9afc32d0", "category": "domain_terms", "value": "AEK", "usable": true, "parse_error": false}
+{"item_id": "c653865d", "category": "names", "value": "Robert Adams", "usable": true, "parse_error": false}
+{"item_id": "f2fcc43b", "category": "names", "value": "Ralph Voss", "usable": true, "parse_error": false}
+{"item_id": "ec5caf99", "category": "numbers", "value": "14.5", "usable": true, "parse_error": false}
+{"item_id": "4a2321de", "category": "names", "value": "PR", "usable": true, "parse_error": false}
+{"item_id": "16a247b5", "category": "domain_terms", "value": "PJAS", "usable": true, "parse_error": false}
+{"item_id": "3e25266e", "category": "currency", "value": "40.622 USD", "usable": true, "parse_error": false}
+{"item_id": "a5806089", "category": "numbers", "value": "70", "usable": true, "parse_error": false}
+{"item_id": "d51ae890", "category": "domain_terms", "value": "UFC 259", "usable": true, "parse_error": false}
+{"item_id": "9c54b225", "category": "dates_times", "value": "2015-11-28", "usable": true, "parse_error": false}
+{"item_id": "00dd50e6", "category": "domain_terms", "value": "TINS", "usable": true, "parse_error": false}
+{"item_id": "283828da", "category": "names", "value": "KIF", "usable": true, "parse_error": false}
+{"item_id": "57c6e9c6", "category": "dates_times", "value": "21", "usable": true, "parse_error": false}
+{"item_id": "7e1585bb", "category": "numbers", "value": "1", "usable": true, "parse_error": false}
+{"item_id": "94090bba", "category": "domain_terms", "value": "FAMAS", "usable": true, "parse_error": false}
+{"item_id": "f9efa36f", "category": "numbers", "value": "1", "usable": true, "parse_error": false}
+{"item_id": "3d2f5697", "category": "dates_times", "value": "2007-01-05", "usable": true, "parse_error": false}
+{"item_id": "add6f749", "category": "currency", "value": "20 USD", "usable": true, "parse_error": false}
+{"item_id": "ba18d1f6", "category": "names", "value": "malignant melanoma", "usable": true, "parse_error": false}
+{"item_id": "fff0dc32", "category": "currency", "value": "5 GBP", "usable": true, "parse_error": false}
+{"item_id": "aa502ad1", "category": "numbers", "value": "10", "usable": true, "parse_error": false}
+{"item_id": "8de681d1", "category": "not_a_target", "value": null, "usable": false, "parse_error": false}
+{"item_id": "4eb74013", "category": "names", "value": "hypertension", "usable": true, "parse_error": false}
+{"item_id": "4da3014a", "category": "names", "value": "BOA", "usable": true, "parse_error": false}
+{"item_id": "84caaa5c", "category": "currency", "value": "20 USD", "usable": true, "parse_error": false}
+{"item_id": "16c9c7ce", "category": "currency", "value": "110 USD", "usable": true, "parse_error": false}
+{"item_id": "075b1da7", "category": "dates_times", "value": "684", "usable": true, "parse_error": false}
+{"item_id": "14a99420", "category": "dates_times", "value": "2011-11-17", "usable": true, "parse_error": false}
+{"item_id": "d2c6bd1e", "category": "currency", "value": "53.2 USD", "usable": true, "parse_error": false}
+{"item_id": "b80e6f8f", "category": "currency", "value": "50 USD", "usable": true, "parse_error": false}
+{"item_id": "196aff7c", "category": "names", "value": "injunction", "usable": true, "parse_error": false}
+{"item_id": "bfe31930", "category": "currency", "value": "12.5 USD", "usable": true, "parse_error": false}
+{"item_id": "630845a8", "category": "currency", "value": "2 USD", "usable": true, "parse_error": false}
+{"item_id": "9476dd56", "category": "currency", "value": "200000 USD", "usable": true, "parse_error": false}
+{"item_id": "edaca1cf", "category": "names", "value": "José Poll", "usable": true, "parse_error": false}
+{"item_id": "d2d9499a", "category": "dates_times", "value": "2015-04-07", "usable": true, "parse_error": false}
+{"item_id": "eb00441b", "category": "dates_times", "value": "2017-10-27", "usable": true, "parse_error": false}
+{"item_id": "e2db9437", "category": "numbers", "value": "8", "usable": true, "parse_error": false}
+{"item_id": "45261837", "category": "numbers", "value": "35", "usable": true, "parse_error": false}
+{"item_id": "4b75497a", "category": "numbers", "value": "44", "usable": true, "parse_error": false}
+{"item_id": "4841cdf1", "category": "names", "value": "Russell Peck", "usable": true, "parse_error": false}
+{"item_id": "9a6fda87", "category": "names", "value": "Neil Carson", "usable": true, "parse_error": false}
+{"item_id": "811aeeb6", "category": "names", "value": "Wang Tao", "usable": true, "parse_error": false}
+{"item_id": "82877391", "category": "currency", "value": "63 USD", "usable": true, "parse_error": false}
+{"item_id": "89ce5c52", "category": "names", "value": "REAHYA", "usable": true, "parse_error": false}
+{"item_id": "aaee413f", "category": "names", "value": "Thomas Potter", "usable": true, "parse_error": false}
+{"item_id": "f69ba521", "category": "names", "value": "Ciarán Farrell", "usable": true, "parse_error": false}
+{"item_id": "9cd9a70a", "category": "currency", "value": "250000 USD", "usable": true, "parse_error": false}
+{"item_id": "38bcbfa4", "category": "currency", "value": "20 GBP", "usable": true, "parse_error": false}
+{"item_id": "ddc2e24b", "category": "names", "value": "Chris Hooper", "usable": true, "parse_error": false}
+{"item_id": "db1b3029", "category": "numbers", "value": "0.5", "usable": true, "parse_error": false}
+{"item_id": "10ee7cdc", "category": "dates_times", "value": "246 BCE", "usable": true, "parse_error": false}
+{"item_id": "43f7e471", "category": "phone_id_acronym", "value": "WWJD", "usable": true, "parse_error": false}
+{"item_id": "eac0b34e", "category": "numbers", "value": "1", "usable": true, "parse_error": false}
+{"item_id": "4a74f3c3", "category": "names", "value": "Frankie Terry", "usable": true, "parse_error": false}
+{"item_id": "605dccf6", "category": "numbers", "value": "100", "usable": true, "parse_error": false}
+{"item_id": "c4c2798f", "category": "dates_times", "value": "1885-09-12", "usable": true, "parse_error": false}
+{"item_id": "7dba03f3", "category": "currency", "value": "52 USD", "usable": true, "parse_error": false}
+{"item_id": "7fda85da", "category": "phone_id_acronym", "value": "R24", "usable": true, "parse_error": false}
+{"item_id": "7ae4f710", "category": "not_a_target", "value": null, "usable": false, "parse_error": false}
+{"item_id": "7dc9b949", "category": "parse_error", "value": null, "usable": false, "parse_error": true, "raw_reply": "```json\n{\n  \"category\": \"numbers\",\n  \"value\": \"14\",\n  \"usable\": true\n}\n```"}
+{"item_id": "a8c9db07", "category": "currency", "value": "20 USD", "usable": true, "parse_error": false}
+{"item_id": "ca101ee2", "category": "names", "value": "Prognosis", "usable": true, "parse_error": false}
+{"item_id": "5ebad03d", "category": "names", "value": "Colin Matthews", "usable": true, "parse_error": false}
+{"item_id": "8a7fe927", "category": "names", "value": "Cheng Feng", "usable": true, "parse_error": false}
+{"item_id": "3576f366", "category": "currency", "value": "630000 GBP", "usable": true, "parse_error": false}
+{"item_id": "d977020f", "category": "domain_terms", "value": "CCAF", "usable": true, "parse_error": false}
+{"item_id": "b04c5d4b", "category": "numbers", "value": "1.04", "usable": true, "parse_error": false}
+{"item_id": "b87954ed", "category": "numbers", "value": "10", "usable": true, "parse_error": false}
+{"item_id": "d705f7d8", "category": "names", "value": "Osteoporosis", "usable": true, "parse_error": false}
+{"item_id": "0528db8c", "category": "names", "value": "barrister", "usable": true, "parse_error": false}
+{"item_id": "3b1b7870", "category": "names", "value": "Archibald Sanderson", "usable": true, "parse_error": false}
+{"item_id": "a8f28312", "category": "numbers", "value": "12", "usable": true, "parse_error": false}
+{"item_id": "bbed62d9", "category": "currency", "value": "100 USD", "usable": true, "parse_error": false}
+{"item_id": "77e8fa9d", "category": "not_a_target", "value": null, "usable": false, "parse_error": false}
+{"item_id": "3f6ae414", "category": "names", "value": "PKI", "usable": true, "parse_error": false}
+{"item_id": "c157b014", "category": "names", "value": "Charles Joachim Colbert", "usable": true, "parse_error": false}
+{"item_id": "5a0ba01b", "category": "dates_times", "value": "2021-09-03", "usable": true, "parse_error": false}
+{"item_id": "b09da2ee", "category": "currency", "value": "200 USD", "usable": true, "parse_error": false}
+{"item_id": "8424d7ef", "category": "names", "value": "metastasis", "usable": true, "parse_error": false}
+{"item_id": "4295da58", "category": "dates_times", "value": "1994-10-03", "usable": true, "parse_error": false}
+{"item_id": "95548273", "category": "not_a_target", "value": null, "usable": false, "parse_error": false}
+{"item_id": "ea8ea4c5", "category": "dates_times", "value": "2006-01-27", "usable": true, "parse_error": false}
+{"item_id": "40aa69b7", "category": "names", "value": "CX-691", "usable": true, "parse_error": false}
+{"item_id": "1a527e66", "category": "dates_times", "value": "2012-11-27", "usable": true, "parse_error": false}
+{"item_id": "48dd59b7", "category": "numbers", "value": "6", "usable": true, "parse_error": false}
+{"item_id": "fcb839ce", "category": "dates_times", "value": "1953-11-03", "usable": true, "parse_error": false}
+{"item_id": "aed728d5", "category": "currency", "value": "19 GBP", "usable": true, "parse_error": false}
+{"item_id": "7ceb8d96", "category": "currency", "value": "40 USD", "usable": true, "parse_error": false}
+{"item_id": "08f0d0c8", "category": "not_a_target", "value": null, "usable": false, "parse_error": false}
+{"item_id": "dcda1d49", "category": "names", "value": "Dennis Cornwall", "usable": true, "parse_error": false}
+{"item_id": "bd0a6d6d", "category": "names", "value": "Angela Means", "usable": true, "parse_error": false}
+{"item_id": "ef6158ee", "category": "domain_terms", "value": "LUISS", "usable": true, "parse_error": false}
+{"item_id": "e216679e", "category": "currency", "value": "870 USD", "usable": true, "parse_error": false}
+{"item_id": "360829f9", "category": "domain_terms", "value": "UAM", "usable": true, "parse_error": false}
+{"item_id": "0998bb71", "category": "dates_times", "value": "1976-06-17", "usable": true, "parse_error": false}
+{"item_id": "85963a9e", "category": "dates_times", "value": "08:00", "usable": true, "parse_error": false}
+{"item_id": "51436963", "category": "currency", "value": "5000 GBP", "usable": true, "parse_error": false}
+{"item_id": "26ab9b1c", "category": "names", "value": "Bill Cheng", "usable": true, "parse_error": false}
+{"item_id": "d1975eff", "category": "dates_times", "value": "1800-1899", "usable": true, "parse_error": false}
+{"item_id": "4961777d", "category": "domain_terms", "value": "FFD-3001", "usable": true, "parse_error": false}
+{"item_id": "f5f6e0d9", "category": "names", "value": "Mitchell Campbell King", "usable": true, "parse_error": false}
+{"item_id": "cf74999f", "category": "domain_terms", "value": "ATU", "usable": true, "parse_error": false}
+{"item_id": "a5f9816c", "category": "numbers", "value": "0.3", "usable": true, "parse_error": false}
+{"item_id": "bdbaa6cb", "category": "numbers", "value": "545", "usable": true, "parse_error": false}
+{"item_id": "241fc75a", "category": "not_a_target", "value": null, "usable": true, "parse_error": false}
+{"item_id": "6c7c0e19", "category": "dates_times", "value": "1992-10-03", "usable": true, "parse_error": false}
+{"item_id": "39d6c608", "category": "currency", "value": "200 USD", "usable": true, "parse_error": false}
+{"item_id": "284a6869", "category": "domain_terms", "value": "87th", "usable": true, "parse_error": false}
+{"item_id": "e7d659ba", "category": "names", "value": "Analgesic", "usable": true, "parse_error": false}
+{"item_id": "5cc98b75", "category": "dates_times", "value": "1949-01-01", "usable": true, "parse_error": false}
+{"item_id": "37f385f4", "category": "names", "value": "INNES", "usable": true, "parse_error": false}
+{"item_id": "c0103760", "category": "names", "value": "Lam Qua", "usable": true, "parse_error": false}
+{"item_id": "33fcf1e5", "category": "names", "value": "Arthur Hardy", "usable": true, "parse_error": false}
+{"item_id": "763b4c5c", "category": "not_a_target", "value": null, "usable": false, "parse_error": false}
+{"item_id": "629c33b8", "category": "currency", "value": "500 USD", "usable": true, "parse_error": false}
+{"item_id": "cdb14bd0", "category": "names", "value": "Lydia Canaan", "usable": true, "parse_error": false}
+{"item_id": "5ec3e3f9", "category": "currency", "value": "21 USD", "usable": true, "parse_error": false}
+{"item_id": "df92a73c", "category": "currency", "value": "3 USD", "usable": true, "parse_error": false}
+{"item_id": "2d74f8f6", "category": "currency", "value": "12.5 USD", "usable": false, "parse_error": false}
