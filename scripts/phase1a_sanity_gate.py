@@ -24,13 +24,14 @@ if str(ROOT / "src") not in sys.path:
 from sfbench.systems.local import PiperTTS, WhisperSmallRecognizer
 from sfbench.systems.phase1a import Qwen3TTSTTS
 from sfbench.git_guard import ensure_clean_git_tree
+from sfbench.phase1 import PRIMARY_SEED, babble_limit_seconds, decode_cap, piper_binary, runtime_line, tokens
 
-SEED = 20261213
+SEED = PRIMARY_SEED
 SENTENCE_PATH = ROOT / "data" / "sanity" / "harvard_lists_1_2.txt"
-OUTPUT_PATH = ROOT / "results" / "phase1" / "sanity_gate.txt"
-AUDIO_DIR = ROOT / "cache" / "phase1a-sanity"
+OUTPUT_PATH = ROOT / "results" / "phase1" / "sanity_gate_gpu.txt"
+AUDIO_DIR = ROOT / "cache" / "phase1a-sanity-gpu"
 TTS_FACTORIES = (
-    ("Piper en_US-lessac-medium", lambda: PiperTTS(binary=ROOT / ".venv" / "bin" / "piper")),
+    ("Piper en_US-lessac-medium", lambda: PiperTTS(binary=piper_binary(ROOT))),
     ("Qwen3-TTS-12Hz-0.6B-Base", Qwen3TTSTTS),
 )
 
@@ -52,10 +53,6 @@ def sentences() -> list[tuple[str, str]]:
     return result
 
 
-def tokens(text: str) -> list[str]:
-    return re.findall(r"[a-z0-9]+(?:'[a-z0-9]+)?", text.casefold())
-
-
 def word_errors(reference: list[str], hypothesis: list[str]) -> int:
     previous = list(range(len(hypothesis) + 1))
     for i, ref_word in enumerate(reference, start=1):
@@ -68,19 +65,6 @@ def word_errors(reference: list[str], hypothesis: list[str]) -> int:
             ))
         previous = current
     return previous[-1]
-
-
-def set_seed() -> None:
-    random.seed(SEED)
-    try:
-        import numpy as np
-        import torch
-    except ImportError:
-        return
-    np.random.seed(SEED)
-    torch.manual_seed(SEED)
-    if torch.cuda.is_available():
-        torch.cuda.manual_seed_all(SEED)
 
 
 def package(name: str) -> str:
@@ -116,7 +100,6 @@ def run() -> int:
 
     systems: list[dict[str, object]] = []
     for system_name, factory in TTS_FACTORIES:
-        set_seed()
         instance = factory()
         load_seconds = 0.0
         if hasattr(instance, "load"):
@@ -143,7 +126,7 @@ def run() -> int:
                 error = f"{type(exc).__name__}: {exc}"
                 audio_path.unlink(missing_ok=True)
             synth_seconds = time.perf_counter() - synth_start
-            limit = max(3.0, 3 * len(sentence) / 15)
+            limit = babble_limit_seconds(sentence)
             babble = duration is not None and duration > limit
             tts_rows.append({
                 "item_id": item_id, "reference": sentence,
@@ -180,7 +163,7 @@ def run() -> int:
                 transcript = "[not decoded: babble limit exceeded]"
             else:
                 audio_path = ROOT / str(row["audio"])
-                max_new_tokens = 3 * len(reference_words) + 10
+                max_new_tokens = decode_cap(reference)
                 asr_start = time.perf_counter()
                 transcript = recognizer.transcribe(audio_path, max_new_tokens=max_new_tokens)
                 asr_seconds = time.perf_counter() - asr_start
@@ -209,10 +192,10 @@ def run() -> int:
         report.append(f"  {system['name']}: {system['version']}; load={system['load_seconds']:.3f}s")
     report.extend([
         f"  Frozen recognizer: {recognizer.name}: {recognizer_version}",
-        f"Runtime: device={device}; torch={torch_version}; cuda={cuda_version}; transformers={package('transformers')}; piper-tts={package('piper-tts')}; qwen-tts={package('qwen-tts')}",
-        f"Seed: {SEED} (Python, NumPy, Torch reset once before each TTS system)",
+        f"Runtime: {runtime_line()}",
+        f"Seed: {SEED} (Python, NumPy, Torch CPU and CUDA reset immediately before each Qwen3-TTS item; Piper has no seed option and is not reproducible run to run)",
         f"Timestamp: {datetime.now(timezone.utc).isoformat()}",
-        "Command: .venv/bin/python scripts/phase1a_sanity_gate.py",
+        f"Command: {Path(sys.executable).relative_to(ROOT).as_posix()} scripts/phase1a_sanity_gate.py",
         "Source: IEEE Recommended Practice for Speech Quality Measurements (1969), Appendix C, Harvard sentences lists 1 and 2; transcription at https://www.cs.columbia.edu/~hgs/audio/harvard.html",
         "Gate: pooled WER <= 10%; no clip duration may exceed max(3 s, 3 * characters / 15). Over-limit audio is not decoded and counts as all reference words deleted.",
         "Whisper decode cap: 3 * normalized reference word count + 10 tokens per sentence.",

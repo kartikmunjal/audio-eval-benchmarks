@@ -10,7 +10,8 @@ import tempfile
 import types
 from typing import Any
 
-from .local import WHISPER_REVISION
+from .local import WHISPER_REVISION, track_generate
+from ..phase1 import PRIMARY_SEED
 from .manifest import PROJECT_ROOT, listed_model_files, verify_model_files
 
 WHISPER_DIR = PROJECT_ROOT / "models" / "whisper-small"
@@ -33,6 +34,30 @@ def _device() -> str:
     import torch
 
     return "cuda" if torch.cuda.is_available() else "cpu"
+
+
+def seed_everything(seed: int) -> None:
+    """Reset Python, NumPy and Torch (CPU and every CUDA device) seeds."""
+    import random
+
+    import numpy as np
+    import torch
+
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+
+
+def enable_deterministic() -> None:
+    """Request deterministic torch kernels. Set SFBENCH_DETERMINISTIC=1 before the process starts."""
+    import torch
+
+    os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+    torch.use_deterministic_algorithms(True, warn_only=True)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
 
 
 def _all_files(directory: Path) -> list[Path]:
@@ -77,6 +102,8 @@ class B100WhisperRecognizer:
         verify_model_files(listed_model_files(WHISPER_DIR))
         verify_model_files([ADAPTER_ROOT / "MANIFEST.json", *_all_files(self.adapter_dir)])
         self._pipeline: Any | None = None
+        self._gen_state: dict = {}
+        self.last_decode: dict = {}
         self.version = (
             f"base_revision:{WHISPER_REVISION};adapter:B100-seed-{seed};"
             f"merge:peft;device:{_device()};dtype:float32"
@@ -98,6 +125,7 @@ class B100WhisperRecognizer:
         merged = adapted.merge_and_unload()
         del adapted, base
         gc.collect()
+        self._gen_state = track_generate(merged)
         self._pipeline = pipeline(
             "automatic-speech-recognition",
             model=merged,
@@ -106,13 +134,17 @@ class B100WhisperRecognizer:
             device=0 if _device() == "cuda" else -1,
         )
 
-    def transcribe(self, audio_path: str | Path) -> str:
+    def transcribe(self, audio_path: str | Path, *, max_new_tokens: int | None = None) -> str:
         self.load()
+        generate_kwargs: dict[str, Any] = {"task": "transcribe", "language": "en"}
+        if max_new_tokens is not None:
+            generate_kwargs["max_new_tokens"] = max_new_tokens
         result = self._pipeline(
             {"array": _read_audio_16k(audio_path), "sampling_rate": 16_000},
-            generate_kwargs={"task": "transcribe", "language": "en"},
+            generate_kwargs=generate_kwargs,
             return_timestamps=False,
         )
+        self.last_decode = dict(self._gen_state)
         return str(result["text"]).strip()
 
 
@@ -126,6 +158,8 @@ class MoonshineRecognizer:
         self.version = f"revision:{MOONSHINE_REVISION};transformers:4.57.3;device:{_device()};dtype:float32"
         self._processor: Any | None = None
         self._model: Any | None = None
+        self._gen_state: dict = {}
+        self.last_decode: dict = {}
 
     def load(self) -> None:
         if self._model is not None:
@@ -137,8 +171,9 @@ class MoonshineRecognizer:
         self._model = MoonshineForConditionalGeneration.from_pretrained(
             str(MOONSHINE_DIR), local_files_only=True, torch_dtype=torch.float32
         ).to(_device()).eval()
+        self._gen_state = track_generate(self._model)
 
-    def transcribe(self, audio_path: str | Path) -> str:
+    def transcribe(self, audio_path: str | Path, *, max_new_tokens: int | None = None) -> str:
         import torch
 
         self.load()
@@ -146,7 +181,11 @@ class MoonshineRecognizer:
             _read_audio_16k(audio_path), sampling_rate=16_000, return_tensors="pt"
         ).to(_device())
         with torch.inference_mode():
-            generated = self._model.generate(**inputs)
+            if max_new_tokens is None:
+                generated = self._model.generate(**inputs)
+            else:
+                generated = self._model.generate(**inputs, max_new_tokens=max_new_tokens)
+        self.last_decode = dict(self._gen_state)
         return self._processor.batch_decode(generated, skip_special_tokens=True)[0].strip()
 
 
@@ -166,17 +205,23 @@ class Qwen3TTSTTS:
             import torch
             from qwen_tts import Qwen3TTSModel
 
+            if os.environ.get("SFBENCH_DETERMINISTIC") == "1":
+                enable_deterministic()
+
             self._model = Qwen3TTSModel.from_pretrained(
                 str(QWEN_TTS_DIR), device_map=_device(), dtype=torch.float32,
                 attn_implementation="eager",
             )
 
-    def synthesize(self, text: str, voice: str = "default") -> Path:
+    def synthesize(self, text: str, voice: str = "default", *, seed: int = PRIMARY_SEED) -> Path:
+        """Synthesize one item. All RNGs are reset to `seed` immediately before generation,
+        so the output depends on the text and seed, not on the order of earlier items."""
         import numpy as np
         import soundfile as sf
 
         del voice
         self.load()
+        seed_everything(seed)
         audio, sample_rate = self._model.generate_voice_clone(
             text=text,
             language="English",

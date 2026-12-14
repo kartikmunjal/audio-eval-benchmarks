@@ -32,6 +32,30 @@ def _model_fingerprint(path: Path) -> str:
     return f"{model_hash}/{config_hash}"
 
 
+def track_generate(model) -> dict:
+    """Wrap model.generate to record whether decoding ended with an end-of-text token.
+
+    The returned dict is updated on every call: generated_len (sequence length returned
+    by generate) and ended_with_eos. A decode that stops at max_new_tokens does not end
+    with an end-of-text token, which is how decode-cap truncation is detected.
+    """
+    state: dict = {"generated_len": None, "ended_with_eos": None}
+    eos = model.generation_config.eos_token_id
+    eos_ids = set(eos) if isinstance(eos, (list, tuple)) else {eos}
+    original = model.generate
+
+    def wrapped(*args, **kwargs):
+        output = original(*args, **kwargs)
+        sequences = output if hasattr(output, "shape") else getattr(output, "sequences", None)
+        if sequences is not None:
+            state["generated_len"] = int(sequences.shape[-1])
+            state["ended_with_eos"] = int(sequences[0, -1]) in eos_ids
+        return output
+
+    model.generate = wrapped
+    return state
+
+
 class PiperTTS:
     """Local Piper command-line TTS. Configure a downloaded voice model."""
 
@@ -98,6 +122,8 @@ class WhisperSmallRecognizer:
     name = WHISPER_MODEL
     def __init__(self) -> None:
         self._pipeline = None
+        self._gen_state: dict = {}
+        self.last_decode: dict = {}
         try:
             transformers_version = package_version("transformers")
         except PackageNotFoundError:
@@ -123,6 +149,7 @@ class WhisperSmallRecognizer:
             torch_dtype=torch.float32,
         )
         device = 0 if torch.cuda.is_available() else -1
+        self._gen_state = track_generate(model)
         self._pipeline = pipeline(
             "automatic-speech-recognition", model=model,
             tokenizer=processor.tokenizer,
@@ -156,4 +183,5 @@ class WhisperSmallRecognizer:
             generate_kwargs=generate_kwargs,
             return_timestamps=False,
         )
+        self.last_decode = dict(self._gen_state)
         return str(result["text"]).strip()
