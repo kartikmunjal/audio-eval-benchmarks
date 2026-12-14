@@ -193,3 +193,12 @@ The 5-item smoke run showed CosyVoice2 output with repetitive or garbled transcr
 3. Compute. All phase 1 synthesis and recognition runs on one CUDA GPU machine, recorded with its GPU model, driver, CUDA and package versions. Nothing is mixed across machines. Model files must pass the same sha256 checks there.
 
 Nothing else in Amendment 5 changes.
+
+## Amendment 8 (2026-12-14, during the phase 1 dev run, before any dev results are reported)
+
+Gap found: the scorer's validation cases for names and domain terms were entity-only transcripts, while phase 1 items are carrier sentences. The frozen scorer compares the whole normalized transcript with the target, so a correct carrier-sentence transcript fails. Found during the GPU dev run from a 7-decode dry run; no dev results had been computed or reported. Raw transcripts are stored, so no audio or recognition is rerun.
+
+1. Rule for names and domain terms: after the scorer's existing normalization, an item passes if the normalized target equals the concatenation of some window of one or more consecutive transcript tokens (window lengths 1 to target token count + 2), matched on token boundaries only.
+2. Every other category is audited for the same gap. Any category whose scorer does not search within a carrier-sentence transcript gets the equivalent within-transcript rule, recorded here before validation.
+3. Revalidation: all round 1 and round 2 validation cases for affected categories are rewrapped in their item's carrier sentence (labels carry over unchanged), plus new expected-fail cases: carrier with a near-miss entity, carrier with the entity missing, and carrier with the entity split by an inserted word. Same gate as before: at least 95% per category and 98% pooled. If it fails, the failure is reported and the affected categories are exploratory in phase 1.
+4. The dev report is produced once, after the revalidated scorer is merged. Frozen-scorer counts are listed in an appendix as superseded.
