@@ -10,7 +10,7 @@ import tempfile
 import types
 from typing import Any
 
-from .local import WHISPER_REVISION, track_generate
+from .local import WHISPER_REVISION, track_generate, whisper_hit_cap
 from ..phase1 import PRIMARY_SEED
 from .manifest import PROJECT_ROOT, listed_model_files, verify_model_files
 
@@ -145,6 +145,7 @@ class B100WhisperRecognizer:
             return_timestamps=False,
         )
         self.last_decode = dict(self._gen_state)
+        self.last_decode["hit_cap"] = whisper_hit_cap(self.last_decode, max_new_tokens)
         return str(result["text"]).strip()
 
 
@@ -186,6 +187,8 @@ class MoonshineRecognizer:
             else:
                 generated = self._model.generate(**inputs, max_new_tokens=max_new_tokens)
         self.last_decode = dict(self._gen_state)
+        ended = self.last_decode.get("ended_with_eos")
+        self.last_decode["hit_cap"] = None if ended is None else (not ended)
         return self._processor.batch_decode(generated, skip_special_tokens=True)[0].strip()
 
 

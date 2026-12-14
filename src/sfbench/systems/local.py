@@ -32,6 +32,15 @@ def _model_fingerprint(path: Path) -> str:
     return f"{model_hash}/{config_hash}"
 
 
+def whisper_hit_cap(decode: dict, max_new_tokens: int | None) -> bool | None:
+    """Whisper generate() returns only newly generated tokens, without a trailing end-of-text
+    token, so a decode hit the cap when the new-token count reaches max_new_tokens."""
+    length = decode.get("generated_len")
+    if max_new_tokens is None or length is None:
+        return None
+    return length >= max_new_tokens
+
+
 def track_generate(model) -> dict:
     """Wrap model.generate to record whether decoding ended with an end-of-text token.
 
@@ -184,4 +193,5 @@ class WhisperSmallRecognizer:
             return_timestamps=False,
         )
         self.last_decode = dict(self._gen_state)
+        self.last_decode["hit_cap"] = whisper_hit_cap(self.last_decode, max_new_tokens)
         return str(result["text"]).strip()
