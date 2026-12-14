@@ -1,0 +1,70 @@
+Amendment 7 TTS sanity gate
+Item-set fingerprint (SHA256 of data/sanity/harvard_lists_1_2.txt): 3f18af9f97db68ae5ee1e26e45fe58edf936d8dc59e3842b1f132be0eb8ba854
+Git commit: 58e77fbcb879529dbacf9987ff789f2bba586227
+Git dirty: no
+Systems:
+  Piper en_US-lessac-medium: piper:piper 1.9.0;voices:default=5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f/efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0; load=0.000s
+  Qwen3-TTS-12Hz-0.6B-Base: revision:5d83992436eae1d760afd27aff78a71d676296fc;device:cuda;dtype:float32; load=7.003s
+  Frozen recognizer: openai/whisper-small: revision:97ff8e2b962f6284bb3254c54a7bb6c03379f54f;transformers:4.57.3;decode:greedy;language:en;timestamps:false
+Runtime: device=cuda; gpu=NVIDIA GeForce RTX 3070; torch=2.14.0+cu130; cuda=13.0; transformers=4.57.3; piper-tts=1.9.0; qwen-tts=0.1.1; python=3.14.5
+Seed: 20261213 (Python, NumPy, Torch CPU and CUDA reset immediately before each Qwen3-TTS item; Piper has no seed option and is not reproducible run to run)
+Timestamp: 2026-12-14T15:20:58.443065+00:00
+Command: .venv/Scripts/python.exe scripts/phase1a_sanity_gate.py
+Source: IEEE Recommended Practice for Speech Quality Measurements (1969), Appendix C, Harvard sentences lists 1 and 2; transcription at https://www.cs.columbia.edu/~hgs/audio/harvard.html
+Gate: pooled WER <= 10%; no clip duration may exceed max(3 s, 3 * characters / 15). Over-limit audio is not decoded and counts as all reference words deleted.
+Whisper decode cap: 3 * normalized reference word count + 10 tokens per sentence.
+
+## Piper en_US-lessac-medium: PASS
+Pooled WER: 4/159 = 2.52%
+Babble clips: 0/20
+Synthesis seconds per sentence: mean=0.924; min=0.898; max=0.940
+item_id | reference | clip_s / limit_s | synth_s | WER | transcript
+--- | --- | ---: | ---: | ---: | ---
+list1-01 | The birch canoe slid on the smooth planks. | 2.299 / 8.400 | 0.919 | 0.00% (0/8) | The birch canoe slid on the smooth planks.
+list1-02 | Glue the sheet to the dark blue background. | 2.229 / 8.600 | 0.928 | 12.50% (1/8) | Blue the sheet to the dark blue background.
+list1-03 | It's easy to tell the depth of a well. | 1.974 / 7.600 | 0.940 | 0.00% (0/9) | It's easy to tell the depth of a well.
+list1-04 | These days a chicken leg is a rare dish. | 2.322 / 8.000 | 0.937 | 0.00% (0/9) | These days a chicken leg is a rare dish.
+list1-05 | Rice is often served in round bowls. | 2.322 / 7.200 | 0.918 | 0.00% (0/7) | Rice is often served in round bowls.
+list1-06 | The juice of lemons makes fine punch. | 2.067 / 7.400 | 0.899 | 0.00% (0/7) | The juice of lemons makes fine punch.
+list1-07 | The box was thrown beside the parked truck. | 2.067 / 8.600 | 0.917 | 12.50% (1/8) | The box was thrown beside the park truck.
+list1-08 | The hogs were fed chopped corn and garbage. | 2.415 / 8.600 | 0.934 | 0.00% (0/8) | The hogs were fed chopped corn and garbage.
+list1-09 | Four hours of steady work faced us. | 2.020 / 7.000 | 0.929 | 0.00% (0/7) | Four hours of steady work faced us.
+list1-10 | A large size in stockings is hard to sell. | 2.543 / 8.400 | 0.931 | 0.00% (0/9) | A large size in stockings is hard to sell.
+list2-01 | The boy was there when the sun rose. | 2.206 / 7.200 | 0.927 | 0.00% (0/8) | The boy was there when the sun rose.
+list2-02 | A rod is used to catch pink salmon. | 1.985 / 7.000 | 0.916 | 0.00% (0/8) | A rod is used to catch pink salmon.
+list2-03 | The source of the huge river is the clear spring. | 2.380 / 9.800 | 0.929 | 0.00% (0/10) | The source of the huge river is the clear spring.
+list2-04 | Kick the ball straight and follow through. | 2.125 / 8.400 | 0.928 | 0.00% (0/7) | Kick the ball straight and follow through.
+list2-05 | Help the woman get back to her feet. | 1.985 / 7.200 | 0.924 | 0.00% (0/8) | Help the woman get back to her feet.
+list2-06 | A pot of tea helps to pass the evening. | 2.287 / 7.800 | 0.912 | 0.00% (0/9) | A pot of tea helps to pass the evening.
+list2-07 | Smoky fires lack flame and heat. | 1.869 / 6.400 | 0.898 | 16.67% (1/6) | Smokey fires lack flame and heat.
+list2-08 | The soft cushion broke the man's fall. | 2.171 / 7.600 | 0.916 | 0.00% (0/7) | The soft cushion broke the man's fall.
+list2-09 | The salt breeze came across from the sea. | 2.380 / 8.200 | 0.937 | 0.00% (0/8) | The salt breeze came across from the sea.
+list2-10 | The girl at the booth sold fifty bonds. | 2.310 / 7.800 | 0.932 | 12.50% (1/8) | the girl at the booth sold 50 bonds.
+
+## Qwen3-TTS-12Hz-0.6B-Base: PASS
+Pooled WER: 2/159 = 1.26%
+Babble clips: 0/20
+Synthesis seconds per sentence: mean=9.520; min=7.253; max=12.088
+item_id | reference | clip_s / limit_s | synth_s | WER | transcript
+--- | --- | ---: | ---: | ---: | ---
+list1-01 | The birch canoe slid on the smooth planks. | 3.280 / 8.400 | 11.726 | 0.00% (0/8) | The birch canoe slid on the smooth planks.
+list1-02 | Glue the sheet to the dark blue background. | 2.720 / 8.600 | 9.133 | 0.00% (0/8) | Glue the sheet to the dark blue background.
+list1-03 | It's easy to tell the depth of a well. | 2.480 / 7.600 | 8.376 | 0.00% (0/9) | It's easy to tell the depth of a well.
+list1-04 | These days a chicken leg is a rare dish. | 2.880 / 8.000 | 9.605 | 0.00% (0/9) | These days a chicken leg is a rare dish.
+list1-05 | Rice is often served in round bowls. | 2.880 / 7.200 | 9.727 | 0.00% (0/7) | Rice is often served in round bowls.
+list1-06 | The juice of lemons makes fine punch. | 2.640 / 7.400 | 8.745 | 0.00% (0/7) | The juice of lemons makes fine punch.
+list1-07 | The box was thrown beside the parked truck. | 2.880 / 8.600 | 9.535 | 0.00% (0/8) | The box was thrown beside the parked truck.
+list1-08 | The hogs were fed chopped corn and garbage. | 3.680 / 8.600 | 12.088 | 0.00% (0/8) | The hogs were fed chopped corn and garbage.
+list1-09 | Four hours of steady work faced us. | 2.800 / 7.000 | 9.431 | 0.00% (0/7) | Four hours of steady work faced us.
+list1-10 | A large size in stockings is hard to sell. | 3.600 / 8.400 | 11.977 | 0.00% (0/9) | A large size in stockings is hard to sell.
+list2-01 | The boy was there when the sun rose. | 2.480 / 7.200 | 8.229 | 0.00% (0/8) | The boy was there when the sun rose.
+list2-02 | A rod is used to catch pink salmon. | 2.640 / 7.000 | 8.913 | 0.00% (0/8) | A rod is used to catch pink salmon.
+list2-03 | The source of the huge river is the clear spring. | 3.040 / 9.800 | 10.227 | 0.00% (0/10) | The source of the huge river is the clear spring.
+list2-04 | Kick the ball straight and follow through. | 2.400 / 8.400 | 8.099 | 0.00% (0/7) | kick the ball straight and follow through.
+list2-05 | Help the woman get back to her feet. | 2.160 / 7.200 | 7.253 | 0.00% (0/8) | help the woman get back to her feet.
+list2-06 | A pot of tea helps to pass the evening. | 2.640 / 7.800 | 8.869 | 0.00% (0/9) | A pot of tea helps to pass the evening.
+list2-07 | Smoky fires lack flame and heat. | 2.720 / 6.400 | 9.079 | 16.67% (1/6) | Smokey fires lack flame and heat.
+list2-08 | The soft cushion broke the man's fall. | 2.800 / 7.600 | 9.373 | 0.00% (0/7) | The soft cushion broke the man's fall.
+list2-09 | The salt breeze came across from the sea. | 3.040 / 8.200 | 10.404 | 0.00% (0/8) | The salt breeze came across from the sea.
+list2-10 | The girl at the booth sold fifty bonds. | 2.880 / 7.800 | 9.607 | 12.50% (1/8) | The girl at the booth sold 50 bonds.
+
