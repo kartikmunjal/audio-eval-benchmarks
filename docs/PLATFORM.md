@@ -190,6 +190,32 @@ Assumptions: 240 dev items with three samples per item for both TTS systems, and
 - `scripts/phase1a_smoke.py`: finds `piper.exe` under `.venv\Scripts` on Windows.
 - `src/sfbench/systems/local.py`: Piper input is piped as UTF-8. On Windows the default code page turned the euro sign into a byte that Piper rejected (dev item currency-0002).
 
+## Seeding and determinism (checked 2026-12-14)
+
+`Qwen3TTSTTS.synthesize` resets Python, NumPy and Torch (CPU and every CUDA device) seeds to the item's seed immediately before each item. The primary seed is 20261213 and the extra dev samples use 20261214 and 20261215. dtype stays float32.
+
+Check: `scripts/phase1a_determinism.py` synthesizes the 5 smoke dev items twice with seed 20261213, the second pass in reverse item order, then decodes all clips with the seven recognizers. It was run in two separate processes on a clean tree at commit 58e77fb.
+
+| item | run 1 vs run 2 (same process, run 2 in reverse order) | sha256 prefix, process A | sha256 prefix, process B |
+|---|---|---|---|
+| names-0002 | MATCH | 91876a16e27e39a5 | 91876a16e27e39a5 |
+| domain_terms-0002 | MATCH | 030fb76f54450cfe | 030fb76f54450cfe |
+| numbers-0001 | MATCH | 9704b409dc1bb0c9 | 9704b409dc1bb0c9 |
+| dates_times-0003 | MATCH | 37084a225aebfa33 | 37084a225aebfa33 |
+| currency-0002 | MATCH | 710bfc2a05d58d08 | 710bfc2a05d58d08 |
+
+- Process A: audio identical for 5 of 5 items, and 35 of 35 recognizer x item transcripts identical between run 1 and run 2.
+- Process B: audio identical for the same count in its own run 1 vs run 2 (35 of 35 transcripts identical).
+- The five sha256 prefixes are the same in process A and process B: yes.
+- Result: with default torch settings, Qwen3-TTS output on this platform depends only on the text and seed, not on run order or process. The deterministic-kernel option (`SFBENCH_DETERMINISTIC=1`, which calls `torch.use_deterministic_algorithms` and sets the cuDNN deterministic flags) exists in the loader but was not needed and was not exercised.
+- Piper cannot be seeded: its CLI has no seed option and the same text synthesized twice gave different audio in both processes (process A: DIFFER, c930e511b903f118 vs de6b0020686fce3f; process B: DIFFER, ea449405ea8ce7fd vs e75249027eae2fed; sha256 prefixes). Piper has no seed option, so its run-to-run variation is measured only through the three-sample check on the dev split: its three dev samples are independent unseeded draws, and its output is not reproducible from a seed. Piper hashes in the stage B manifest identify the exact audio that was scored.
+
+## Operating notes for this machine
+
+- The first clone was made while `core.autocrlf` was `true`, so 99 tracked files were CRLF on disk although git reported a clean tree. File hashes such as the sanity gate fingerprint then differed from the CPU machine (`990c9f26...` instead of `3f18af9f...`). The clone now has `core.autocrlf=false` and every tracked file was re-checked out; the fingerprint matches the CPU gate. The one remaining CRLF file, `TERMS.md.txt`, is stored with CRLF in the repository itself.
+- Processes started from an SSH session on Windows are killed when the session ends. Long runs were started with `Invoke-CimMethod -ClassName Win32_Process -MethodName Create` so they survive. A `cmd` line of the form `set PYTHONUTF8=1 && ...` leaves a trailing space in the value and makes every child Python process (including Piper) fail; quote it as `set "PYTHONUTF8=1"&& ...`.
+- PowerShell `Out-File` and `Tee-Object` write UTF-16 by default; read logs accordingly.
+
 ## Status
 
 This machine is the single phase 1 platform per Amendment 7. The smoke run checks the platform only. Its outputs are not results and were not applied anywhere.
