@@ -27,8 +27,9 @@ DEV_PATH = ROOT / "data" / "items" / "dev.jsonl"
 SMOKE_DIR = ROOT / "cache" / "phase1a-smoke"
 SAMPLE_CATEGORIES = ("names", "domain_terms", "numbers", "dates_times", "currency")
 PLANNED_TEST_ITEMS = 360  # 60 per category per PREREG's six categories.
+PIPER_BIN = ROOT / ".venv" / ("Scripts" if sys.platform == "win32" else "bin") / ("piper.exe" if sys.platform == "win32" else "piper")
 TTS_SPEECH_SYSTEMS = (
-    ("piper", lambda: PiperTTS(binary=ROOT / ".venv" / "bin" / "piper")),
+    ("piper", lambda: PiperTTS(binary=PIPER_BIN)),
     ("qwen3-tts", Qwen3TTSTTS),
 )
 ASR_SYSTEMS = (

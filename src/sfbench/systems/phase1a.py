@@ -1,4 +1,4 @@
-"""Open CPU systems for Phase 1a."""
+"""Open systems for Phase 1a (CPU, or a single CUDA GPU per PREREG Amendment 7)."""
 
 from __future__ import annotations
 
@@ -23,6 +23,16 @@ REFERENCE_TEXT_PATH = PROJECT_ROOT / "data" / "reference" / "libritts-r-1089-tra
 COSYVOICE_REVISION = "06becc8476ae40d1cb9afe8143e7311e650a301c"
 MOONSHINE_REVISION = "7a73d8d55ac0ba2ef3ae761593f6784b51f96dcf"
 QWEN_TTS_REVISION = "5d83992436eae1d760afd27aff78a71d676296fc"
+
+
+def _device() -> str:
+    """Return "cuda" when a CUDA GPU is visible, else "cpu". SFBENCH_DEVICE=cpu forces CPU."""
+    forced = os.environ.get("SFBENCH_DEVICE")
+    if forced:
+        return forced
+    import torch
+
+    return "cuda" if torch.cuda.is_available() else "cpu"
 
 
 def _all_files(directory: Path) -> list[Path]:
@@ -69,7 +79,7 @@ class B100WhisperRecognizer:
         self._pipeline: Any | None = None
         self.version = (
             f"base_revision:{WHISPER_REVISION};adapter:B100-seed-{seed};"
-            "merge:peft;device:cpu;dtype:float32"
+            f"merge:peft;device:{_device()};dtype:float32"
         )
         self.name = f"openai/whisper-small+B100-seed-{seed}"
 
@@ -93,7 +103,7 @@ class B100WhisperRecognizer:
             model=merged,
             tokenizer=processor.tokenizer,
             feature_extractor=processor.feature_extractor,
-            device=-1,
+            device=0 if _device() == "cuda" else -1,
         )
 
     def transcribe(self, audio_path: str | Path) -> str:
@@ -113,7 +123,7 @@ class MoonshineRecognizer:
 
     def __init__(self) -> None:
         verify_model_files(listed_model_files(MOONSHINE_DIR))
-        self.version = f"revision:{MOONSHINE_REVISION};transformers:4.57.3;device:cpu;dtype:float32"
+        self.version = f"revision:{MOONSHINE_REVISION};transformers:4.57.3;device:{_device()};dtype:float32"
         self._processor: Any | None = None
         self._model: Any | None = None
 
@@ -126,7 +136,7 @@ class MoonshineRecognizer:
         self._processor = AutoProcessor.from_pretrained(str(MOONSHINE_DIR), local_files_only=True)
         self._model = MoonshineForConditionalGeneration.from_pretrained(
             str(MOONSHINE_DIR), local_files_only=True, torch_dtype=torch.float32
-        ).to("cpu").eval()
+        ).to(_device()).eval()
 
     def transcribe(self, audio_path: str | Path) -> str:
         import torch
@@ -134,7 +144,7 @@ class MoonshineRecognizer:
         self.load()
         inputs = self._processor(
             _read_audio_16k(audio_path), sampling_rate=16_000, return_tensors="pt"
-        )
+        ).to(_device())
         with torch.inference_mode():
             generated = self._model.generate(**inputs)
         return self._processor.batch_decode(generated, skip_special_tokens=True)[0].strip()
@@ -148,7 +158,7 @@ class Qwen3TTSTTS:
     def __init__(self) -> None:
         verify_model_files(_all_files(QWEN_TTS_DIR))
         verify_model_files([REFERENCE_AUDIO, REFERENCE_TEXT_PATH])
-        self.version = f"revision:{QWEN_TTS_REVISION};device:cpu;dtype:float32"
+        self.version = f"revision:{QWEN_TTS_REVISION};device:{_device()};dtype:float32"
         self._model: Any | None = None
 
     def load(self) -> None:
@@ -157,7 +167,7 @@ class Qwen3TTSTTS:
             from qwen_tts import Qwen3TTSModel
 
             self._model = Qwen3TTSModel.from_pretrained(
-                str(QWEN_TTS_DIR), device_map="cpu", dtype=torch.float32,
+                str(QWEN_TTS_DIR), device_map=_device(), dtype=torch.float32,
                 attn_implementation="eager",
             )
 
