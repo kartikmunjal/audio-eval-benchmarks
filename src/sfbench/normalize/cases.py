@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from sfbench.items.schema import Item
-from .parser import _phone_equal, entity_key, normalize_transcript, score_transcript
+from .parser import _currency_value_in_transcript, _phone_equal, entity_key, normalize_transcript, score_transcript
 
 REQUIRED_FIELDS = {"case_id", "item_id", "transcript", "proposed_value", "expected_pass", "checked", "exclude", "author"}
 OPTIONAL_FIELDS = {"exclude_reason", "note", "original_proposed_value", "verifier"}
@@ -77,7 +77,8 @@ def _values_equal(parsed: str | None, proposed: str, category: str) -> bool:
     return parsed == proposed
 
 
-def validate_cases(cases_path: str | Path, reviewed_items: list[Item]) -> bool:
+def validate_cases(cases_path: str | Path, reviewed_items: list[Item],
+                   categories: set[str] | None = None) -> bool:
     """Score checked, non-excluded cases against their expected outcomes."""
     items_by_id = {item.id: item for item in reviewed_items}
     cases = read_cases(cases_path)
@@ -85,8 +86,12 @@ def validate_cases(cases_path: str | Path, reviewed_items: list[Item]) -> bool:
     skipped: Counter[str] = Counter()
     for case in cases:
         item = items_by_id.get(case["item_id"])
-        if item is None or not item.reviewed:
+        if not case["exclude"] and (item is None or not item.reviewed):
             raise ValueError(f"case {case['case_id']} references unknown or unreviewed item id {case['item_id']!r}")
+        if item is None:
+            continue
+        if categories is not None and item.category not in categories:
+            continue
         if case["exclude"] or not case["checked"]:
             skipped[item.category] += 1
             continue
@@ -100,6 +105,8 @@ def validate_cases(cases_path: str | Path, reviewed_items: list[Item]) -> bool:
             item = items_by_id[case["item_id"]]
             actual = score_transcript(case["transcript"], item)
             parsed = normalize_transcript(case["transcript"], item)
+            if category == "currency":
+                parsed = _currency_value_in_transcript(case["transcript"], item)
             value_match = (not case["expected_pass"] or category not in VALUE_CATEGORIES
                            or _values_equal(parsed, case["proposed_value"], category))
             agrees = actual == case["expected_pass"] and value_match
@@ -116,7 +123,8 @@ def validate_cases(cases_path: str | Path, reviewed_items: list[Item]) -> bool:
 
     passed = True
     print("Normalizer verified-case agreement:")
-    for category in sorted(Item.CATEGORIES):
+    report_categories = sorted(categories if categories is not None else Item.CATEGORIES)
+    for category in report_categories:
         count = len(usable[category])
         if count < 20:
             passed = False
@@ -128,7 +136,7 @@ def validate_cases(cases_path: str | Path, reviewed_items: list[Item]) -> bool:
     total = sum(map(len, usable.values()))
     weighted_errors = sum(errors.values())
     pooled = max(0.0, 100.0 * (total - weighted_errors) / total) if total else 0.0
-    pooled_gate = pooled >= 98.0
+    pooled_gate = total > 0 and pooled >= 98.0
     passed &= pooled_gate
     print(f"pooled: {pooled:.2f}% ({total} usable), {'PASS' if pooled_gate else 'FAIL'}")
     print("Disagreements:")

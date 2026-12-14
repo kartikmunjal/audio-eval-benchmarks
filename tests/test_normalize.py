@@ -1,8 +1,11 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from sfbench.items import Item
 from sfbench.normalize.cases import read_cases
+from sfbench.normalize.cases import validate_cases
 from sfbench.normalize.parser import normalize_transcript, score_transcript
 
 
@@ -197,6 +200,19 @@ def test_unverified_draft_case_may_omit_verifier(tmp_path: Path) -> None:
     }
     path.write_text(json.dumps(row) + "\n", encoding="utf-8")
     assert read_cases(path) == [row]
+
+
+def test_validator_rejects_nonexcluded_case_outside_frozen_reviewed_set(tmp_path: Path) -> None:
+    path = tmp_path / "unreviewed-case.jsonl"
+    row = {
+        "case_id": "unreviewed-case", "item_id": "not-frozen", "transcript": "sample",
+        "proposed_value": "NO_MATCH", "expected_pass": False, "checked": False,
+        "exclude": False, "author": "test",
+    }
+    path.write_text(json.dumps(row) + "\n", encoding="utf-8")
+    reviewed = make_item("names", "reviewed name", "reviewed name")
+    with pytest.raises(ValueError, match="unknown or unreviewed item id 'not-frozen'"):
+        validate_cases(path, [reviewed])
 
 
 def test_normalizer_source_has_no_reviewed_item_ids() -> None:
