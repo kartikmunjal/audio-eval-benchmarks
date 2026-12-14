@@ -1,0 +1,26 @@
+# IEEE Recommended Practice for Speech Quality Measurements, IEEE Transactions
+# on Audio and Electroacoustics, vol. 17, no. 3, pp. 225-246 (1969), Appendix C.
+# Text transcription source: https://www.cs.columbia.edu/~hgs/audio/harvard.html
+# Harvard sentences lists 1 and 2, reproduced in their listed order.
+List 1
+1. The birch canoe slid on the smooth planks.
+2. Glue the sheet to the dark blue background.
+3. It's easy to tell the depth of a well.
+4. These days a chicken leg is a rare dish.
+5. Rice is often served in round bowls.
+6. The juice of lemons makes fine punch.
+7. The box was thrown beside the parked truck.
+8. The hogs were fed chopped corn and garbage.
+9. Four hours of steady work faced us.
+10. A large size in stockings is hard to sell.
+List 2
+1. The boy was there when the sun rose.
+2. A rod is used to catch pink salmon.
+3. The source of the huge river is the clear spring.
+4. Kick the ball straight and follow through.
+5. Help the woman get back to her feet.
+6. A pot of tea helps to pass the evening.
+7. Smoky fires lack flame and heat.
+8. The soft cushion broke the man's fall.
+9. The salt breeze came across from the sea.
+10. The girl at the booth sold fifty bonds.

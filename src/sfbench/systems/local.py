@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 from typing import Mapping
 
-from .manifest import verify_model_files
+from .manifest import listed_model_files, verify_model_files
 
 WHISPER_MODEL = "openai/whisper-small"
 WHISPER_REVISION = "97ff8e2b962f6284bb3254c54a7bb6c03379f54f"
@@ -112,7 +112,7 @@ class WhisperSmallRecognizer:
         except ImportError as exc:
             raise RuntimeError("Install the 'systems' extra to use local Whisper: uv sync --extra systems --extra dev.") from exc
         model_dir = Path("models/whisper-small")
-        model_files = sorted(path for path in model_dir.iterdir() if path.is_file())
+        model_files = listed_model_files(model_dir)
         verify_model_files(model_files)
         processor = AutoProcessor.from_pretrained(
             str(model_dir), local_files_only=True,
@@ -149,5 +149,10 @@ class WhisperSmallRecognizer:
             generate_kwargs["max_new_tokens"] = max_new_tokens
         if num_beams is not None:
             generate_kwargs["num_beams"] = num_beams
-        result = self._load()({"array": mono, "sampling_rate": 16_000}, generate_kwargs=generate_kwargs)
+        generate_kwargs["language"] = "en"
+        result = self._load()(
+            {"array": mono, "sampling_rate": 16_000},
+            generate_kwargs=generate_kwargs,
+            return_timestamps=False,
+        )
         return str(result["text"]).strip()

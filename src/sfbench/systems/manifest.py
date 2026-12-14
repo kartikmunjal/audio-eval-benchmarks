@@ -24,6 +24,18 @@ def read_model_hashes(manifest_path: str | Path = DEFAULT_MANIFEST) -> dict[str,
     return hashes
 
 
+def listed_model_files(directory: str | Path, *, manifest_path: str | Path = DEFAULT_MANIFEST) -> list[Path]:
+    """Return files beneath a model directory that have inventory entries."""
+    root = PROJECT_ROOT.resolve()
+    folder = Path(directory).resolve()
+    try:
+        prefix = folder.relative_to(root).as_posix().rstrip("/") + "/"
+    except ValueError as exc:
+        raise ValueError(f"model directory is outside the project: {folder}") from exc
+    return [root / relative for relative in sorted(read_model_hashes(manifest_path))
+            if relative.startswith(prefix)]
+
+
 def verify_model_files(
     files: list[str | Path],
     *,
