@@ -1,7 +1,9 @@
 """Write results/phase1/dev_report.txt from the raw stage B outputs (dev split only).
 
 Every number is computed here from results/raw/<run-dir>/ (written by phase1_dev_run.py) with the
-frozen scorer sfbench.normalize.parser.score_transcript and the Amendment 5 attribution rule.
+Amendment 9 scorer sfbench.normalize.parser.score_transcript (rescoring the stored transcripts once; nothing
+is re-synthesized or re-decoded) and the Amendment 5 attribution rule. The appendix repeats the pass counts and
+attribution with the superseded pre-Amendment-8 scorer, loaded from git commit FROZEN_SCORER_COMMIT.
 The primary analysis is sample 0 (seed 20261213); samples 1 and 2 are used only for the
 sampling-variance table. Requires a clean git tree and a complete run.
 """
@@ -11,8 +13,11 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
+import re
+import subprocess
 import sys
 from typing import Any
 
@@ -24,7 +29,7 @@ if str(ROOT / "src") not in sys.path:
 
 from sfbench.git_guard import ensure_clean_git_tree
 from sfbench.items.schema import Item, read_jsonl
-from sfbench.normalize.parser import entity_key, score_transcript
+from sfbench.normalize.parser import entity_key, score_transcript  # noqa: F401 (entity_key used in appendix)
 from sfbench.phase1 import (
     B100_MEMBERS, BOOTSTRAP_RESAMPLES, BOOTSTRAP_SEED, FAMILIES, HELD_OUT_CATEGORY, PRIMARY_CATEGORIES,
     RECOGNIZERS, SAMPLE_SEEDS, attribution, family_fails, git_dirty, runtime_line, source_commit,
@@ -34,6 +39,20 @@ DEV_PATH = ROOT / "data" / "items" / "dev.jsonl"
 TTS_NAMES = ("piper", "qwen3-tts")
 CATEGORIES = PRIMARY_CATEGORIES + (HELD_OUT_CATEGORY,)
 N_SAMPLES = len(SAMPLE_SEEDS)
+FROZEN_SCORER_COMMIT = "24752b6"  # main when stage B started: score_transcript before Amendments 8 and 9
+PARSER_PATH = "src/sfbench/normalize/parser.py"
+
+
+def load_frozen_scorer():
+    """Load the pre-Amendment-8 parser from git history (read-only; the working tree is not touched)."""
+    source = subprocess.run(["git", "show", f"{FROZEN_SCORER_COMMIT}:{PARSER_PATH}"], cwd=ROOT, check=True,
+                            capture_output=True).stdout
+    blob = subprocess.run(["git", "rev-parse", f"{FROZEN_SCORER_COMMIT}:{PARSER_PATH}"], cwd=ROOT, check=True,
+                          capture_output=True, text=True).stdout.strip()
+    spec = importlib.util.spec_from_loader("sfbench_frozen_parser", loader=None)
+    module = importlib.util.module_from_spec(spec)
+    exec(compile(source.decode("utf-8"), f"{FROZEN_SCORER_COMMIT}:{PARSER_PATH}", "exec"), module.__dict__)
+    return module, blob
 
 
 def rows_of(path: Path) -> list[dict[str, Any]]:
@@ -124,23 +143,28 @@ def main() -> int:
         key = (tts, k, item_id)
         return key in synth_errors or key in babble
 
-    pass_: dict[tuple[str, int, str, str], bool] = {}
-    for tts in TTS_NAMES:
-        for k in range(N_SAMPLES):
-            for item in items:
-                for rec in RECOGNIZERS:
-                    if clip_failed(tts, k, item.id):
-                        pass_[(tts, k, item.id, rec)] = False
-                        continue
-                    row = recs[(tts, k, item.id, rec)]
-                    pass_[(tts, k, item.id, rec)] = (row["error"] is None and
-                                                     bool(score_transcript(row["transcript"], item)))
+    def build_pass(scorer) -> dict[tuple[str, int, str, str], bool]:
+        table: dict[tuple[str, int, str, str], bool] = {}
+        for tts in TTS_NAMES:
+            for k in range(N_SAMPLES):
+                for item in items:
+                    for rec in RECOGNIZERS:
+                        if clip_failed(tts, k, item.id):
+                            table[(tts, k, item.id, rec)] = False
+                            continue
+                        row = recs[(tts, k, item.id, rec)]
+                        table[(tts, k, item.id, rec)] = (row["error"] is None and
+                                                         bool(scorer(row["transcript"], item)))
+        return table
 
-    def family_pass(tts: str, k: int, item_id: str, family: str) -> bool:
-        return not family_fails([pass_[(tts, k, item_id, rec)] for rec in FAMILIES[family]])
+    pass_ = build_pass(score_transcript)
 
-    def attributed(tts: str, k: int, item_id: str) -> str:
-        return attribution({fam: not family_pass(tts, k, item_id, fam) for fam in FAMILIES})
+    def family_pass(tts: str, k: int, item_id: str, family: str, table=None) -> bool:
+        table = pass_ if table is None else table
+        return not family_fails([table[(tts, k, item_id, rec)] for rec in FAMILIES[family]])
+
+    def attributed(tts: str, k: int, item_id: str, table=None) -> str:
+        return attribution({fam: not family_pass(tts, k, item_id, fam, table) for fam in FAMILIES})
 
     # ---- bootstrap (items resampled within each TTS x category; same draw for all metrics in a cell) ----
     rng = np.random.default_rng(BOOTSTRAP_SEED)
@@ -173,7 +197,7 @@ def main() -> int:
 
     out: list[str] = []
     w = out.append
-    w("Phase 1 dev report (Amendments 5 and 7)" + ("  [DRY RUN, NOT A RESULT]" if limit is not None else ""))
+    w("Phase 1 dev report (Amendments 5, 7 and 9)" + ("  [DRY RUN, NOT A RESULT]" if limit is not None else ""))
     w("Split: dev only. The test and natural splits and data/heldout/ were not run or read.")
     w(f"Item-set fingerprint (data/items/FINGERPRINT): {fingerprint}")
     w(f"Dev items file: data/items/dev.jsonl sha256 {sha256_file(DEV_PATH)}; items scored: {len(items)}")
@@ -192,7 +216,8 @@ def main() -> int:
       "percentile 95% CI; one draw per cell shared by all metrics in that cell.")
     w("Decoding: greedy, English, no timestamps; max_new_tokens = 3 x reference token count + 10. "
       "Babble: clip longer than max(3 s, 3 x characters / 15 s) is not decoded and fails for every recognizer.")
-    w("Scoring: frozen scorer sfbench.normalize.parser.score_transcript. A synthesis error counts as a failure for "
+    w("Scoring: sfbench.normalize.parser.score_transcript as validated under PREREG Amendment 9 (stored transcripts "
+      "rescored once; the superseded pre-Amendment-8 scorer is in the appendix). A synthesis error counts as a failure for "
       f"every recognizer; recognizer errors count as failures. Synthesis errors: {len(synth_errors)}; "
       f"recognizer errors: {len(asr_errors)}.")
     w("Families (Amendment 5.3): whisper = whisper-small + five B100 adapters (family fails if at least half of "
@@ -313,28 +338,59 @@ def main() -> int:
             w(f"  {tts:10s} {label(cat):52s} {fmt(agree0, n)} | {fmt(agree_all, n * N_SAMPLES)}")
     w("")
 
-    # ---- 7. scorer diagnostic (not used in any rate above) ----
-    w("## 7. Scorer diagnostic for names and domain_terms (counts only; no pass rate or attribution uses this)")
-    w("  The frozen scorer passes a names/domain_terms item only if entity_key(whole transcript) equals "
-      "entity_key(target_span). Dev items are carrier sentences, so a transcript that contains the target "
-      "but also other words scores FAIL. Counts below are sample-0 decodes of non-babble clips, all seven recognizers.")
-    w("  tts | category | decodes | frozen scorer pass | target contained in transcript but scored fail")
+    # ---- 7. currency diagnostics ----
+    w("## 7. Currency diagnostics")
+    w("(a) Share of currency decodes whose transcript contains no digit character, that is, the amount is written "
+      "in words (or not at all) rather than digits. Sample 0, non-babble clips with a recognizer output; "
+      "rate (count/decodes). The share counts transcripts, not scorer outcomes.")
     for tts in TTS_NAMES:
-        for cat in ("names", "domain_terms"):
-            decodes = passes = contained_fail = 0
-            for item in by_cat[cat]:
+        for rec in RECOGNIZERS:
+            decodes = words = 0
+            for item in by_cat["currency"]:
                 if clip_failed(tts, 0, item.id):
                     continue
-                for rec in RECOGNIZERS:
-                    row = recs[(tts, 0, item.id, rec)]
-                    if row["error"] is not None:
-                        continue
-                    decodes += 1
-                    ok = pass_[(tts, 0, item.id, rec)]
-                    passes += ok
-                    if not ok and entity_key(item.target_span) in entity_key(row["transcript"]):
-                        contained_fail += 1
-            w(f"  {tts} | {cat} | {decodes} | {passes} | {contained_fail}")
+                row = recs[(tts, 0, item.id, rec)]
+                if row["error"] is not None:
+                    continue
+                decodes += 1
+                words += not re.search(r"\d", row["transcript"])
+            w(f"  {tts:10s} {rec:22s} {fmt(words, decodes)}")
+    w("(b) Scorer note: the validated scorer's known errors are false fails on currency (results/validation/"
+      "carrier_round2.txt: fresh round 2 gate passed at 100.00%; the Amendment 8 rerun is reported separately at "
+      "96.99% pooled, with currency 92.38% and all eight disagreements false fails on currency). Currency failure "
+      "rates in sections 1 to 3 may therefore be slightly overstated. No correction is applied.")
+    w("")
+
+    # ---- Appendix: superseded scorer ----
+    frozen, frozen_blob = load_frozen_scorer()
+    old = build_pass(frozen.score_transcript)
+    w("## Appendix A. SUPERSEDED: counts under the pre-Amendment-8 scorer")
+    w(f"SUPERSEDED. Not a result. Scorer: {PARSER_PATH} at git commit {FROZEN_SCORER_COMMIT} (blob {frozen_blob}), "
+      "applied to the same stored transcripts. Kept for transparency only; sections 1 to 7 use the Amendment 9 scorer. "
+      "That scorer required the whole transcript to equal the target for names and domain_terms, so carrier "
+      "sentences failed. Sample 0.")
+    w("### A.1 Pass counts (passes/items) by TTS x recognizer x category")
+    for tts in TTS_NAMES:
+        for cat in CATEGORIES:
+            cells = []
+            for rec in RECOGNIZERS:
+                v = [old[(tts, 0, item.id, rec)] for item in by_cat[cat]]
+                cells.append(f"{rec} {sum(v)}/{len(v)}")
+            w(f"  {tts:10s} {label(cat):52s} " + " | ".join(cells))
+    w("### A.2 Attribution counts by TTS x category")
+    w("  tts | category | n | TTS-attributed | recognizer-attributed | clean")
+    for tts in TTS_NAMES:
+        for cat in CATEGORIES:
+            counts = {"tts": 0, "recognizer": 0, "clean": 0}
+            for item in by_cat[cat]:
+                counts[attributed(tts, 0, item.id, old)] += 1
+            w(f"  {tts} | {label(cat)} | {len(by_cat[cat])} | {counts['tts']} | {counts['recognizer']} | {counts['clean']}")
+    w("### A.3 Changed outcomes: sample-0 recognizer decodes whose pass/fail differs between the two scorers")
+    w("  tts | category | decodes | superseded pass | Amendment 9 pass")
+    for tts in TTS_NAMES:
+        for cat in CATEGORIES:
+            keys = [(tts, 0, item.id, rec) for item in by_cat[cat] for rec in RECOGNIZERS]
+            w(f"  {tts} | {label(cat)} | {len(keys)} | {sum(old[k] for k in keys)} | {sum(pass_[k] for k in keys)}")
     w("")
 
     text = "\n".join(out) + "\n"
