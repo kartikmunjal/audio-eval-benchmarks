@@ -91,6 +91,10 @@ def build_parser() -> argparse.ArgumentParser:
     normalizer_commands = normalizer.add_subparsers(dest="normalizer_command", required=True)
     normalizer_validate = normalizer_commands.add_parser("validate", help="score checked, non-excluded verified cases")
     normalizer_validate.add_argument("--cases", type=Path, default=DEFAULT_CASES_PATH)
+    normalizer_validate.add_argument("--categories", nargs="+", choices=sorted(Item.CATEGORIES),
+                                     help="limit the agreement report to selected categories")
+    normalizer_validate.add_argument("--minimum-per-category", type=int, default=20,
+                                     help="minimum usable cases required per reported category (default: 20)")
 
     smoke = top.add_parser("smoke", help="run ten local Piper to Whisper smoke items from dev")
     smoke.add_argument("--voice", default="default")
@@ -143,7 +147,9 @@ def main(argv: list[str] | None = None) -> None:
     elif args.command == "normalizer" and args.normalizer_command == "validate":
         try:
             items = validate_reviewed_items(DEFAULT_ITEMS_PATH)
-            passed = validate_cases(args.cases, items)
+            passed = validate_cases(args.cases, items,
+                                    set(args.categories) if args.categories else None,
+                                    minimum_per_category=args.minimum_per_category)
             if not passed:
                 raise SystemExit(1)
         except (FileNotFoundError, ValueError) as exc:
