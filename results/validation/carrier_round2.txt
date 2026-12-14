@@ -1,0 +1,28 @@
+Amendment 9 carrier validation
+Item-set fingerprint: dcf85cad1ab07606d68cf14f25fcd24081edf1537848419e0bb50a29426b065d
+Round 2 cases SHA-256: 49127d2f37d71bc3aca1d683af99e6050ce948924eae712858157176899f70ac
+Amendment 8 cases SHA-256: 0e8fbc862133dd486476cc1184da42d44ca90d0d26d9123161cec6b58d530105
+Git commit: c04a99e8722aabbfca5a4432131784948e9b7c2d
+System: sfbench normalizer score_transcript, version 0.1.0 (local deterministic implementation)
+Seed: none (no sampling)
+Timestamp: 2026-12-14T19:30:40Z
+Working tree: clean at both gate starts
+
+Fresh round 2 gate
+Command: sfbench normalizer validate --cases data/handchecks/normalizer_cases_carrier_round2.jsonl --categories names domain_terms currency --minimum-per-category 1
+The fresh set has 44 verified cases; minimum-per-category was 1 so the gate applies the preregistered agreement thresholds to the complete fresh set.
+currency: 100.00% (15 usable; passes=15, fails=0, false_passes=0, false_fails=0; PASS)
+domain_terms: 100.00% (14 usable; passes=14, fails=0, false_passes=0, false_fails=0; PASS)
+names: 100.00% (15 usable; passes=15, fails=0, false_passes=0, false_fails=0; PASS)
+pooled: 100.00% (44 usable; false_passes=0, false_fails=0; PASS)
+Disagreements: none
+Overall round 2 gate: PASS (thresholds: >=95% per category and >=98% pooled)
+
+Amendment 8 cases rerun (reported separately; not the fresh round 2 gate)
+Command: sfbench normalizer validate --cases data/handchecks/normalizer_cases_carrier.jsonl --categories names domain_terms currency
+currency: 92.38% (105 usable; passes=97, fails=8, false_passes=0, false_fails=0; FAIL)
+domain_terms: 100.00% (79 usable; passes=79, fails=0, false_passes=0, false_fails=0; PASS)
+names: 100.00% (82 usable; passes=82, fails=0, false_passes=0, false_fails=0; PASS)
+pooled: 96.99% (266 usable; false_passes=0, false_fails=0; FAIL)
+Currency value-check disagreements: currency-hc-005, currency-hc-006, currency-hc-008, currency-hc-016, currency-hc-020, currency-hc-024, currency-cl-003, currency-r2cl-004. In each, scorer=True and expected_pass=True; the displayed full-transcript parsed value equals proposed_value, but the extracted-span proposed-value check did not agree.
+Overall Amendment 8 rerun: FAIL

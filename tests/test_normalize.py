@@ -1,8 +1,12 @@
 import json
+from dataclasses import replace
 from pathlib import Path
+
+import pytest
 
 from sfbench.items import Item
 from sfbench.normalize.cases import read_cases
+from sfbench.normalize.cases import validate_cases
 from sfbench.normalize.parser import normalize_transcript, score_transcript
 
 
@@ -73,6 +77,27 @@ def test_entity_matching_ignores_case_and_punctuation() -> None:
     assert not score_transcript("Tavren Kay Zari", item)
 
 
+def test_entity_matches_carrier_windows_with_token_boundaries() -> None:
+    name = make_item("names", "Aoife Featherstonehaugh", "Aoife Featherstonehaugh")
+    term = make_item("domain_terms", "quetiapine", "quetiapine")
+    assert score_transcript("The person's name is Aoife Featherstonehaugh.", name)
+    assert score_transcript("The glossary entry is quetiapine.", term)
+    assert score_transcript("The glossary entry is queti-apine.", term)
+    assert not score_transcript("The glossary entry is prequetiapineX.", term)
+
+
+def test_entity_matches_spelled_letters_with_periods_and_spaces() -> None:
+    item = make_item("names", "NVIDIA", "NVIDIA")
+    assert score_transcript("The company name is N.V.I.D.I.A..", item)
+    assert score_transcript("The company name is N V I D I A.", item)
+
+
+def test_entity_hyphen_and_space_splits_pass_in_carrier() -> None:
+    item = make_item("names", "Tavren Q'Zari", "Tavren Q'Zari")
+    assert score_transcript("The person's name is Tavren Q-Zari.", item)
+    assert score_transcript("The person's name is Tavren Q Zari.", item)
+
+
 def test_entity_key_maps_non_decomposing_letters() -> None:
     item = make_item("domain_terms", "Ølß æther", "Ølß æther")
     assert score_transcript("olss-aether", item)
@@ -104,6 +129,40 @@ def test_currency_parser_handles_digit_word_hybrids_and_minor_units() -> None:
     assert score_transcript("656,282.75 Canadian dollars", cad)
     jpy = make_item("currency", "¥659,668", "659668 JPY")
     assert score_transcript("6 hundred fifty-nine thousand six hundred sixty-eight yen", jpy)
+
+
+def test_currency_matches_value_inside_carrier_transcript() -> None:
+    item = make_item("currency", "€108.662,25", "108662.25 EUR")
+    assert score_transcript("The invoice amount is €108.662,25.", item)
+    assert score_transcript("The invoice amount is 108,662 euros and 25 cents.", item)
+
+
+def test_currency_prefixes_accept_attached_and_spaced_amounts() -> None:
+    aud = make_item("currency", "A$132,256.10", "132256.10 AUD")
+    cad = make_item("currency", "C$96,721.25", "96721.25 CAD")
+    assert score_transcript("The invoice amount is A$132,256.10.", aud)
+    assert score_transcript("The invoice amount is A$ 132,256.10.", aud)
+    assert score_transcript("The invoice amount is C$96,721.25.", cad)
+    assert score_transcript("The invoice amount is C$ 96,721.25.", cad)
+
+
+def test_currency_extraction_ignores_fillers_and_surrounding_commas() -> None:
+    item = make_item("currency", "A$317,593.25", "317593.25 AUD")
+    transcript = "The invoice amount is, um, A$ 317,593.25, as agreed."
+    assert score_transcript(transcript, item)
+
+
+def test_validator_checks_carrier_currency_proposed_value_from_extracted_span(tmp_path: Path) -> None:
+    item = replace(make_item("currency", "A$317,593.25", "317593.25 AUD"), reviewed=True)
+    path = tmp_path / "carrier-currency.jsonl"
+    row = {
+        "case_id": "carrier-currency", "item_id": item.id,
+        "transcript": "The invoice amount is, um, A$ 317,593.25, as agreed.",
+        "proposed_value": item.value, "expected_pass": True, "checked": True,
+        "exclude": False, "author": "test", "verifier": "test",
+    }
+    path.write_text(json.dumps(row) + "\n", encoding="utf-8")
+    assert validate_cases(path, [item], categories={"currency"}, minimum_per_category=1)
 
 
 def test_number_parser_handles_decimal_scale_words() -> None:
@@ -176,6 +235,19 @@ def test_unverified_draft_case_may_omit_verifier(tmp_path: Path) -> None:
     }
     path.write_text(json.dumps(row) + "\n", encoding="utf-8")
     assert read_cases(path) == [row]
+
+
+def test_validator_rejects_nonexcluded_case_outside_frozen_reviewed_set(tmp_path: Path) -> None:
+    path = tmp_path / "unreviewed-case.jsonl"
+    row = {
+        "case_id": "unreviewed-case", "item_id": "not-frozen", "transcript": "sample",
+        "proposed_value": "NO_MATCH", "expected_pass": False, "checked": False,
+        "exclude": False, "author": "test",
+    }
+    path.write_text(json.dumps(row) + "\n", encoding="utf-8")
+    reviewed = make_item("names", "reviewed name", "reviewed name")
+    with pytest.raises(ValueError, match="unknown or unreviewed item id 'not-frozen'"):
+        validate_cases(path, [reviewed])
 
 
 def test_normalizer_source_has_no_reviewed_item_ids() -> None:

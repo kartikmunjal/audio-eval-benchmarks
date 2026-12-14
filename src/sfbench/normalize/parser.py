@@ -59,6 +59,52 @@ def entity_key(text: str) -> str:
     return "".join(ch for ch in normalized if ch.isalnum())
 
 
+def _entity_tokens(text: str) -> list[str]:
+    """Split entity text at token boundaries using entity_key's transliteration."""
+    normalized = text.casefold().translate(str.maketrans({"ø": "o", "ł": "l", "æ": "ae", "ß": "ss", "đ": "d"}))
+    normalized = unicodedata.normalize("NFKD", normalized)
+    normalized = "".join(ch for ch in normalized if not unicodedata.combining(ch))
+    return re.findall(r"[a-z0-9]+", normalized)
+
+
+def _currency_tokens(text: str) -> list[str]:
+    """Keep currency prefixes and numeric punctuation together in candidate spans."""
+    token_pattern = r"(?:US\$|A\$|C\$|CHF|CAD|AUD|EUR|USD|GBP|INR|JPY|[€$£₹¥])|[A-Za-z]+(?:['’][A-Za-z]+)*|\d[\d.,]*|&"
+    tokens = re.findall(token_pattern, text, flags=re.I)
+    return [token.rstrip(".,") if token[:1].isdigit() else token for token in tokens]
+
+
+def _currency_values_in_transcript(transcript: str) -> list[str]:
+    """Extract candidate currency values after dropping carrier fillers and punctuation."""
+    tokens = _currency_tokens(transcript)
+    if not tokens:
+        return []
+    fillers = {"the", "invoice", "amount", "is", "um", "uh", "please", "total", "as", "agreed"}
+    tokens = [token for token in tokens if token.casefold() not in fillers]
+    values: list[str] = []
+    # Search every token-bounded span; this includes compact written amounts
+    # and expanded spoken major/minor-unit forms.
+    for width in range(1, len(tokens) + 1):
+        for start in range(len(tokens) - width + 1):
+            candidate = " ".join(tokens[start:start + width])
+            parsed = _currency_value(candidate)
+            if parsed is not None and parsed not in values:
+                values.append(parsed)
+    return values
+
+
+def _currency_matches(parsed: str | None, expected: str) -> bool:
+    from decimal import Decimal, InvalidOperation
+    left = re.fullmatch(r"([\d.,]+)\s+([A-Z]{3})", parsed or "", re.I)
+    right = re.fullmatch(r"([\d.,]+)\s+([A-Z]{3})", expected, re.I)
+    if not left or not right or left.group(2).upper() != right.group(2).upper():
+        return False
+    try:
+        return Decimal(left.group(1).replace(",", "")) == Decimal(right.group(1).replace(",", ""))
+    except InvalidOperation:
+        return False
+
+
 def _integer_from_tokens(tokens: list[str]) -> int | None:
     total = 0
     current = 0
@@ -543,7 +589,15 @@ def score_transcript(transcript: str, item: Item) -> bool:
     """Return exact value match or normalized entity match for one item."""
     parsed = normalize_transcript(transcript, item)
     if item.category in {"names", "domain_terms"}:
-        return parsed is not None and parsed == entity_key(item.target_span)
+        target = entity_key(item.target_span)
+        tokens = _entity_tokens(transcript)
+        if not tokens:
+            return False
+        for width in range(1, len(tokens) + 1):
+            for start in range(len(tokens) - width + 1):
+                if entity_key(" ".join(tokens[start:start + width])) == target:
+                    return True
+        return False
     if item.category == "numbers":
         if re.search(r"(?:st|nd|rd|th)$", item.target_span.strip(), re.I):
             if not re.search(r"\d+(?:st|nd|rd|th)\b|\b(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|twentieth|thirtieth|fortieth|fiftieth|sixtieth|seventieth|eightieth|ninetieth)\b", transcript, re.I):
@@ -554,15 +608,9 @@ def score_transcript(transcript: str, item: Item) -> bool:
         except InvalidOperation:
             return False
     if item.category == "currency":
-        from decimal import Decimal, InvalidOperation
-        left = re.fullmatch(r"([\d.,]+)\s+([A-Z]{3})", parsed or "", re.I)
-        right = re.fullmatch(r"([\d.,]+)\s+([A-Z]{3})", item.value, re.I)
-        if not left or not right or left.group(2).upper() != right.group(2).upper():
-            return False
-        try:
-            return Decimal(left.group(1).replace(",", "")) == Decimal(right.group(1).replace(",", ""))
-        except InvalidOperation:
-            return False
+        return (_currency_matches(parsed, item.value)
+                or any(_currency_matches(candidate, item.value)
+                       for candidate in _currency_values_in_transcript(transcript)))
     if item.category == "dates_times" and parsed is not None:
         if ":" in item.value and re.search(r"\b(?:am|pm)\b", item.target_span, re.I):
             if not re.search(r"\b(?:am|pm|a\s*\.?\s*m\.?|p\s*\.?\s*m\.?)\b", transcript, re.I):
