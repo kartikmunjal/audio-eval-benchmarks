@@ -77,7 +77,8 @@ class PiperTTS:
         if voice.isdigit():
             command.extend(["--speaker", voice])
         try:
-            subprocess.run(command, input=text, text=True, check=True, capture_output=True)
+            subprocess.run(command, input=text, text=True, encoding="utf-8", errors="replace",
+                           check=True, capture_output=True)
         except FileNotFoundError as exc:
             output.unlink(missing_ok=True)
             raise RuntimeError(f"Piper executable {self.binary!r} was not found.") from exc
