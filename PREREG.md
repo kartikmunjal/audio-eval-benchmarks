@@ -143,24 +143,32 @@ v2 changes, fixed before any v2 data exists:
 
 Known bias of screen 2: requiring Whisper to recognize the word drops hard-to-recognize recordings, so v2 validates the scorer on clearly spoken words. This is stated as a scope limit.
 
-## Amendment 5 (2026-12-11, before any phase 1 data)
+## Amendment 5 (2026-12-13, before any phase 1 data)
 
 1. Scope change. The rewriter hypotheses (H2 to H4) and arms B to E are withdrawn before any rewriter run. They move to a separately preregistered TTS post-training study that imports sfbench at a pinned version. The rule-based normalizer stays in sfbench as a baseline. H1 is retained.
 
 2. Phoneme measure. Per Amendment 4, both scorer attempts failed. PER is descriptive only and plays no role in attribution or selection.
 
-3. Attribution rule for H1 (replaces any phoneme-based attribution). Recognizers are grouped into independent families; a base model and its adapters form one family. For each TTS x item:
+3. Attribution rule for H1. Recognizers are grouped into independent families; a base model and its adapters form one family. For each TTS x item:
    - TTS-attributed: every family fails the item.
    - Recognizer-attributed: at least one family passes and at least one fails.
    - Clean: every family passes.
-   A family "fails" an item if the majority of its members fail it (ties count as fail). At least two families are required; results with fewer are exploratory.
+   A family fails an item if the majority of its members fail it (ties count as fail). At least two families are required; results with fewer are exploratory.
 
-4. Systems. TTS: Piper en_US-lessac-medium, CosyVoice2-0.5B, Qwen3-TTS-12Hz-0.6B-Base; commercial TTS (Deepgram, ElevenLabs, Edge) only after TERMS.md clears them. Recognizers: whisper-small (frozen, revision 97ff8e2) and the five synth2real B100 adapters as the Whisper family; one open non-Whisper recognizer as a second family (named and pinned before any run); commercial STT only after TERMS.md. Each TTS uses one fixed default voice, recorded with its version. Decoding is greedy with fixed settings for every recognizer.
+4. Systems.
+   TTS (phase 1a, open): Piper en_US-lessac-medium; CosyVoice2-0.5B; Qwen3-TTS-12Hz-0.6B-Base.
+   TTS (phase 1b, commercial): ElevenLabs, one premade English voice and one model id, both recorded before the 1b run. Deepgram is excluded unless written permission is obtained (TERMS.md). Edge TTS is excluded.
+   Recognizer families: Whisper = openai/whisper-small at revision 97ff8e2b plus the five synth2real B100 adapters (seeds 11, 22, 33, 44, 55); the adapters were trained on revision 973afd24, whose weights and tokenizer files were checked identical to 97ff8e2b. Moonshine = UsefulSensors/moonshine-base, revision pinned in docs/MODELS.md before any run. ElevenLabs Scribe is added as a third family in phase 1b.
+   Decoding: greedy, English, no timestamps, for every recognizer.
 
-5. TTS base-model selection for the follow-on study uses the dev split only: the model with the most hard-span failures among those that generate stably (truncation or babble on no more than 2% of dev items). The test split is not used for this choice.
+5. Voices. Piper uses its single voice. CosyVoice2 and Qwen3-TTS (both voice-cloning models) use the same reference clip: the first utterance by file name of LibriTTS-R test-clean speaker 1089 with duration between 5 and 10 seconds, with its transcript. The clip and its sha256 are recorded before any synthesis.
 
-## Ammendment 5a
-UsefulSensors/moonshine-base as the second family (revision pinned and recorded in docs/MODELS.md before any phase 1 run)
+6. Sampling. Autoregressive TTS output is sampled. The primary analysis uses one sample per item with a fixed seed (20261213). On the dev split only, three samples per item measure sampling variance, reported descriptively.
+
+7. Order. Dev split first, to check the pipeline; dev results never change any rule here. Then the test split and the final natural split are each run once.
+
+8. TTS base-model selection for the follow-on study uses the dev split only: the model with the most hard-span failures among those that generate stably (truncation or babble on no more than 2% of dev items).
+
 ## Amendment 6 (2026-12-12, natural split rebuild, before any system is scored on it)
 
 Inspection of the unreviewed natural-split draft (commit 473b787) found: currency spans missing scale words and carrying trailing punctuation, so their values were wrong; "numbers" dominated by years and fragments of dates or product names; "domain terms" dominated by common everyday words; "names" heavily repeated and often organisations; acronym spans that were fragments or Roman numerals. The rater packet also leaked the parser's category through item ids and row order. No system had been scored on the draft. The draft is kept in git history and replaced by a rebuild under these rules:
