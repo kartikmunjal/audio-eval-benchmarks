@@ -171,7 +171,7 @@ Mean seconds per call and load seconds, as measured by the smoke script:
 | ASR | whisper-b100-seed-55 | 10 | 0.369 | 1.52 |
 | ASR | moonshine-base | 10 | 0.251 | 0.37 |
 
-Extrapolated GPU time, computed from those means (all systems, one load each, recognition of every clip from every TTS):
+Pre-run estimate (extrapolated from the five-item smoke run above, before Stage B; the measured times are in the next section). Computed from those means (all systems, one load each, recognition of every clip from every TTS):
 
 ```
 dev 240 items x 3 samples: 14024 s = 3.90 h
@@ -179,6 +179,35 @@ test 360 items x 1 sample: 7021 s = 1.95 h
 ```
 
 Assumptions: 240 dev items with three samples per item for both TTS systems, and 360 test items with one sample. The script's own "CPU hours" line (1.30 for dev at one sample) is the same measurement with a single sample and a misleading label. Piper output is deterministic, so synthesising it three times is an upper bound. Qwen3-TTS accounts for most of the time and its per-item time varied from 8.6 s to 17.8 s across five items in this run and from 10.2 s to 27.6 s in an earlier run, so these totals rest on only five items per TTS and should be read as rough.
+
+## Stage B dev run: measured times
+
+Source: results/raw/phase1_dev/events.jsonl and results/phase1/dev_audio_manifest.jsonl (hashes, durations and timings only, no audio; sha256 c3a73e72cd7e331d76d0673e586342e9fbb772f204bafade120fe0ab59cd65fd, the same file the dev report cites). Run on commit `560d3ec`, started 2026-12-14T15:31:51Z and ended 2026-12-14T21:01:45Z. Wall time from run_start to run_end was 19792 s (5.50 h). The sum of per-phase seconds (model loads excluded) was 19754 s (5.49 h).
+
+| phase | clips | seconds | hours |
+|---|---|---|---|
+| synth-piper | 720 | 699 | 0.19 |
+| synth-qwen3-tts | 720 | 15663 | 4.35 |
+| asr-whisper-small | 1405 | 526 | 0.15 |
+| asr-whisper-b100-seed-11 | 1405 | 502 | 0.14 |
+| asr-whisper-b100-seed-22 | 1405 | 501 | 0.14 |
+| asr-whisper-b100-seed-33 | 1405 | 503 | 0.14 |
+| asr-whisper-b100-seed-44 | 1405 | 503 | 0.14 |
+| asr-whisper-b100-seed-55 | 1405 | 506 | 0.14 |
+| asr-moonshine-base | 1405 | 351 | 0.10 |
+
+Recognition covers 1405 clips per recognizer because 35 Qwen3-TTS clips were over the babble limit and were not decoded.
+
+Per-clip synthesis seconds, from the manifest:
+
+| system | clips | mean | median | min | max |
+|---|---|---|---|---|---|
+| piper | 720 | 0.959 | 0.953 | 0.872 | 1.200 |
+| qwen3-tts | 720 | 21.742 | 13.357 | 6.286 | 3044.433 |
+
+Against the pre-run estimate, the dev total was 5.50 h wall versus the 3.90 h estimate. Piper and recognition matched the estimate. The difference is Qwen3-TTS: the smoke estimate used a mean of 13.647 s per item (720 clips would be 9826 s), and the measured median is 13.357 s, but the measured sum is 15654 s. Two clips account for most of the excess: currency-0017 sample 1 took 2316.0 s and currency-0052 sample 2 took 3044.4 s, and each produced 655.28 s of audio against babble limits of 6.8 s and 7.0 s. Both were flagged as babble and not decoded. Without those two clips the mean is 14.337 s over 718 clips. The 35 babble clips in total had a mean synthesis time of 179.2 s. Piper was run three times per item although the estimate assumed it was deterministic; it is not (see the seeding section), and its three samples are independent draws.
+
+The test split estimate (360 items, one sample) has not been rerun. At the measured Qwen3-TTS mean it would be higher than the 1.95 h in the pre-run estimate, and a runaway clip can add up to about 0.85 h each.
 
 ## Test suite
 

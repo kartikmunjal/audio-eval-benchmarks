@@ -1,0 +1,20 @@
+Dev encoding check: text handed to each TTS versus the stored written sentence
+Scope: every currency and phone_id_acronym item in data/items/dev.jsonl; both TTS systems.
+Method: the real PiperTTS.synthesize and Qwen3TTSTTS.synthesize are called with only the final engine call replaced by a recorder. The stage B manifests did not record the text passed, so this is a reconstruction of the code path, not a read-back of the run. Comparison is on UTF-8 bytes.
+Piper: the recorded value is the str given to subprocess.run(input=...) with text=True, encoding='utf-8'. Python text mode on Windows would also turn each LF into CRLF; the check below counts LF and CR characters in these items.
+Not covered: how the Piper child process decodes its stdin and how each engine's own front end treats the characters after they are received. The run set PYTHONUTF8=1 for the driver and its children.
+Git commit: 30d0fb4470bd101573923908d00c22461a03a737; git dirty at start: no
+Runtime: device=cuda; gpu=NVIDIA GeForce RTX 3070; torch=2.14.0+cu130; cuda=13.0; transformers=4.57.3; piper-tts=1.9.0; qwen-tts=0.1.1; python=3.14.5
+Timestamp: 2026-12-14T21:22:21.913704+00:00
+
+Items checked: 80 (40 currency, 40 phone_id_acronym); items containing LF or CR: 0
+piper: 0 of 80 items differ from the stored written sentence (currency 0, phone_id_acronym 0)
+qwen3-tts: 0 of 80 items differ from the stored written sentence (currency 0, phone_id_acronym 0)
+
+Non-ASCII characters present in the checked items (these are the characters an encoding fault could change):
+  U+00A3 POUND SIGN '£': 5 items; utf-8 c2a3
+  U+00A5 YEN SIGN '¥': 5 items; utf-8 c2a5
+  U+20AC EURO SIGN '€': 5 items; utf-8 e282ac
+  U+20B9 INDIAN RUPEE SIGN '₹': 4 items; utf-8 e282b9
+
+Control or non-printing characters in the checked items: none
