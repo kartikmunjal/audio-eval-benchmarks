@@ -24,7 +24,7 @@ if str(ROOT / "src") not in sys.path:
 
 from sfbench.git_guard import ensure_clean_git_tree
 from sfbench.items.schema import Item, read_jsonl
-from sfbench.normalize.parser import score_transcript
+from sfbench.normalize.parser import entity_key, score_transcript
 from sfbench.phase1 import (
     B100_MEMBERS, BOOTSTRAP_RESAMPLES, BOOTSTRAP_SEED, FAMILIES, HELD_OUT_CATEGORY, PRIMARY_CATEGORIES,
     RECOGNIZERS, SAMPLE_SEEDS, attribution, family_fails, git_dirty, runtime_line, source_commit,
@@ -311,6 +311,30 @@ def main() -> int:
             agree_all = sum(1 for item in by_cat[cat] for k in range(N_SAMPLES)
                             if len({pass_[(tts, k, item.id, r)] for r in B100_MEMBERS}) == 1)
             w(f"  {tts:10s} {label(cat):52s} {fmt(agree0, n)} | {fmt(agree_all, n * N_SAMPLES)}")
+    w("")
+
+    # ---- 7. scorer diagnostic (not used in any rate above) ----
+    w("## 7. Scorer diagnostic for names and domain_terms (counts only; no pass rate or attribution uses this)")
+    w("  The frozen scorer passes a names/domain_terms item only if entity_key(whole transcript) equals "
+      "entity_key(target_span). Dev items are carrier sentences, so a transcript that contains the target "
+      "but also other words scores FAIL. Counts below are sample-0 decodes of non-babble clips, all seven recognizers.")
+    w("  tts | category | decodes | frozen scorer pass | target contained in transcript but scored fail")
+    for tts in TTS_NAMES:
+        for cat in ("names", "domain_terms"):
+            decodes = passes = contained_fail = 0
+            for item in by_cat[cat]:
+                if clip_failed(tts, 0, item.id):
+                    continue
+                for rec in RECOGNIZERS:
+                    row = recs[(tts, 0, item.id, rec)]
+                    if row["error"] is not None:
+                        continue
+                    decodes += 1
+                    ok = pass_[(tts, 0, item.id, rec)]
+                    passes += ok
+                    if not ok and entity_key(item.target_span) in entity_key(row["transcript"]):
+                        contained_fail += 1
+            w(f"  {tts} | {cat} | {decodes} | {passes} | {contained_fail}")
     w("")
 
     text = "\n".join(out) + "\n"
