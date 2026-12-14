@@ -15,6 +15,7 @@ from urllib.request import Request, urlopen
 
 from sfbench.items.pronunciations import fold_token, load_cmudict, merge_pronunciations
 from sfbench.phoneme.folding import normalize_ipa
+from sfbench.git_guard import ensure_clean_git_tree
 
 ROOT = Path(__file__).resolve().parents[1]
 WIKIPRON_DIR = ROOT / "data/external/wikipron"
@@ -373,4 +374,5 @@ def build_manifest() -> list[dict]:
 
 
 if __name__ == "__main__":
+    ensure_clean_git_tree(root=ROOT)
     build_manifest()

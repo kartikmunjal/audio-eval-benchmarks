@@ -46,6 +46,8 @@ The reference clip and model revision remain unchanged. CPU loader and missing
 `pyworld` accommodations above remain necessary in this environment. The gate
 report records whether this attempt clears the preregistered threshold.
 
+CosyVoice2-0.5B could not be run correctly in our CPU environment after one documented fix attempt (all 20 sanity-gate clips ran to the length limit with repetitive output, consistent with an integration failure: patched audio loader, stubbed pyworld, no text normalizer). Per PREREG Amendment 7 it is excluded and not benchmarked. This is not a measurement of the model's quality.
+
 ## Gate text
 
 `data/sanity/harvard_lists_1_2.txt` records the 20 sentences in source order.

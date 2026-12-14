@@ -3,10 +3,13 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from sfbench.git_guard import ensure_clean_git_tree
 
 
 def read(path: Path) -> list[dict]:
@@ -73,6 +76,7 @@ def render() -> str:
 
 
 if __name__ == "__main__":
+    ensure_clean_git_tree(root=ROOT)
     report = render()
     path = ROOT / "results/validation/phoneme.txt"
     existing = path.read_text(encoding="utf-8")

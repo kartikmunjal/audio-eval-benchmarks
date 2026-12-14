@@ -18,6 +18,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from sfbench.items.natural_labels import parse_natural_target
+from sfbench.git_guard import ensure_clean_git_tree
 
 DATA = ROOT / "data/heldout/natural.jsonl"
 HANDCHECKS = ROOT / "data/handchecks"
@@ -617,6 +618,7 @@ def score() -> None:
 
 
 def main() -> None:
+    ensure_clean_git_tree(root=ROOT)
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("prepare", help="final evaluation command: prepare blind packet and parser baseline")

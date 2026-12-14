@@ -16,6 +16,7 @@ from sfbench.phoneme.recognizer import MODEL_ID, MODEL_REVISION, Wav2Vec2Phoneme
 from sfbench.phoneme.scoring import select_tau
 from sfbench.items.pronunciations import load_cmudict
 from sfbench.systems.local import WHISPER_MODEL, WHISPER_REVISION, WhisperSmallRecognizer
+from sfbench.git_guard import ensure_clean_git_tree
 
 MANIFEST = ROOT / "data/validation_audio_v2/manifest.jsonl"
 CALIBRATION = ROOT / "results/validation/phoneme_v2_calibration.jsonl"
@@ -185,6 +186,7 @@ def validate_once() -> bool:
 
 
 if __name__ == "__main__":
+    ensure_clean_git_tree(root=ROOT)
     if len(sys.argv) != 2 or sys.argv[1] not in {"calibrate", "validate"}:
         raise SystemExit("usage: score_phoneme_v2.py calibrate|validate")
     if sys.argv[1] == "calibrate":

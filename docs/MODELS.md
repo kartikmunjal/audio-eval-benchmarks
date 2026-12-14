@@ -55,6 +55,12 @@ not committed.
 
 ## Amendment 5 open Phase 1a systems
 
+The Amendment 7 sanity gate excludes CosyVoice2 after one documented CPU
+integration fix attempt. It is retained in this inventory for provenance but is
+disabled in the Phase 1a TTS configuration:
+
+CosyVoice2-0.5B could not be run correctly in our CPU environment after one documented fix attempt (all 20 sanity-gate clips ran to the length limit with repetitive output, consistent with an integration failure: patched audio loader, stubbed pyworld, no text normalizer). Per PREREG Amendment 7 it is excluded and not benchmarked. This is not a measurement of the model's quality.
+
 The Qwen3-TTS checkpoint is `Qwen/Qwen3-TTS-12Hz-0.6B-Base`, source
 `https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base`, revision
 `5d83992436eae1d760afd27aff78a71d676296fc`, Apache-2.0. Its voice cloning
@@ -71,8 +77,10 @@ submodule is pinned by that checkout (MIT).
 
 Moonshine uses `UsefulSensors/moonshine-base`, source
 `https://huggingface.co/UsefulSensors/moonshine-base`, revision
-`7a73d8d55ac0ba2ef3ae761593f6784b51f96dcf`, MIT. All three models are loaded
-locally and run on CPU in float32. Inference versions here are PyTorch
+`7a73d8d55ac0ba2ef3ae761593f6784b51f96dcf`, MIT. Moonshine and Qwen3-TTS are
+loaded locally and run on CPU in float32. CosyVoice2 remains in the model
+inventory solely for provenance and is disabled from Phase 1a. Inference
+versions here are PyTorch
 `2.11.0+cpu`, Transformers `4.57.3`, PEFT `0.17.1`, Qwen TTS `0.1.1`, and
 CosyVoice source at the commit above. Piper uses `piper-tts 1.9.0`; Moonshine
 uses the same pinned Transformers runtime. The optional CosyVoice WeText
@@ -163,3 +171,16 @@ recorded above.
 | --- | --- | --- | --- |
 | `data/reference/libritts-r-1089.wav` | https://huggingface.co/datasets/pharaouk/libritts_r/resolve/9725807a9c85b52a5aba775d9c4be780b37d82bd/ (LibriTTS-R test-clean, speaker 1089, `1089_134686_000002_000001.wav`; original corpus https://openslr.org/141/) | `9725807a9c85b52a5aba775d9c4be780b37d82bd` | `5a6192d37d246e42523614dc3ed7999078e17774b44a250f31dbd3624048bbb0` |
 | `data/reference/libritts-r-1089-transcript.txt` | https://huggingface.co/datasets/pharaouk/libritts_r/resolve/9725807a9c85b52a5aba775d9c4be780b37d82bd/ (matching row transcript; CC BY 4.0) | `9725807a9c85b52a5aba775d9c4be780b37d82bd` | `25584f42d33f4c3356eb717ae11ecb356b662e887e55b5d09b66726884ae5677` |
+
+### Current CPU inference environment (2026-12-14)
+
+The phase 1a sanity gate ran under Python 3.14 on CPU: PyTorch `2.11.0+cpu`,
+TorchAudio `2.11.0+cpu`, Transformers `4.57.3`, PEFT `0.17.1`, Qwen TTS
+`0.1.1`, Piper TTS `1.9.0`; CUDA was unavailable. Earlier setup notes recorded
+PyTorch `2.14.0+cpu` and Transformers `5.27.0`. Qwen TTS `0.1.1` forced the
+Transformers change: its installed package metadata says
+`Requires-Dist: transformers==4.57.3`. The TorchAudio CPU binary was paired
+with the matching PyTorch `2.11.0+cpu` build; the previous Torch/TorchAudio
+combination was incompatible for audio loading. This CPU environment is for
+setup and sanity gating; Amendment 7 requires phase 1 synthesis and recognition
+to use a single CUDA GPU machine.

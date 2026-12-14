@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from sfbench.items.pronunciations import fold_token, load_cmudict, lookup_many_tsv
 from sfbench.systems.local import WhisperSmallRecognizer
+from sfbench.git_guard import ensure_clean_git_tree
 
 OUT = ROOT / "data/validation_audio_v2"
 MANIFEST = OUT / "manifest.jsonl"
@@ -227,4 +228,5 @@ def build() -> list[dict]:
 
 
 if __name__ == "__main__":
+    ensure_clean_git_tree(root=ROOT)
     build()

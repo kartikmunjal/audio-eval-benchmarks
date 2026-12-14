@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import gc
+import argparse
 from pathlib import Path
 import shutil
 import statistics
@@ -18,7 +19,6 @@ from sfbench.items.schema import Item, read_jsonl
 from sfbench.systems.local import PiperTTS, WhisperSmallRecognizer
 from sfbench.systems.phase1a import (
     B100WhisperRecognizer,
-    CosyVoice2TTS,
     MoonshineRecognizer,
     Qwen3TTSTTS,
 )
@@ -29,7 +29,6 @@ SAMPLE_CATEGORIES = ("names", "domain_terms", "numbers", "dates_times", "currenc
 PLANNED_TEST_ITEMS = 360  # 60 per category per PREREG's six categories.
 TTS_SPEECH_SYSTEMS = (
     ("piper", lambda: PiperTTS(binary=ROOT / ".venv" / "bin" / "piper")),
-    ("cosyvoice2", CosyVoice2TTS),
     ("qwen3-tts", Qwen3TTSTTS),
 )
 ASR_SYSTEMS = (
@@ -61,7 +60,10 @@ def _load(system: Any) -> None:
         system.load()
 
 
-def run() -> int:
+def run(*, allow_dirty: bool = False) -> int:
+    from sfbench.git_guard import ensure_clean_git_tree
+
+    ensure_clean_git_tree(root=ROOT, allow_dirty=allow_dirty, smoke=True)
     items = select_items()
     dev_count = len(read_jsonl(DEV_PATH))
     print(f"Smoke items: {len(items)} of {dev_count} dev items")
@@ -179,4 +181,6 @@ def run() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(run())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--allow-dirty", action="store_true", help="run this smoke on a dirty tree; output is not an official result")
+    raise SystemExit(run(allow_dirty=parser.parse_args().allow_dirty))

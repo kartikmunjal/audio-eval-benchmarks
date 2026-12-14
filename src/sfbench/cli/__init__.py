@@ -12,6 +12,7 @@ from sfbench.items.schema import Item, read_jsonl
 from sfbench.items.operations import freeze_reviewed_items
 from sfbench.items.overlap import check_natural_against_controlled, check_training_overlaps
 from sfbench.normalize.cases import validate_cases
+from sfbench.git_guard import ensure_clean_git_tree
 from sfbench.systems.smoke import run_smoke
 from sfbench.phoneme.scoring import calibrate as calibrate_phoneme, validate as validate_phoneme
 
@@ -93,6 +94,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     smoke = top.add_parser("smoke", help="run ten local Piper to Whisper smoke items from dev")
     smoke.add_argument("--voice", default="default")
+    smoke.add_argument("--allow-dirty", action="store_true", help="allow a dirty-tree smoke; it is not an official result")
 
     phoneme = top.add_parser("phoneme", help="calibrate and validate phoneme error scoring")
     phoneme_commands = phoneme.add_subparsers(dest="phoneme_command", required=True)
@@ -147,6 +149,7 @@ def main(argv: list[str] | None = None) -> None:
         except (FileNotFoundError, ValueError) as exc:
             parser.error(str(exc))
     elif args.command == "smoke":
+        ensure_clean_git_tree(allow_dirty=args.allow_dirty, smoke=True)
         rows = run_smoke(DEFAULT_DEV_PATH, voice=args.voice)
         print("smoke test, not a result")
         print(_format_table(["item_id", "category", "tts", "tts_version", "recognizer", "asr_version", "transcript", "score"],
@@ -156,11 +159,13 @@ def main(argv: list[str] | None = None) -> None:
         if any(row["score"].startswith("BLOCKED:") for row in rows):
             raise SystemExit(1)
     elif args.command == "phoneme" and args.phoneme_command == "calibrate":
+        ensure_clean_git_tree()
         try:
             calibrate_phoneme()
         except (FileNotFoundError, ValueError, RuntimeError) as exc:
             parser.error(str(exc))
     elif args.command == "phoneme" and args.phoneme_command == "validate":
+        ensure_clean_git_tree()
         try:
             passed = validate_phoneme()
             if not passed:

@@ -179,7 +179,7 @@ class Qwen3TTSTTS:
 
 
 class CosyVoice2TTS:
-    """Pinned CosyVoice2 CPU voice-clone model."""
+    """Archived pinned loader; disabled from active Phase 1a configuration by Amendment 7 gate."""
 
     name = "FunAudioLLM/CosyVoice2-0.5B"
 

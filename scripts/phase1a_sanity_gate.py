@@ -22,7 +22,8 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from sfbench.systems.local import PiperTTS, WhisperSmallRecognizer
-from sfbench.systems.phase1a import CosyVoice2TTS, Qwen3TTSTTS
+from sfbench.systems.phase1a import Qwen3TTSTTS
+from sfbench.git_guard import ensure_clean_git_tree
 
 SEED = 20261213
 SENTENCE_PATH = ROOT / "data" / "sanity" / "harvard_lists_1_2.txt"
@@ -30,7 +31,6 @@ OUTPUT_PATH = ROOT / "results" / "phase1" / "sanity_gate.txt"
 AUDIO_DIR = ROOT / "cache" / "phase1a-sanity"
 TTS_FACTORIES = (
     ("Piper en_US-lessac-medium", lambda: PiperTTS(binary=ROOT / ".venv" / "bin" / "piper")),
-    ("CosyVoice2-0.5B", CosyVoice2TTS),
     ("Qwen3-TTS-12Hz-0.6B-Base", Qwen3TTSTTS),
 )
 
@@ -98,6 +98,7 @@ def source_commit() -> str:
 
 
 def run() -> int:
+    ensure_clean_git_tree(root=ROOT)
     rows = sentences()
     sentence_bytes = SENTENCE_PATH.read_bytes()
     fingerprint = hashlib.sha256(sentence_bytes).hexdigest()
