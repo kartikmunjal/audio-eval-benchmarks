@@ -385,7 +385,7 @@ def main() -> int:
             for item in by_cat[cat]:
                 counts[attributed(tts, 0, item.id, old)] += 1
             w(f"  {tts} | {label(cat)} | {len(by_cat[cat])} | {counts['tts']} | {counts['recognizer']} | {counts['clean']}")
-    w("### A.3 Changed outcomes: sample-0 recognizer decodes whose pass/fail differs between the two scorers")
+    w("### A.3 Pass totals under each scorer: sample-0 recognizer decodes (seven recognizers x 40 items per cell) that pass")
     w("  tts | category | decodes | superseded pass | Amendment 9 pass")
     for tts in TTS_NAMES:
         for cat in CATEGORIES:
