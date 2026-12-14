@@ -104,6 +104,7 @@ def main() -> int:
     parser.add_argument("--out-dir", default=str(ROOT / "results" / "phase1"))
     args = parser.parse_args()
     ensure_clean_git_tree(root=ROOT)
+    start_commit, start_dirty = source_commit(ROOT), git_dirty(ROOT)  # before any output is written
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -187,7 +188,7 @@ def main() -> int:
       "in these items.")
     w("Not covered: how the Piper child process decodes its stdin and how each engine's own front end treats the "
       "characters after they are received. The run set PYTHONUTF8=1 for the driver and its children.")
-    w(f"Git commit: {source_commit(ROOT)}; git dirty: {'yes' if git_dirty(ROOT) else 'no'}")
+    w(f"Git commit: {start_commit}; git dirty at start: {'yes' if start_dirty else 'no'}")
     w(f"Runtime: {runtime_line()}")
     w(f"Timestamp: {datetime.now(timezone.utc).isoformat()}")
     w("")
