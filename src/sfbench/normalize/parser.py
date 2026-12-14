@@ -68,26 +68,29 @@ def _entity_tokens(text: str) -> list[str]:
 
 
 def _currency_tokens(text: str) -> list[str]:
-    """Keep numeric punctuation together while finding candidate currency spans."""
-    tokens = re.findall(r"[A-Za-z]+(?:['’][A-Za-z]+)*|\d[\d.,]*|[€$£₹¥]|&", text)
-    return [token.rstrip(".") if token[:1].isdigit() else token for token in tokens]
+    """Keep currency prefixes and numeric punctuation together in candidate spans."""
+    token_pattern = r"(?:US\$|A\$|C\$|CHF|CAD|AUD|EUR|USD|GBP|INR|JPY|[€$£₹¥])|[A-Za-z]+(?:['’][A-Za-z]+)*|\d[\d.,]*|&"
+    tokens = re.findall(token_pattern, text, flags=re.I)
+    return [token.rstrip(".,") if token[:1].isdigit() else token for token in tokens]
 
 
-def _currency_value_in_transcript(transcript: str, item: Item) -> str | None:
-    """Try bounded transcript windows so carrier words do not hide a currency value."""
+def _currency_values_in_transcript(transcript: str) -> list[str]:
+    """Extract candidate currency values after dropping carrier fillers and punctuation."""
     tokens = _currency_tokens(transcript)
     if not tokens:
-        return None
-    # Spoken currency forms can expand a compact written amount into major/minor
-    # units (for example, “108,662 euros and 25 cents”).
-    max_window = min(len(tokens), 12)
-    for width in range(1, max_window + 1):
+        return []
+    fillers = {"the", "invoice", "amount", "is", "um", "uh", "please", "total", "as", "agreed"}
+    tokens = [token for token in tokens if token.casefold() not in fillers]
+    values: list[str] = []
+    # Search every token-bounded span; this includes compact written amounts
+    # and expanded spoken major/minor-unit forms.
+    for width in range(1, len(tokens) + 1):
         for start in range(len(tokens) - width + 1):
             candidate = " ".join(tokens[start:start + width])
             parsed = _currency_value(candidate)
-            if _currency_matches(parsed, item.value):
-                return parsed
-    return None
+            if parsed is not None and parsed not in values:
+                values.append(parsed)
+    return values
 
 
 def _currency_matches(parsed: str | None, expected: str) -> bool:
@@ -588,10 +591,9 @@ def score_transcript(transcript: str, item: Item) -> bool:
     if item.category in {"names", "domain_terms"}:
         target = entity_key(item.target_span)
         tokens = _entity_tokens(transcript)
-        target_token_count = len(_entity_tokens(item.target_span))
-        if not tokens or not target_token_count:
+        if not tokens:
             return False
-        for width in range(1, min(len(tokens), target_token_count + 2) + 1):
+        for width in range(1, len(tokens) + 1):
             for start in range(len(tokens) - width + 1):
                 if entity_key(" ".join(tokens[start:start + width])) == target:
                     return True
@@ -606,7 +608,9 @@ def score_transcript(transcript: str, item: Item) -> bool:
         except InvalidOperation:
             return False
     if item.category == "currency":
-        return _currency_matches(parsed, item.value) or _currency_value_in_transcript(transcript, item) is not None
+        return (_currency_matches(parsed, item.value)
+                or any(_currency_matches(candidate, item.value)
+                       for candidate in _currency_values_in_transcript(transcript)))
     if item.category == "dates_times" and parsed is not None:
         if ":" in item.value and re.search(r"\b(?:am|pm)\b", item.target_span, re.I):
             if not re.search(r"\b(?:am|pm|a\s*\.?\s*m\.?|p\s*\.?\s*m\.?)\b", transcript, re.I):

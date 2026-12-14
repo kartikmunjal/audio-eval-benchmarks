@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from sfbench.items.schema import Item
-from .parser import _currency_value_in_transcript, _phone_equal, entity_key, normalize_transcript, score_transcript
+from .parser import _currency_values_in_transcript, _phone_equal, entity_key, normalize_transcript, score_transcript
 
 REQUIRED_FIELDS = {"case_id", "item_id", "transcript", "proposed_value", "expected_pass", "checked", "exclude", "author"}
 OPTIONAL_FIELDS = {"exclude_reason", "note", "original_proposed_value", "verifier"}
@@ -78,7 +78,8 @@ def _values_equal(parsed: str | None, proposed: str, category: str) -> bool:
 
 
 def validate_cases(cases_path: str | Path, reviewed_items: list[Item],
-                   categories: set[str] | None = None) -> bool:
+                   categories: set[str] | None = None,
+                   minimum_per_category: int = 20) -> bool:
     """Score checked, non-excluded cases against their expected outcomes."""
     items_by_id = {item.id: item for item in reviewed_items}
     cases = read_cases(cases_path)
@@ -105,10 +106,11 @@ def validate_cases(cases_path: str | Path, reviewed_items: list[Item],
             item = items_by_id[case["item_id"]]
             actual = score_transcript(case["transcript"], item)
             parsed = normalize_transcript(case["transcript"], item)
-            if category == "currency":
-                parsed = _currency_value_in_transcript(case["transcript"], item)
             value_match = (not case["expected_pass"] or category not in VALUE_CATEGORIES
-                           or _values_equal(parsed, case["proposed_value"], category))
+                           or (any(_values_equal(candidate, case["proposed_value"], category)
+                                   for candidate in _currency_values_in_transcript(case["transcript"]))
+                               if category == "currency"
+                               else _values_equal(parsed, case["proposed_value"], category)))
             agrees = actual == case["expected_pass"] and value_match
             if agrees:
                 outcomes[category]["passes"] += 1
@@ -126,10 +128,10 @@ def validate_cases(cases_path: str | Path, reviewed_items: list[Item],
     report_categories = sorted(categories if categories is not None else Item.CATEGORIES)
     for category in report_categories:
         count = len(usable[category])
-        if count < 20:
+        if count < minimum_per_category:
             passed = False
         agreement = max(0.0, 100.0 * (count - errors[category]) / count) if count else 0.0
-        gate = count >= 20 and agreement >= 95.0
+        gate = count >= minimum_per_category and agreement >= 95.0
         passed &= gate
         stats = outcomes[category]
         print(f"{category}: {agreement:.2f}% ({count} usable; passes={stats['passes']}, fails={stats['fails']}, false_passes={stats['false_passes']}, false_fails={stats['false_fails']}, skipped={skipped[category]}), {'PASS' if gate else 'FAIL'}")
