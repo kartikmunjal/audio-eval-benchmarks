@@ -181,3 +181,15 @@ Inspection of the unreviewed natural-split draft (commit 473b787) found: currenc
 6. At most one item per entity, term or acronym across the whole split.
 7. Rater packets use random opaque ids and shuffled order; the id-to-item mapping is kept out of every rater's input.
 The selection funnel is reported again, in order, on one base. The split stays evaluation-only and scope-limited to spans the parser can read.
+
+## Amendment 7 (2026-12-13, after the phase 1a smoke run, before any dev-split data)
+
+The 5-item smoke run showed CosyVoice2 output with repetitive or garbled transcripts and very slow synthesis, possibly caused by compatibility workarounds in our integration rather than by the model. CPU-only timing (about 51 hours for dev) was also impractical. Changes:
+
+1. TTS sanity gate. Before any TTS enters phase 1, it synthesizes Harvard sentences lists 1 and 2 (20 sentences, IEEE 1969, public domain) with the Amendment 5 voice settings. It passes if frozen whisper-small (97ff8e2b) reaches pooled WER at most 10% and no clip exceeds the babble limit. A TTS that fails after one documented fix attempt is excluded and reported as excluded; it is never benchmarked in a known-broken state.
+
+2. Babble limit. Expected duration = characters / 15 per second. A clip longer than 3x expected duration (minimum 3 s) is a TTS failure (babble) for every recognizer and is not decoded. Recognizer max_new_tokens = 3x the reference token count plus 10. Babble and truncation rates are reported per TTS.
+
+3. Compute. All phase 1 synthesis and recognition runs on one CUDA GPU machine, recorded with its GPU model, driver, CUDA and package versions. Nothing is mixed across machines. Model files must pass the same sha256 checks there.
+
+Nothing else in Amendment 5 changes.
