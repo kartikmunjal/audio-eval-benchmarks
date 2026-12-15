@@ -244,7 +244,9 @@ def main() -> int:
     for phase, value in sorted(seconds.items()):
         w(f"  {phase}: {value:.0f} s")
     w(f"Timestamp: {datetime.now(timezone.utc).isoformat()}")
-    w("Command: " + Path(sys.executable).relative_to(ROOT).as_posix() + f" scripts/phase1_final_report.py --split {args.split}")
+    exe = Path(sys.executable)
+    w("Command: " + (exe.relative_to(ROOT).as_posix() if exe.is_relative_to(ROOT) else exe.name)
+      + f" scripts/phase1_final_report.py --split {args.split}")
     w("Phoneme error rate: not computed. Dev results informed engineering only; no rule changed after seeing this split.")
     w("")
 
