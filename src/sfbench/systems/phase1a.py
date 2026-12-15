@@ -11,7 +11,7 @@ import types
 from typing import Any
 
 from .local import WHISPER_REVISION, track_generate, whisper_hit_cap
-from ..phase1 import PRIMARY_SEED
+from ..phase1 import PRIMARY_SEED, qwen_max_new_tokens, synthesis_stop_seconds
 from .manifest import PROJECT_ROOT, listed_model_files, verify_model_files
 
 WHISPER_DIR = PROJECT_ROOT / "models" / "whisper-small"
@@ -202,6 +202,7 @@ class Qwen3TTSTTS:
         verify_model_files([REFERENCE_AUDIO, REFERENCE_TEXT_PATH])
         self.version = f"revision:{QWEN_TTS_REVISION};device:{_device()};dtype:float32"
         self._model: Any | None = None
+        self.last_synth: dict[str, Any] = {}
 
     def load(self) -> None:
         if self._model is None:
@@ -225,14 +226,24 @@ class Qwen3TTSTTS:
         del voice
         self.load()
         seed_everything(seed)
+        # Amendment 10.4: stop once the generated audio reaches 1.2 x the babble limit. Any clip past the
+        # limit already fails, so the stop is outcome-neutral. Nothing else about generation changes.
+        cap_tokens = qwen_max_new_tokens(text)
         audio, sample_rate = self._model.generate_voice_clone(
             text=text,
             language="English",
             ref_audio=str(REFERENCE_AUDIO),
             ref_text=_reference_text(),
+            max_new_tokens=cap_tokens,
         )
+        wav = np.asarray(audio[0], dtype=np.float32)
+        stop_samples = int(round(synthesis_stop_seconds(text) * sample_rate))
+        self.last_synth = {"cap_tokens": cap_tokens, "generated_samples": int(wav.shape[0]),
+                           "stop_samples": stop_samples, "stopped": bool(wav.shape[0] >= stop_samples)}
+        if wav.shape[0] > stop_samples:
+            wav = wav[:stop_samples]
         output = _new_wav()
-        sf.write(output, np.asarray(audio[0], dtype=np.float32), sample_rate)
+        sf.write(output, wav, sample_rate)
         return output
 
 

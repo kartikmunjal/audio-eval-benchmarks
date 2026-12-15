@@ -84,7 +84,8 @@ def free_gpu() -> None:
         pass
 
 
-def synth_phase(items: list[Item], manifest: Path, audio_root: Path, events: Path) -> None:
+def synth_phase(items: list[Item], manifest: Path, audio_root: Path, events: Path,
+                seeds: tuple[int, ...] = SAMPLE_SEEDS) -> None:
     import soundfile as sf
 
     done = {(r["tts"], r["sample"], r["item_id"]) for r in read_rows(manifest)
@@ -94,9 +95,9 @@ def synth_phase(items: list[Item], manifest: Path, audio_root: Path, events: Pat
         ("qwen3-tts", Qwen3TTSTTS),
     ]
     for tts_name, factory in factories:
-        pending = [(k, seed, item) for k, seed in enumerate(SAMPLE_SEEDS) for item in items
+        pending = [(k, seed, item) for k, seed in enumerate(seeds) for item in items
                    if (tts_name, k, item.id) not in done]
-        print(f"TTS {tts_name}: {len(pending)} of {len(SAMPLE_SEEDS) * len(items)} clips to synthesize", flush=True)
+        print(f"TTS {tts_name}: {len(pending)} of {len(seeds) * len(items)} clips to synthesize", flush=True)
         if not pending:
             continue
         instance = factory()
@@ -133,6 +134,8 @@ def synth_phase(items: list[Item], manifest: Path, audio_root: Path, events: Pat
                     "duration": duration, "limit": babble_limit_seconds(item.written),
                     "babble": is_babble(duration, item.written), "synth_seconds": seconds, "error": None,
                 })
+                if tts_name == "qwen3-tts":  # Amendment 10.4 stop record
+                    row["qwen_stop"] = dict(getattr(instance, "last_synth", {}) or {})
             except Exception as exc:  # recorded, never silently skipped
                 destination.unlink(missing_ok=True)
                 row.update({"path": None, "sha256": None, "duration": None, "limit": babble_limit_seconds(item.written),

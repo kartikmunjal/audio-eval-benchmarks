@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from importlib.metadata import PackageNotFoundError, version as _package_version
 from pathlib import Path
 import re
@@ -42,6 +43,22 @@ def babble_limit_seconds(text: str) -> float:
 
 def is_babble(duration_seconds: float, text: str) -> bool:
     return duration_seconds > babble_limit_seconds(text)
+
+
+# Amendment 10.4: Qwen3-TTS synthesis stops once the generated audio reaches 1.2 x the babble limit.
+# The 12 Hz codec emits one frame per 1920 samples at 24 kHz, so one generated token is 0.08 s of audio.
+BABBLE_STOP_FACTOR = 1.2
+QWEN_SECONDS_PER_TOKEN = 1920 / 24000
+
+
+def synthesis_stop_seconds(text: str) -> float:
+    """Amendment 10.4: audio length at which Qwen3-TTS synthesis is stopped."""
+    return BABBLE_STOP_FACTOR * babble_limit_seconds(text)
+
+
+def qwen_max_new_tokens(text: str) -> int:
+    """Smallest token count whose audio reaches the Amendment 10.4 stop length."""
+    return math.ceil(round(synthesis_stop_seconds(text) / QWEN_SECONDS_PER_TOKEN, 6))
 
 
 def decode_cap(reference_text: str) -> int:
