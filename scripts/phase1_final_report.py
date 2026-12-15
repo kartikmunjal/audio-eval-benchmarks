@@ -328,12 +328,18 @@ def main() -> int:
       "written for rupees. For each decode, the transcript is rewritten only inside this analysis ('9 p.m.' to "
       "'9:00 p.m.'; 'Rs' before a digit to the rupee sign) and scored by the same unchanged scorer. 'Affected' = the "
       "primary verdict is FAIL and the rewritten transcript passes. 'Pattern present' counts decodes whose transcript "
-      "matches the pattern at all. Sensitivity rate = primary passes + affected decodes. Primary rates are the ones in "
+      "matches the pattern at all. Sensitivity rate = primary passes + affected decodes (a decode passes if it passes as written or after the rewrite). Primary rates are the ones in "
       "sections 1 and 2; the sensitivity rates are exploratory and replace nothing.")
-    sens = {"dates_times": build(time_with_minutes, "dates_times"), "currency": build(rs_as_rupee_sign, "currency")}
+    rewritten = {"dates_times": build(time_with_minutes, "dates_times"), "currency": build(rs_as_rupee_sign, "currency")}
+    # Sensitivity verdict = primary pass OR rewritten pass, so a decode never goes from pass to fail.
+    sens = {cat: {key: pass_[key] or table[key] for key in pass_} for cat, table in rewritten.items()}
     patterns = {"dates_times": TIME_NO_MINUTES, "currency": RS_RUPEES}
     for cat in ("dates_times", "currency"):
         w(f"### {cat} (pattern {'A' if cat == 'dates_times' else 'B'}), n={len(by_cat[cat])}")
+        broken = sum(1 for tts in TTS_NAMES for item in by_cat[cat] for rec in RECOGNIZERS
+                     if pass_[(tts, item.id, rec)] and not rewritten[cat][(tts, item.id, rec)])
+        w(f"  Decodes that pass as written but would fail after the rewrite (ignored: the sensitivity verdict is "
+          f"primary pass OR rewritten pass): {broken}")
         w("  tts | recognizer | pattern present | affected (false fails) | primary rate | sensitivity rate")
         for tts in TTS_NAMES:
             for rec in RECOGNIZERS:
