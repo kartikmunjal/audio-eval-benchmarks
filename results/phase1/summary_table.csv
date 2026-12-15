@@ -1,0 +1,348 @@
+table,split,scorer,tts,category,unit,variant,metric,value,numerator,denominator,ci_lo,ci_hi,p_one_sided,verdict,note,source_file
+natural_agreement,,,,,,,Cohen kappa parser / Qwen,"0.616229 (95% bootstrap CI 0.559561, 0.669168; n=335)",,,,,,,,results/validation/natural_agreement.txt
+natural_agreement,,,,,,,Cohen kappa parser / Claude,"0.960478 (95% bootstrap CI 0.935262, 0.981959; n=335)",,,,,,,,results/validation/natural_agreement.txt
+natural_agreement,,,,,,,Cohen kappa Qwen / Claude,"0.643515 (95% bootstrap CI 0.587644, 0.695316; n=335)",,,,,,,,results/validation/natural_agreement.txt
+natural_agreement,,,,,,,Fleiss kappa,"0.737886 (95% bootstrap CI 0.697811, 0.774805; n=335)",,,,,,,,results/validation/natural_agreement.txt
+natural_agreement,,,,,,,Pooled three-way exact value agreement,"0.803493 (95% bootstrap CI 0.751092, 0.851528; n=229)",,,,,,,,results/validation/natural_agreement.txt
+h1_v1,test,v1 (primary),,,pair,as scored,share,0.4937,1134,2297,0.4676,0.5315,0.5853,FAIL,"currency, names",results/phase1/test_report.txt
+h1_v1,test,v1 (primary),,,not-clean,as scored,share,0.4693,176,375,0.4496,0.5052,0.9573,FAIL,"currency, names",results/phase1/test_report.txt
+h1_v1,natural,v1 (primary); INVALID as scored (Amendment 12.1),,,pair,as scored,share,0.5734,977,1704,0.5397,0.6260,0.0000,PASS,"numbers, dates_times",results/phase1/natural_report.txt
+h1_v1,natural,v1 (primary); INVALID as scored (Amendment 12.1),,,not-clean,as scored,share,0.5662,154,272,0.5284,0.6125,0.0000,PASS,"numbers, dates_times",results/phase1/natural_report.txt
+h1_v1_sensitivity,test,"v1 (primary scorer, Amendment 11 variants)",,,pair,baseline,share,0.4937,1134,2297,0.4676,0.5315,0.5853,FAIL,"currency, names",results/phase1/h1_sensitivity.txt
+h1_v1_sensitivity,test,"v1 (primary scorer, Amendment 11 variants)",,,pair,(a) all-numeric date items excluded,share,0.5742,1134,1975,0.5368,0.6168,0.0000,PASS,"currency, names",results/phase1/h1_sensitivity.txt
+h1_v1_sensitivity,test,"v1 (primary scorer, Amendment 11 variants)",,,pair,(b) Amendment 10.2 false fails counted as passes,share,0.4892,1114,2277,0.4640,0.5276,0.6769,FAIL,"currency, names",results/phase1/h1_sensitivity.txt
+h1_v1_sensitivity,test,"v1 (primary scorer, Amendment 11 variants)",,,pair,(c) both,share,0.5698,1114,1955,0.5328,0.6126,0.0000,PASS,"currency, names",results/phase1/h1_sensitivity.txt
+h1_v1_sensitivity,test,"v1 (primary scorer, Amendment 11 variants)",,,not-clean,baseline,share,0.4693,176,375,0.4496,0.5052,0.9573,FAIL,"currency, names",results/phase1/h1_sensitivity.txt
+h1_v1_sensitivity,test,"v1 (primary scorer, Amendment 11 variants)",,,not-clean,(a) all-numeric date items excluded,share,0.5350,176,329,0.5094,0.5747,0.0052,PASS,"currency, names",results/phase1/h1_sensitivity.txt
+h1_v1_sensitivity,test,"v1 (primary scorer, Amendment 11 variants)",,,not-clean,(b) Amendment 10.2 false fails counted as passes,share,0.4665,174,373,0.4485,0.5027,0.9678,FAIL,"names, currency",results/phase1/h1_sensitivity.txt
+h1_v1_sensitivity,test,"v1 (primary scorer, Amendment 11 variants)",,,not-clean,(c) both,share,0.5321,174,327,0.5075,0.5723,0.0078,PASS,"names, currency",results/phase1/h1_sensitivity.txt
+h1_v1_sensitivity,natural,"v1 (primary scorer, Amendment 11 variants); INVALID as scored (Amendment 12.1)",,,pair,baseline,share,0.5734,977,1704,0.5397,0.6260,0.0000,PASS,"numbers, dates_times",results/phase1/h1_sensitivity.txt
+h1_v1_sensitivity,natural,"v1 (primary scorer, Amendment 11 variants); INVALID as scored (Amendment 12.1)",,,pair,(a) all-numeric date items excluded,share,0.5734,977,1704,0.5397,0.6260,0.0000,PASS,"numbers, dates_times",results/phase1/h1_sensitivity.txt
+h1_v1_sensitivity,natural,"v1 (primary scorer, Amendment 11 variants); INVALID as scored (Amendment 12.1)",,,pair,(b) Amendment 10.2 false fails counted as passes,share,0.5734,977,1704,0.5397,0.6260,0.0000,PASS,"numbers, dates_times",results/phase1/h1_sensitivity.txt
+h1_v1_sensitivity,natural,"v1 (primary scorer, Amendment 11 variants); INVALID as scored (Amendment 12.1)",,,pair,(c) both,share,0.5734,977,1704,0.5397,0.6260,0.0000,PASS,"numbers, dates_times",results/phase1/h1_sensitivity.txt
+h1_v1_sensitivity,natural,"v1 (primary scorer, Amendment 11 variants); INVALID as scored (Amendment 12.1)",,,not-clean,baseline,share,0.5662,154,272,0.5284,0.6125,0.0000,PASS,"numbers, dates_times",results/phase1/h1_sensitivity.txt
+h1_v1_sensitivity,natural,"v1 (primary scorer, Amendment 11 variants); INVALID as scored (Amendment 12.1)",,,not-clean,(a) all-numeric date items excluded,share,0.5662,154,272,0.5284,0.6125,0.0000,PASS,"numbers, dates_times",results/phase1/h1_sensitivity.txt
+h1_v1_sensitivity,natural,"v1 (primary scorer, Amendment 11 variants); INVALID as scored (Amendment 12.1)",,,not-clean,(b) Amendment 10.2 false fails counted as passes,share,0.5662,154,272,0.5284,0.6125,0.0000,PASS,"numbers, dates_times",results/phase1/h1_sensitivity.txt
+h1_v1_sensitivity,natural,"v1 (primary scorer, Amendment 11 variants); INVALID as scored (Amendment 12.1)",,,not-clean,(c) both,share,0.5662,154,272,0.5284,0.6125,0.0000,PASS,"numbers, dates_times",results/phase1/h1_sensitivity.txt
+pass_rate,test,v1 (primary),piper,names,whisper,,pass rate (CI),"31.7% (19/60) [20.0, 43.3]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),piper,names,moonshine,,pass rate (CI),"30.0% (18/60) [18.3, 41.7]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),piper,names,all families,,pass rate (CI),"23.3% (14/60) [13.3, 35.0]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),piper,domain_terms,whisper,,pass rate (CI),"43.3% (26/60) [31.7, 55.0]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),piper,domain_terms,moonshine,,pass rate (CI),"33.3% (20/60) [21.7, 45.0]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),piper,domain_terms,all families,,pass rate (CI),"31.7% (19/60) [20.0, 43.3]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),piper,numbers,whisper,,pass rate (CI),"93.3% (56/60) [86.7, 98.3]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),piper,numbers,moonshine,,pass rate (CI),"86.7% (52/60) [78.3, 95.0]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),piper,numbers,all families,,pass rate (CI),"80.0% (48/60) [70.0, 90.0]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),piper,dates_times,whisper,,pass rate (CI),"40.0% (24/60) [28.3, 51.7]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),piper,dates_times,moonshine,,pass rate (CI),"55.0% (33/60) [41.7, 66.7]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),piper,dates_times,all families,,pass rate (CI),"38.3% (23/60) [26.7, 50.0]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),piper,currency,whisper,,pass rate (CI),"51.7% (31/60) [38.3, 65.0]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),piper,currency,moonshine,,pass rate (CI),"53.3% (32/60) [40.0, 66.7]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),piper,currency,all families,,pass rate (CI),"46.7% (28/60) [33.3, 60.0]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),piper,phone_id_acronym,whisper,,pass rate (CI),"1.7% (1/60) [0.0, 5.0]",,,,,,,"(INVALID, Amendment 10.1)",results/phase1/test_report.txt
+pass_rate,test,v1 (primary),piper,phone_id_acronym,moonshine,,pass rate (CI),"15.0% (9/60) [6.7, 25.0]",,,,,,,"(INVALID, Amendment 10.1)",results/phase1/test_report.txt
+pass_rate,test,v1 (primary),piper,phone_id_acronym,all families,,pass rate (CI),"1.7% (1/60) [0.0, 5.0]",,,,,,,"(INVALID, Amendment 10.1)",results/phase1/test_report.txt
+pass_rate,test,v1 (primary),qwen3-tts,names,whisper,,pass rate (CI),"38.3% (23/60) [26.7, 50.0]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),qwen3-tts,names,moonshine,,pass rate (CI),"31.7% (19/60) [20.0, 43.3]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),qwen3-tts,names,all families,,pass rate (CI),"30.0% (18/60) [18.3, 41.7]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),qwen3-tts,domain_terms,whisper,,pass rate (CI),"53.3% (32/60) [41.7, 66.7]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),qwen3-tts,domain_terms,moonshine,,pass rate (CI),"43.3% (26/60) [31.7, 56.7]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),qwen3-tts,domain_terms,all families,,pass rate (CI),"35.0% (21/60) [23.3, 46.7]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),qwen3-tts,numbers,whisper,,pass rate (CI),"51.7% (31/60) [38.3, 63.3]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),qwen3-tts,numbers,moonshine,,pass rate (CI),"60.0% (36/60) [46.7, 71.7]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),qwen3-tts,numbers,all families,,pass rate (CI),"50.0% (30/60) [36.7, 61.7]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),qwen3-tts,dates_times,whisper,,pass rate (CI),"33.3% (20/60) [21.7, 45.0]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),qwen3-tts,dates_times,moonshine,,pass rate (CI),"51.7% (31/60) [40.0, 63.3]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),qwen3-tts,dates_times,all families,,pass rate (CI),"33.3% (20/60) [21.7, 45.0]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),qwen3-tts,currency,whisper,,pass rate (CI),"8.3% (5/60) [1.7, 15.0]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),qwen3-tts,currency,moonshine,,pass rate (CI),"8.3% (5/60) [1.7, 15.0]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),qwen3-tts,currency,all families,,pass rate (CI),"6.7% (4/60) [1.7, 13.3]",,,,,,,,results/phase1/test_report.txt
+pass_rate,test,v1 (primary),qwen3-tts,phone_id_acronym,whisper,,pass rate (CI),"1.7% (1/60) [0.0, 5.0]",,,,,,,"(INVALID, Amendment 10.1)",results/phase1/test_report.txt
+pass_rate,test,v1 (primary),qwen3-tts,phone_id_acronym,moonshine,,pass rate (CI),"1.7% (1/60) [0.0, 5.0]",,,,,,,"(INVALID, Amendment 10.1)",results/phase1/test_report.txt
+pass_rate,test,v1 (primary),qwen3-tts,phone_id_acronym,all families,,pass rate (CI),"1.7% (1/60) [0.0, 5.0]",,,,,,,"(INVALID, Amendment 10.1)",results/phase1/test_report.txt
+attribution,test,v1 (primary),piper,names,,,n/tts/recognizer/clean,60/37/9/14,,,,,,,,results/phase1/test_report.txt
+attribution,test,v1 (primary),piper,domain_terms,,,n/tts/recognizer/clean,60/33/8/19,,,,,,,,results/phase1/test_report.txt
+attribution,test,v1 (primary),piper,numbers,,,n/tts/recognizer/clean,60/0/12/48,,,,,,,,results/phase1/test_report.txt
+attribution,test,v1 (primary),piper,dates_times,,,n/tts/recognizer/clean,60/26/11/23,,,,,,,,results/phase1/test_report.txt
+attribution,test,v1 (primary),piper,currency,,,n/tts/recognizer/clean,60/25/7/28,,,,,,,,results/phase1/test_report.txt
+attribution,test,v1 (primary),piper,phone_id_acronym,,,n/tts/recognizer/clean,60/51/8/1,,,,,,,"(INVALID, Amendment 10.1)",results/phase1/test_report.txt
+attribution,test,v1 (primary),piper,five primary categories pooled,,,n/tts/recognizer/clean,300/121/47/132,,,,,,,,results/phase1/test_report.txt
+attribution,test,v1 (primary),qwen3-tts,names,,,n/tts/recognizer/clean,60/36/6/18,,,,,,,,results/phase1/test_report.txt
+attribution,test,v1 (primary),qwen3-tts,domain_terms,,,n/tts/recognizer/clean,60/23/16/21,,,,,,,,results/phase1/test_report.txt
+attribution,test,v1 (primary),qwen3-tts,numbers,,,n/tts/recognizer/clean,60/23/7/30,,,,,,,,results/phase1/test_report.txt
+attribution,test,v1 (primary),qwen3-tts,dates_times,,,n/tts/recognizer/clean,60/29/11/20,,,,,,,,results/phase1/test_report.txt
+attribution,test,v1 (primary),qwen3-tts,currency,,,n/tts/recognizer/clean,60/54/2/4,,,,,,,,results/phase1/test_report.txt
+attribution,test,v1 (primary),qwen3-tts,phone_id_acronym,,,n/tts/recognizer/clean,60/59/0/1,,,,,,,"(INVALID, Amendment 10.1)",results/phase1/test_report.txt
+attribution,test,v1 (primary),qwen3-tts,five primary categories pooled,,,n/tts/recognizer/clean,300/165/42/93,,,,,,,,results/phase1/test_report.txt
+pass_rate,natural,v1 (primary),piper,names,whisper,,pass rate (CI),"53.3% (32/60) [40.0, 66.7]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),piper,names,moonshine,,pass rate (CI),"53.3% (32/60) [40.0, 65.0]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),piper,names,all families,,pass rate (CI),"48.3% (29/60) [35.0, 61.7]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),piper,domain_terms,whisper,,pass rate (CI),"97.1% (34/35) [91.4, 100.0]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),piper,domain_terms,moonshine,,pass rate (CI),"94.3% (33/35) [85.7, 100.0]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),piper,domain_terms,all families,,pass rate (CI),"91.4% (32/35) [80.0, 100.0]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),piper,numbers,whisper,,pass rate (CI),"22.0% (11/50) [12.0, 34.0]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),piper,numbers,moonshine,,pass rate (CI),"22.0% (11/50) [12.0, 34.0]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),piper,numbers,all families,,pass rate (CI),"22.0% (11/50) [12.0, 34.0]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),piper,dates_times,whisper,,pass rate (CI),"48.3% (28/58) [36.2, 62.1]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),piper,dates_times,moonshine,,pass rate (CI),"44.8% (26/58) [32.8, 58.6]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),piper,dates_times,all families,,pass rate (CI),"37.9% (22/58) [25.9, 50.0]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),piper,currency,whisper,,pass rate (CI),"50.0% (28/56) [37.5, 62.5]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),piper,currency,moonshine,,pass rate (CI),"42.9% (24/56) [30.4, 55.4]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),piper,currency,all families,,pass rate (CI),"39.3% (22/56) [26.8, 51.8]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),piper,phone_id_acronym,whisper,,pass rate (CI),"0.0% (0/50) [0.0, 0.0]",,,,,,,"(INVALID, Amendment 10.1)",results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),piper,phone_id_acronym,moonshine,,pass rate (CI),"0.0% (0/50) [0.0, 0.0]",,,,,,,"(INVALID, Amendment 10.1)",results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),piper,phone_id_acronym,all families,,pass rate (CI),"0.0% (0/50) [0.0, 0.0]",,,,,,,"(INVALID, Amendment 10.1)",results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),qwen3-tts,names,whisper,,pass rate (CI),"70.0% (42/60) [58.3, 81.7]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),qwen3-tts,names,moonshine,,pass rate (CI),"80.0% (48/60) [70.0, 90.0]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),qwen3-tts,names,all families,,pass rate (CI),"68.3% (41/60) [56.7, 80.0]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),qwen3-tts,domain_terms,whisper,,pass rate (CI),"97.1% (34/35) [91.4, 100.0]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),qwen3-tts,domain_terms,moonshine,,pass rate (CI),"91.4% (32/35) [80.0, 100.0]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),qwen3-tts,domain_terms,all families,,pass rate (CI),"91.4% (32/35) [80.0, 100.0]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),qwen3-tts,numbers,whisper,,pass rate (CI),"20.0% (10/50) [10.0, 32.0]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),qwen3-tts,numbers,moonshine,,pass rate (CI),"18.0% (9/50) [8.0, 30.0]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),qwen3-tts,numbers,all families,,pass rate (CI),"18.0% (9/50) [8.0, 30.0]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),qwen3-tts,dates_times,whisper,,pass rate (CI),"48.3% (28/58) [34.5, 60.3]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),qwen3-tts,dates_times,moonshine,,pass rate (CI),"36.2% (21/58) [24.1, 48.3]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),qwen3-tts,dates_times,all families,,pass rate (CI),"34.5% (20/58) [22.4, 46.6]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),qwen3-tts,currency,whisper,,pass rate (CI),"51.8% (29/56) [39.3, 64.3]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),qwen3-tts,currency,moonshine,,pass rate (CI),"51.8% (29/56) [39.3, 64.3]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),qwen3-tts,currency,all families,,pass rate (CI),"50.0% (28/56) [37.5, 62.5]",,,,,,,,results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),qwen3-tts,phone_id_acronym,whisper,,pass rate (CI),"0.0% (0/50) [0.0, 0.0]",,,,,,,"(INVALID, Amendment 10.1)",results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),qwen3-tts,phone_id_acronym,moonshine,,pass rate (CI),"0.0% (0/50) [0.0, 0.0]",,,,,,,"(INVALID, Amendment 10.1)",results/phase1/natural_report.txt
+pass_rate,natural,v1 (primary),qwen3-tts,phone_id_acronym,all families,,pass rate (CI),"0.0% (0/50) [0.0, 0.0]",,,,,,,"(INVALID, Amendment 10.1)",results/phase1/natural_report.txt
+attribution,natural,v1 (primary),piper,names,,,n/tts/recognizer/clean,60/25/6/29,,,,,,,,results/phase1/natural_report.txt
+attribution,natural,v1 (primary),piper,domain_terms,,,n/tts/recognizer/clean,35/0/3/32,,,,,,,,results/phase1/natural_report.txt
+attribution,natural,v1 (primary),piper,numbers,,,n/tts/recognizer/clean,50/39/0/11,,,,,,,,results/phase1/natural_report.txt
+attribution,natural,v1 (primary),piper,dates_times,,,n/tts/recognizer/clean,58/26/10/22,,,,,,,,results/phase1/natural_report.txt
+attribution,natural,v1 (primary),piper,currency,,,n/tts/recognizer/clean,56/26/8/22,,,,,,,,results/phase1/natural_report.txt
+attribution,natural,v1 (primary),piper,phone_id_acronym,,,n/tts/recognizer/clean,50/50/0/0,,,,,,,"(INVALID, Amendment 10.1)",results/phase1/natural_report.txt
+attribution,natural,v1 (primary),piper,five primary categories pooled,,,n/tts/recognizer/clean,259/116/27/116,,,,,,,,results/phase1/natural_report.txt
+attribution,natural,v1 (primary),qwen3-tts,names,,,n/tts/recognizer/clean,60/11/8/41,,,,,,,,results/phase1/natural_report.txt
+attribution,natural,v1 (primary),qwen3-tts,domain_terms,,,n/tts/recognizer/clean,35/1/2/32,,,,,,,,results/phase1/natural_report.txt
+attribution,natural,v1 (primary),qwen3-tts,numbers,,,n/tts/recognizer/clean,50/40/1/9,,,,,,,,results/phase1/natural_report.txt
+attribution,natural,v1 (primary),qwen3-tts,dates_times,,,n/tts/recognizer/clean,58/29/9/20,,,,,,,,results/phase1/natural_report.txt
+attribution,natural,v1 (primary),qwen3-tts,currency,,,n/tts/recognizer/clean,56/26/2/28,,,,,,,,results/phase1/natural_report.txt
+attribution,natural,v1 (primary),qwen3-tts,phone_id_acronym,,,n/tts/recognizer/clean,50/50/0/0,,,,,,,"(INVALID, Amendment 10.1)",results/phase1/natural_report.txt
+attribution,natural,v1 (primary),qwen3-tts,five primary categories pooled,,,n/tts/recognizer/clean,259/107/22/130,,,,,,,,results/phase1/natural_report.txt
+v1_audit,,,,,,,natural numbers,20 rows; scorer_error 19; real_failure 1; ambiguous 0,,,,,,,,results/phase1/v1_validity_addendum.txt
+v1_audit,,,,,,,natural dates_times,10 rows; scorer_error 7; real_failure 1; ambiguous 2,,,,,,,,results/phase1/v1_validity_addendum.txt
+gate,,,,numbers,,,agreement,100.00% (60/60),,,,,,,"positives 30; negatives 30; false passes 0; false fails 0; MEETS (>= 95%, <= 1 false pass)",results/validation/scorer_v2_gate.txt
+gate,,,,dates_times,,,agreement,100.00% (60/60),,,,,,,"positives 30; negatives 30; false passes 0; false fails 0; MEETS (>= 95%, <= 1 false pass)",results/validation/scorer_v2_gate.txt
+gate,,,,currency,,,agreement,100.00% (60/60),,,,,,,"positives 30; negatives 30; false passes 0; false fails 0; MEETS (>= 95%, <= 1 false pass)",results/validation/scorer_v2_gate.txt
+gate,,,,phone_id_acronym,,,agreement,98.33% (59/60),,,,,,,"positives 30; negatives 30; false passes 0; false fails 1; MEETS (>= 95%, <= 1 false pass)",results/validation/scorer_v2_gate.txt
+gate,,,,pooled,,,agreement,99.58% (239/240),,,,,,,positives ; negatives ; false passes 0; false fails 1; MEETS (>= 98%),results/validation/scorer_v2_gate.txt
+v2_audit_agreement,,,,,,,clear rows 28; v2 agrees with the adjudication on 27,clear rows 28; v2 agrees with the adjudication on 27,,,,,,,,results/phase1/v2_audit_agreement.txt
+v2_audit_agreement,,,,,,,scorer_error,scorer_error: 26 rows; v2 PASS 26; v2 FAIL 0,,,,,,,,results/phase1/v2_audit_agreement.txt
+v2_audit_agreement,,,,,,,real_failure,real_failure: 2 rows; v2 PASS 1; v2 FAIL 1,,,,,,,,results/phase1/v2_audit_agreement.txt
+v2_audit_agreement,,,,,,,by category (clear rows),by category (clear rows): numbers 20/20; dates_times 7/8,,,,,,,,results/phase1/v2_audit_agreement.txt
+v2_audit_agreement,,,,,,,ambiguous rows 2; v2 PASS 1; v2 FAIL 1,ambiguous rows 2; v2 PASS 1; v2 FAIL 1,,,,,,,,results/phase1/v2_audit_agreement.txt
+flip_audit,,,,"v1 fail, v2 pass: v2 correct",,,proportion,0.9400,47,50,0.8378,0.9794,,,Wilson 95%,results/phase1/v2_flip_audit_labeled.csv
+flip_audit,,,,"v1 fail, v2 pass: false pass (v2 wrong)",,,proportion,0.0200,1,50,0.0035,0.1050,,,Wilson 95%,results/phase1/v2_flip_audit_labeled.csv
+flip_audit,,,,"v1 fail, v2 pass: ambiguous",,,proportion,0.0400,2,50,0.0110,0.1346,,,Wilson 95%,results/phase1/v2_flip_audit_labeled.csv
+flip_audit,,,,"v1 pass, v2 fail: v2 false fail",,,proportion,0.5556,15,27,0.3731,0.7241,,,Wilson 95%,results/phase1/v2_flip_audit_labeled.csv
+flip_audit,,,,"v1 pass, v2 fail: v1 false pass (v2 correct)",,,proportion,0.4444,12,27,0.2759,0.6269,,,Wilson 95%,results/phase1/v2_flip_audit_labeled.csv
+flip_rules,test,,,all,v1fail_v2pass,,all-numeric date,137,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,test,,,all,v1fail_v2pass,,12-hour time,21,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,test,,,all,v1fail_v2pass,,hour without minutes,0,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,test,,,all,v1fail_v2pass,,Rs/rupees,20,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,test,,,all,v1fail_v2pass,,window anchoring,130,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,test,,,all,v1fail_v2pass,,scale words,0,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,test,,,all,v1fail_v2pass,,phone_id window,435,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,test,,,all,v1fail_v2pass,,other,0,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,test,,,all,v1fail_v2pass,,total,743,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,test,,,all,v1pass_v2fail,,all-numeric date,0,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,test,,,all,v1pass_v2fail,,12-hour time,0,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,test,,,all,v1pass_v2fail,,hour without minutes,0,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,test,,,all,v1pass_v2fail,,Rs/rupees,0,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,test,,,all,v1pass_v2fail,,window anchoring,13,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,test,,,all,v1pass_v2fail,,scale words,7,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,test,,,all,v1pass_v2fail,,phone_id window,0,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,test,,,all,v1pass_v2fail,,other,0,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,test,,,all,v1pass_v2fail,,total,20,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,natural,,,all,v1fail_v2pass,,all-numeric date,0,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,natural,,,all,v1fail_v2pass,,12-hour time,14,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,natural,,,all,v1fail_v2pass,,hour without minutes,0,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,natural,,,all,v1fail_v2pass,,Rs/rupees,0,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,natural,,,all,v1fail_v2pass,,window anchoring,899,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,natural,,,all,v1fail_v2pass,,scale words,233,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,natural,,,all,v1fail_v2pass,,phone_id window,406,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,natural,,,all,v1fail_v2pass,,other,0,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,natural,,,all,v1fail_v2pass,,total,1552,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,natural,,,all,v1pass_v2fail,,all-numeric date,0,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,natural,,,all,v1pass_v2fail,,12-hour time,0,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,natural,,,all,v1pass_v2fail,,hour without minutes,0,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,natural,,,all,v1pass_v2fail,,Rs/rupees,0,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,natural,,,all,v1pass_v2fail,,window anchoring,7,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,natural,,,all,v1pass_v2fail,,scale words,0,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,natural,,,all,v1pass_v2fail,,phone_id window,0,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,natural,,,all,v1pass_v2fail,,other,0,,,,,,,,results/phase1/v2_flip_breakdown.txt
+flip_rules,natural,,,all,v1pass_v2fail,,total,7,,,,,,,,results/phase1/v2_flip_breakdown.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",piper,names,whisper,,pass rate v1 | v2,31.7% (19/60) | 31.7% (19/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",piper,names,moonshine,,pass rate v1 | v2,30.0% (18/60) | 30.0% (18/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",piper,names,all families,,pass rate v1 | v2,23.3% (14/60) | 23.3% (14/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",piper,domain_terms,whisper,,pass rate v1 | v2,43.3% (26/60) | 43.3% (26/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",piper,domain_terms,moonshine,,pass rate v1 | v2,33.3% (20/60) | 33.3% (20/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",piper,domain_terms,all families,,pass rate v1 | v2,31.7% (19/60) | 31.7% (19/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",piper,numbers,whisper,,pass rate v1 | v2,93.3% (56/60) | 90.0% (54/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",piper,numbers,moonshine,,pass rate v1 | v2,86.7% (52/60) | 83.3% (50/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",piper,numbers,all families,,pass rate v1 | v2,80.0% (48/60) | 76.7% (46/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",piper,dates_times,whisper,,pass rate v1 | v2,40.0% (24/60) | 70.0% (42/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",piper,dates_times,moonshine,,pass rate v1 | v2,55.0% (33/60) | 98.3% (59/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",piper,dates_times,all families,,pass rate v1 | v2,38.3% (23/60) | 70.0% (42/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",piper,currency,whisper,,pass rate v1 | v2,51.7% (31/60) | 55.0% (33/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",piper,currency,moonshine,,pass rate v1 | v2,53.3% (32/60) | 55.0% (33/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",piper,currency,all families,,pass rate v1 | v2,46.7% (28/60) | 48.3% (29/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",piper,phone_id_acronym,whisper,,pass rate v1 | v2,1.7% (1/60) | 48.3% (29/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",piper,phone_id_acronym,moonshine,,pass rate v1 | v2,15.0% (9/60) | 60.0% (36/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",piper,phone_id_acronym,all families,,pass rate v1 | v2,1.7% (1/60) | 45.0% (27/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,names,whisper,,pass rate v1 | v2,38.3% (23/60) | 38.3% (23/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,names,moonshine,,pass rate v1 | v2,31.7% (19/60) | 31.7% (19/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,names,all families,,pass rate v1 | v2,30.0% (18/60) | 30.0% (18/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,domain_terms,whisper,,pass rate v1 | v2,53.3% (32/60) | 53.3% (32/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,domain_terms,moonshine,,pass rate v1 | v2,43.3% (26/60) | 43.3% (26/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,domain_terms,all families,,pass rate v1 | v2,35.0% (21/60) | 35.0% (21/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,numbers,whisper,,pass rate v1 | v2,51.7% (31/60) | 51.7% (31/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,numbers,moonshine,,pass rate v1 | v2,60.0% (36/60) | 60.0% (36/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,numbers,all families,,pass rate v1 | v2,50.0% (30/60) | 50.0% (30/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,dates_times,whisper,,pass rate v1 | v2,33.3% (20/60) | 75.0% (45/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,dates_times,moonshine,,pass rate v1 | v2,51.7% (31/60) | 68.3% (41/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,dates_times,all families,,pass rate v1 | v2,33.3% (20/60) | 63.3% (38/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,currency,whisper,,pass rate v1 | v2,8.3% (5/60) | 8.3% (5/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,currency,moonshine,,pass rate v1 | v2,8.3% (5/60) | 8.3% (5/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,currency,all families,,pass rate v1 | v2,6.7% (4/60) | 6.7% (4/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,phone_id_acronym,whisper,,pass rate v1 | v2,1.7% (1/60) | 58.3% (35/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,phone_id_acronym,moonshine,,pass rate v1 | v2,1.7% (1/60) | 58.3% (35/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,test,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,phone_id_acronym,all families,,pass rate v1 | v2,1.7% (1/60) | 58.3% (35/60),,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,v1 (primary),piper,names,,,n/tts/recognizer/clean,37/9/14,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,"v2 (secondary, Amendment 12)",piper,names,,,n/tts/recognizer/clean,37/9/14,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,v1 (primary),piper,domain_terms,,,n/tts/recognizer/clean,33/8/19,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,"v2 (secondary, Amendment 12)",piper,domain_terms,,,n/tts/recognizer/clean,33/8/19,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,v1 (primary),piper,numbers,,,n/tts/recognizer/clean,0/12/48,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,"v2 (secondary, Amendment 12)",piper,numbers,,,n/tts/recognizer/clean,2/12/46,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,v1 (primary),piper,dates_times,,,n/tts/recognizer/clean,26/11/23,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,"v2 (secondary, Amendment 12)",piper,dates_times,,,n/tts/recognizer/clean,1/17/42,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,v1 (primary),piper,currency,,,n/tts/recognizer/clean,25/7/28,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,"v2 (secondary, Amendment 12)",piper,currency,,,n/tts/recognizer/clean,23/8/29,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,v1 (primary),piper,phone_id_acronym,,,n/tts/recognizer/clean,51/8/1,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,"v2 (secondary, Amendment 12)",piper,phone_id_acronym,,,n/tts/recognizer/clean,22/11/27,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,v1 (primary),qwen3-tts,names,,,n/tts/recognizer/clean,36/6/18,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,"v2 (secondary, Amendment 12)",qwen3-tts,names,,,n/tts/recognizer/clean,36/6/18,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,v1 (primary),qwen3-tts,domain_terms,,,n/tts/recognizer/clean,23/16/21,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,"v2 (secondary, Amendment 12)",qwen3-tts,domain_terms,,,n/tts/recognizer/clean,23/16/21,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,v1 (primary),qwen3-tts,numbers,,,n/tts/recognizer/clean,23/7/30,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,"v2 (secondary, Amendment 12)",qwen3-tts,numbers,,,n/tts/recognizer/clean,23/7/30,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,v1 (primary),qwen3-tts,dates_times,,,n/tts/recognizer/clean,29/11/20,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,"v2 (secondary, Amendment 12)",qwen3-tts,dates_times,,,n/tts/recognizer/clean,12/10/38,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,v1 (primary),qwen3-tts,currency,,,n/tts/recognizer/clean,54/2/4,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,"v2 (secondary, Amendment 12)",qwen3-tts,currency,,,n/tts/recognizer/clean,54/2/4,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,v1 (primary),qwen3-tts,phone_id_acronym,,,n/tts/recognizer/clean,59/0/1,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,test,"v2 (secondary, Amendment 12)",qwen3-tts,phone_id_acronym,,,n/tts/recognizer/clean,25/0/35,,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",piper,names,whisper,,pass rate v1 | v2,53.3% (32/60) | 53.3% (32/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",piper,names,moonshine,,pass rate v1 | v2,53.3% (32/60) | 53.3% (32/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",piper,names,all families,,pass rate v1 | v2,48.3% (29/60) | 48.3% (29/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",piper,domain_terms,whisper,,pass rate v1 | v2,97.1% (34/35) | 97.1% (34/35),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",piper,domain_terms,moonshine,,pass rate v1 | v2,94.3% (33/35) | 94.3% (33/35),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",piper,domain_terms,all families,,pass rate v1 | v2,91.4% (32/35) | 91.4% (32/35),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",piper,numbers,whisper,,pass rate v1 | v2,22.0% (11/50) | 96.0% (48/50),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",piper,numbers,moonshine,,pass rate v1 | v2,22.0% (11/50) | 94.0% (47/50),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",piper,numbers,all families,,pass rate v1 | v2,22.0% (11/50) | 94.0% (47/50),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",piper,dates_times,whisper,,pass rate v1 | v2,48.3% (28/58) | 96.6% (56/58),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",piper,dates_times,moonshine,,pass rate v1 | v2,44.8% (26/58) | 96.6% (56/58),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",piper,dates_times,all families,,pass rate v1 | v2,37.9% (22/58) | 94.8% (55/58),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",piper,currency,whisper,,pass rate v1 | v2,50.0% (28/56) | 85.7% (48/56),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",piper,currency,moonshine,,pass rate v1 | v2,42.9% (24/56) | 85.7% (48/56),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",piper,currency,all families,,pass rate v1 | v2,39.3% (22/56) | 80.4% (45/56),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",piper,phone_id_acronym,whisper,,pass rate v1 | v2,0.0% (0/50) | 52.0% (26/50),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",piper,phone_id_acronym,moonshine,,pass rate v1 | v2,0.0% (0/50) | 48.0% (24/50),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",piper,phone_id_acronym,all families,,pass rate v1 | v2,0.0% (0/50) | 38.0% (19/50),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,names,whisper,,pass rate v1 | v2,70.0% (42/60) | 70.0% (42/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,names,moonshine,,pass rate v1 | v2,80.0% (48/60) | 80.0% (48/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,names,all families,,pass rate v1 | v2,68.3% (41/60) | 68.3% (41/60),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,domain_terms,whisper,,pass rate v1 | v2,97.1% (34/35) | 97.1% (34/35),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,domain_terms,moonshine,,pass rate v1 | v2,91.4% (32/35) | 91.4% (32/35),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,domain_terms,all families,,pass rate v1 | v2,91.4% (32/35) | 91.4% (32/35),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,numbers,whisper,,pass rate v1 | v2,20.0% (10/50) | 96.0% (48/50),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,numbers,moonshine,,pass rate v1 | v2,18.0% (9/50) | 96.0% (48/50),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,numbers,all families,,pass rate v1 | v2,18.0% (9/50) | 96.0% (48/50),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,dates_times,whisper,,pass rate v1 | v2,48.3% (28/58) | 91.4% (53/58),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,dates_times,moonshine,,pass rate v1 | v2,36.2% (21/58) | 84.5% (49/58),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,dates_times,all families,,pass rate v1 | v2,34.5% (20/58) | 82.8% (48/58),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,currency,whisper,,pass rate v1 | v2,51.8% (29/56) | 78.6% (44/56),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,currency,moonshine,,pass rate v1 | v2,51.8% (29/56) | 76.8% (43/56),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,currency,all families,,pass rate v1 | v2,50.0% (28/56) | 76.8% (43/56),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,phone_id_acronym,whisper,,pass rate v1 | v2,0.0% (0/50) | 60.0% (30/50),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,phone_id_acronym,moonshine,,pass rate v1 | v2,0.0% (0/50) | 64.0% (32/50),,,,,,,,results/phase1/v2_rescore_report.txt
+pass_rate,natural,"v1 / v2 (secondary, Amendment 12)",qwen3-tts,phone_id_acronym,all families,,pass rate v1 | v2,0.0% (0/50) | 58.0% (29/50),,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,v1 (primary),piper,names,,,n/tts/recognizer/clean,25/6/29,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,"v2 (secondary, Amendment 12)",piper,names,,,n/tts/recognizer/clean,25/6/29,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,v1 (primary),piper,domain_terms,,,n/tts/recognizer/clean,0/3/32,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,"v2 (secondary, Amendment 12)",piper,domain_terms,,,n/tts/recognizer/clean,0/3/32,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,v1 (primary),piper,numbers,,,n/tts/recognizer/clean,39/0/11,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,"v2 (secondary, Amendment 12)",piper,numbers,,,n/tts/recognizer/clean,2/1/47,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,v1 (primary),piper,dates_times,,,n/tts/recognizer/clean,26/10/22,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,"v2 (secondary, Amendment 12)",piper,dates_times,,,n/tts/recognizer/clean,1/2/55,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,v1 (primary),piper,currency,,,n/tts/recognizer/clean,26/8/22,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,"v2 (secondary, Amendment 12)",piper,currency,,,n/tts/recognizer/clean,5/6/45,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,v1 (primary),piper,phone_id_acronym,,,n/tts/recognizer/clean,50/0/0,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,"v2 (secondary, Amendment 12)",piper,phone_id_acronym,,,n/tts/recognizer/clean,19/12/19,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,v1 (primary),qwen3-tts,names,,,n/tts/recognizer/clean,11/8/41,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,"v2 (secondary, Amendment 12)",qwen3-tts,names,,,n/tts/recognizer/clean,11/8/41,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,v1 (primary),qwen3-tts,domain_terms,,,n/tts/recognizer/clean,1/2/32,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,"v2 (secondary, Amendment 12)",qwen3-tts,domain_terms,,,n/tts/recognizer/clean,1/2/32,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,v1 (primary),qwen3-tts,numbers,,,n/tts/recognizer/clean,40/1/9,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,"v2 (secondary, Amendment 12)",qwen3-tts,numbers,,,n/tts/recognizer/clean,2/0/48,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,v1 (primary),qwen3-tts,dates_times,,,n/tts/recognizer/clean,29/9/20,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,"v2 (secondary, Amendment 12)",qwen3-tts,dates_times,,,n/tts/recognizer/clean,4/6/48,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,v1 (primary),qwen3-tts,currency,,,n/tts/recognizer/clean,26/2/28,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,"v2 (secondary, Amendment 12)",qwen3-tts,currency,,,n/tts/recognizer/clean,12/1/43,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,v1 (primary),qwen3-tts,phone_id_acronym,,,n/tts/recognizer/clean,50/0/0,,,,,,,,results/phase1/v2_rescore_report.txt
+attribution,natural,"v2 (secondary, Amendment 12)",qwen3-tts,phone_id_acronym,,,n/tts/recognizer/clean,17/4/29,,,,,,,,results/phase1/v2_rescore_report.txt
+h1_v2,test,v1 (primary scorer),,,pair,five primary categories,share,0.4937,1134,2297,0.4676,0.5315,0.5853,FAIL,"currency, names",results/phase1/v2_rescore_report.txt
+h1_v2,test,"v2 (secondary, Amendment 12)",,,pair,five primary categories,share,0.5575,1120,2009,0.5192,0.6004,0.0013,PASS,"currency, names",results/phase1/v2_rescore_report.txt
+h1_v2,test,v1 (primary scorer),,,not-clean,five primary categories,share,0.4693,176,375,0.4496,0.5052,0.9573,FAIL,"currency, names",results/phase1/v2_rescore_report.txt
+h1_v2,test,"v2 (secondary, Amendment 12)",,,not-clean,five primary categories,share,0.5162,175,339,0.4896,0.5572,0.1100,FAIL,"names, currency",results/phase1/v2_rescore_report.txt
+h1_v2,test,"v2 (secondary, Amendment 12)",,,pair,six categories incl. phone_id_acronym (not the preregistered scope),share,0.4696,1120,2385,0.4350,0.5089,0.9384,FAIL,"currency, names",results/phase1/v2_rescore_report.txt
+h1_v2,test,"v2 (secondary, Amendment 12)",,,not-clean,six categories incl. phone_id_acronym (not the preregistered scope),share,0.4408,175,397,0.4162,0.4780,0.9992,FAIL,"names, currency",results/phase1/v2_rescore_report.txt
+h1_v2,natural,v1 (primary scorer); INVALID as scored (Amendment 12.1),,,pair,five primary categories,share,0.5734,977,1704,0.5397,0.6260,0.0000,PASS,"numbers, dates_times",results/phase1/v2_rescore_report.txt
+h1_v2,natural,"v2 (secondary, Amendment 12)",,,pair,five primary categories,share,0.8159,461,565,0.7352,0.8907,0.0000,PASS,"names, currency",results/phase1/v2_rescore_report.txt
+h1_v2,natural,v1 (primary scorer); INVALID as scored (Amendment 12.1),,,not-clean,five primary categories,share,0.5662,154,272,0.5284,0.6125,0.0000,PASS,"numbers, dates_times",results/phase1/v2_rescore_report.txt
+h1_v2,natural,"v2 (secondary, Amendment 12)",,,not-clean,five primary categories,share,0.7551,74,98,0.6774,0.8333,0.0000,PASS,"names, currency",results/phase1/v2_rescore_report.txt
+h1_v2,natural,"v2 (secondary, Amendment 12)",,,pair,six categories incl. phone_id_acronym (not the preregistered scope),share,0.7148,614,859,0.6424,0.7878,0.0000,PASS,"names, phone_id_acronym",results/phase1/v2_rescore_report.txt
+h1_v2,natural,"v2 (secondary, Amendment 12)",,,not-clean,six categories incl. phone_id_acronym (not the preregistered scope),share,0.6800,102,150,0.6118,0.7484,0.0000,PASS,"phone_id_acronym, names",results/phase1/v2_rescore_report.txt
+h1_v2_bare_hour_13_3,test,"v2 as scored (secondary, Amendment 12)",,,pair,five primary categories,share,0.5575,1120,2009,0.5192,0.6004,0.0013,PASS,"currency, names",results/phase1/v2_h1_sensitivity.txt
+h1_v2_bare_hour_13_3,test,"v2 with bare-hour passes as failures (sensitivity, Amendment 13.3)",,,pair,five primary categories,share,0.5236,1120,2139,0.4870,0.5633,0.1088,FAIL,"currency, names",results/phase1/v2_h1_sensitivity.txt
+h1_v2_bare_hour_13_3,test,"v2 as scored (secondary, Amendment 12)",,,not-clean,five primary categories,share,0.5162,175,339,0.4896,0.5572,0.1100,FAIL,"names, currency",results/phase1/v2_h1_sensitivity.txt
+h1_v2_bare_hour_13_3,test,"v2 with bare-hour passes as failures (sensitivity, Amendment 13.3)",,,not-clean,five primary categories,share,0.4848,175,361,0.4602,0.5219,0.7734,FAIL,"names, currency",results/phase1/v2_h1_sensitivity.txt
+h1_v2_bare_hour_13_3,natural,"v2 as scored (secondary, Amendment 12)",,,pair,five primary categories,share,0.8159,461,565,0.7352,0.8907,0.0000,PASS,"names, currency",results/phase1/v2_h1_sensitivity.txt
+h1_v2_bare_hour_13_3,natural,"v2 with bare-hour passes as failures (sensitivity, Amendment 13.3)",,,pair,five primary categories,share,0.8059,461,572,0.7259,0.8817,0.0000,PASS,"names, currency",results/phase1/v2_h1_sensitivity.txt
+h1_v2_bare_hour_13_3,natural,"v2 as scored (secondary, Amendment 12)",,,not-clean,five primary categories,share,0.7551,74,98,0.6774,0.8333,0.0000,PASS,"names, currency",results/phase1/v2_h1_sensitivity.txt
+h1_v2_bare_hour_13_3,natural,"v2 with bare-hour passes as failures (sensitivity, Amendment 13.3)",,,not-clean,five primary categories,share,0.7475,74,99,0.6710,0.8265,0.0000,PASS,"names, currency",results/phase1/v2_h1_sensitivity.txt
+bare_hour_shape,test,,,,,,all bare-hour,130,,,,,,,,results/phase1/v2_h1_bare_hour_refined.txt
+bare_hour_shape,test,,,,,,1-2 digits,0,,,,,,,,results/phase1/v2_h1_bare_hour_refined.txt
+bare_hour_shape,test,,,,,,3-4 digits,130,,,,,,,,results/phase1/v2_h1_bare_hour_refined.txt
+bare_hour_shape,test,,,,,,other,0,,,,,,,,results/phase1/v2_h1_bare_hour_refined.txt
+bare_hour_shape,natural,,,,,,all bare-hour,7,,,,,,,,results/phase1/v2_h1_bare_hour_refined.txt
+bare_hour_shape,natural,,,,,,1-2 digits,7,,,,,,,,results/phase1/v2_h1_bare_hour_refined.txt
+bare_hour_shape,natural,,,,,,3-4 digits,0,,,,,,,,results/phase1/v2_h1_bare_hour_refined.txt
+bare_hour_shape,natural,,,,,,other,0,,,,,,,,results/phase1/v2_h1_bare_hour_refined.txt
+h1_v2_bare_hour_refined,test,"v2 as scored (secondary, Amendment 12)",,,pair,five primary categories,share,0.5575,1120,2009,0.5192,0.6004,0.0013,PASS,"currency, names",results/phase1/v2_h1_bare_hour_refined.txt
+h1_v2_bare_hour_refined,test,"v2 with 1-2 digit bare hours as failures (refined, Amendment 14.1)",,,pair,five primary categories,share,0.5575,1120,2009,0.5192,0.6004,0.0013,PASS,"currency, names",results/phase1/v2_h1_bare_hour_refined.txt
+h1_v2_bare_hour_refined,test,"v2 as scored (secondary, Amendment 12)",,,not-clean,five primary categories,share,0.5162,175,339,0.4896,0.5572,0.1100,FAIL,"names, currency",results/phase1/v2_h1_bare_hour_refined.txt
+h1_v2_bare_hour_refined,test,"v2 with 1-2 digit bare hours as failures (refined, Amendment 14.1)",,,not-clean,five primary categories,share,0.5162,175,339,0.4896,0.5572,0.1100,FAIL,"names, currency",results/phase1/v2_h1_bare_hour_refined.txt
+h1_v2_bare_hour_refined,natural,"v2 as scored (secondary, Amendment 12)",,,pair,five primary categories,share,0.8159,461,565,0.7352,0.8907,0.0000,PASS,"names, currency",results/phase1/v2_h1_bare_hour_refined.txt
+h1_v2_bare_hour_refined,natural,"v2 with 1-2 digit bare hours as failures (refined, Amendment 14.1)",,,pair,five primary categories,share,0.8059,461,572,0.7259,0.8817,0.0000,PASS,"names, currency",results/phase1/v2_h1_bare_hour_refined.txt
+h1_v2_bare_hour_refined,natural,"v2 as scored (secondary, Amendment 12)",,,not-clean,five primary categories,share,0.7551,74,98,0.6774,0.8333,0.0000,PASS,"names, currency",results/phase1/v2_h1_bare_hour_refined.txt
+h1_v2_bare_hour_refined,natural,"v2 with 1-2 digit bare hours as failures (refined, Amendment 14.1)",,,not-clean,five primary categories,share,0.7475,74,99,0.6710,0.8265,0.0000,PASS,"names, currency",results/phase1/v2_h1_bare_hour_refined.txt
+amendment,,,,Amendment 2,,,heading,"2026-12-10, before any phase 1 result",,,,,,,,PREREG.md
+amendment,,,,Amendment 3,,,heading,"2026-12-10, before any phoneme-measure results",,,,,,,,PREREG.md
+amendment,,,,Amendment 4,,,heading,"2026-12-10, phoneme scorer v2, before any v2 data is collected",,,,,,,,PREREG.md
+amendment,,,,Amendment 5,,,heading,"2026-12-13, before any phase 1 data",,,,,,,,PREREG.md
+amendment,,,,Amendment 6,,,heading,"2026-12-12, natural split rebuild, before any system is scored on it",,,,,,,,PREREG.md
+amendment,,,,Amendment 7,,,heading,"2026-12-13, after the phase 1a smoke run, before any dev-split data",,,,,,,,PREREG.md
+amendment,,,,Amendment 8,,,heading,"2026-12-14, during the phase 1 dev run, before any dev results are reported",,,,,,,,PREREG.md
+amendment,,,,Amendment 9,,,heading,"2026-12-14, before any phase 1 outcome data is computed",,,,,,,,PREREG.md
+amendment,,,,Amendment 10,,,heading,"2026-12-14, after the dev error audit, before the test and natural splits are run",,,,,,,,PREREG.md
+amendment,,,,Amendment 11,,,heading,"2026-12-15, after the test and final natural splits were each run once",,,,,,,,PREREG.md
+amendment,,,,Amendment 12,,,heading,"2026-12-15, after the Amendment 11 audit, before scorer v2 is written or run on any held-out transcript",,,,,,,,PREREG.md
+amendment,,,,Amendment 13,,,heading,"2026-12-15, after the v2 rescore, before any v2 flip is inspected",,,,,,,,PREREG.md
+amendment,,,,Amendment 14,,,heading,"2026-12-15, after the Amendment 13 flip audit",,,,,,,,PREREG.md
