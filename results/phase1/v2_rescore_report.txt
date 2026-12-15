@@ -1,0 +1,196 @@
+Phase 1 rescoring with scorer v2 (PREREG Amendment 12). SECONDARY ANALYSIS: v1 is the primary scorer and its reports (test_report.txt, natural_report.txt) stand unchanged.
+Every v2 number below is labelled "secondary, Amendment 12".
+Scorer v2: sfbench.normalize.scorer_v2 version 2.0.0, git tag scorer-v2.0.0 = 52258da0727cccc2e11c9ed4c9f340e65c0016bf
+Scorer v1: sfbench.normalize.parser.score_transcript (Amendment 9), unchanged
+Gate result file: results/validation/scorer_v2_gate.txt sha256 7ebb18ab78df629732c7b0a0bf54a4ec606772f38f568179411b5197359231bb
+Gate status by category: numbers valid; dates_times valid; currency valid; phone_id_acronym valid
+phone_id_acronym: valid under v2 (passed the gate); shown, and included in the labelled six-category H1 variant only
+Git commit (report): fefdb780295d7f12dc2d0b32903d3ebbc9b2fed1
+Git dirty at report start: no
+Runtime (report machine): device=cuda; gpu=NVIDIA GeForce RTX 3070; torch=2.14.0+cu130; cuda=13.0; transformers=4.57.3; piper-tts=1.9.0; qwen-tts=0.1.1; python=3.14.5
+Stored inputs: transcripts and audio manifests of the Phase 1 runs; no synthesis, no decoding, CPU only. Systems (as recorded for the runs): piper, qwen3-tts; whisper-small and five B100 adapters; moonshine-base.
+Seeds: sample 20261213 (run); bootstrap 10000 resamples, seed 20261209, same draw order as scripts/phase1_final_report.py section 7.
+Timestamp: 2026-12-15T15:12:26.468948+00:00
+Command: python -X utf8 scripts/phase1_v2_rescore.py
+Families (Amendment 5.3): whisper = whisper-small + five B100 adapters (fails if at least half fail); moonshine = moonshine-base. Attribution: tts / recognizer / clean as in the Phase 1 reports.
+
+# TEST SPLIT
+Items file: data/heldout/test.jsonl sha256 d4af314b02f51a2cc1765dad4c0e308168ef107fd5d24040f9a8169a22affb29; items 360; per category names 60; domain_terms 60; numbers 60; dates_times 60; currency 60; phone_id_acronym 60
+Recognitions: results/raw/phase1_test/recognitions.jsonl sha256 c5dabccc13dd4eade7ce026eecd66cc9950ad2b67c0212c3842965206dafe21f (4914 decodes); audio manifest sha256 eb0e277546998e89ae96edcdbfcaf0e61895af318915e90ffc2f31c3db6bfe65 (720 clips)
+Run commit (recorded in the Phase 1 report): 4f2ae84d8f7a949dd833defb89d1c186e1e029d3
+Verdicts identical under v1 and v2: 84.9% (4277/5040); changed v1 FAIL to v2 PASS: 743; changed v1 PASS to v2 FAIL: 20
+
+## test.1 Pass rate by TTS x category x recognizer family, v1 beside v2 (secondary, Amendment 12 for the v2 column)
+  tts | category | n | family | v1 | v2 (secondary, Amendment 12)
+  piper | names | 60 | whisper | 31.7% (19/60) | 31.7% (19/60)
+  piper | names | 60 | moonshine | 30.0% (18/60) | 30.0% (18/60)
+  piper | names | 60 | all families | 23.3% (14/60) | 23.3% (14/60)
+  piper | domain_terms | 60 | whisper | 43.3% (26/60) | 43.3% (26/60)
+  piper | domain_terms | 60 | moonshine | 33.3% (20/60) | 33.3% (20/60)
+  piper | domain_terms | 60 | all families | 31.7% (19/60) | 31.7% (19/60)
+  piper | numbers | 60 | whisper | 93.3% (56/60) | 90.0% (54/60)
+  piper | numbers | 60 | moonshine | 86.7% (52/60) | 83.3% (50/60)
+  piper | numbers | 60 | all families | 80.0% (48/60) | 76.7% (46/60)
+  piper | dates_times | 60 | whisper | 40.0% (24/60) | 70.0% (42/60)
+  piper | dates_times | 60 | moonshine | 55.0% (33/60) | 98.3% (59/60)
+  piper | dates_times | 60 | all families | 38.3% (23/60) | 70.0% (42/60)
+  piper | currency | 60 | whisper | 51.7% (31/60) | 55.0% (33/60)
+  piper | currency | 60 | moonshine | 53.3% (32/60) | 55.0% (33/60)
+  piper | currency | 60 | all families | 46.7% (28/60) | 48.3% (29/60)
+  piper | phone_id_acronym | 60 | whisper | 1.7% (1/60) | 48.3% (29/60)
+  piper | phone_id_acronym | 60 | moonshine | 15.0% (9/60) | 60.0% (36/60)
+  piper | phone_id_acronym | 60 | all families | 1.7% (1/60) | 45.0% (27/60)
+  qwen3-tts | names | 60 | whisper | 38.3% (23/60) | 38.3% (23/60)
+  qwen3-tts | names | 60 | moonshine | 31.7% (19/60) | 31.7% (19/60)
+  qwen3-tts | names | 60 | all families | 30.0% (18/60) | 30.0% (18/60)
+  qwen3-tts | domain_terms | 60 | whisper | 53.3% (32/60) | 53.3% (32/60)
+  qwen3-tts | domain_terms | 60 | moonshine | 43.3% (26/60) | 43.3% (26/60)
+  qwen3-tts | domain_terms | 60 | all families | 35.0% (21/60) | 35.0% (21/60)
+  qwen3-tts | numbers | 60 | whisper | 51.7% (31/60) | 51.7% (31/60)
+  qwen3-tts | numbers | 60 | moonshine | 60.0% (36/60) | 60.0% (36/60)
+  qwen3-tts | numbers | 60 | all families | 50.0% (30/60) | 50.0% (30/60)
+  qwen3-tts | dates_times | 60 | whisper | 33.3% (20/60) | 75.0% (45/60)
+  qwen3-tts | dates_times | 60 | moonshine | 51.7% (31/60) | 68.3% (41/60)
+  qwen3-tts | dates_times | 60 | all families | 33.3% (20/60) | 63.3% (38/60)
+  qwen3-tts | currency | 60 | whisper | 8.3% (5/60) | 8.3% (5/60)
+  qwen3-tts | currency | 60 | moonshine | 8.3% (5/60) | 8.3% (5/60)
+  qwen3-tts | currency | 60 | all families | 6.7% (4/60) | 6.7% (4/60)
+  qwen3-tts | phone_id_acronym | 60 | whisper | 1.7% (1/60) | 58.3% (35/60)
+  qwen3-tts | phone_id_acronym | 60 | moonshine | 1.7% (1/60) | 58.3% (35/60)
+  qwen3-tts | phone_id_acronym | 60 | all families | 1.7% (1/60) | 58.3% (35/60)
+
+## test.2 Attribution counts by TTS x category (secondary, Amendment 12 for v2)
+  tts | category | n | scorer | TTS-attributed | recognizer-attributed | clean
+  piper | names | 60 | v1 | 37 | 9 | 14
+  piper | names | 60 | v2 | 37 | 9 | 14
+  piper | domain_terms | 60 | v1 | 33 | 8 | 19
+  piper | domain_terms | 60 | v2 | 33 | 8 | 19
+  piper | numbers | 60 | v1 | 0 | 12 | 48
+  piper | numbers | 60 | v2 | 2 | 12 | 46
+  piper | dates_times | 60 | v1 | 26 | 11 | 23
+  piper | dates_times | 60 | v2 | 1 | 17 | 42
+  piper | currency | 60 | v1 | 25 | 7 | 28
+  piper | currency | 60 | v2 | 23 | 8 | 29
+  piper | phone_id_acronym | 60 | v1 | 51 | 8 | 1
+  piper | phone_id_acronym | 60 | v2 | 22 | 11 | 27
+  qwen3-tts | names | 60 | v1 | 36 | 6 | 18
+  qwen3-tts | names | 60 | v2 | 36 | 6 | 18
+  qwen3-tts | domain_terms | 60 | v1 | 23 | 16 | 21
+  qwen3-tts | domain_terms | 60 | v2 | 23 | 16 | 21
+  qwen3-tts | numbers | 60 | v1 | 23 | 7 | 30
+  qwen3-tts | numbers | 60 | v2 | 23 | 7 | 30
+  qwen3-tts | dates_times | 60 | v1 | 29 | 11 | 20
+  qwen3-tts | dates_times | 60 | v2 | 12 | 10 | 38
+  qwen3-tts | currency | 60 | v1 | 54 | 2 | 4
+  qwen3-tts | currency | 60 | v2 | 54 | 2 | 4
+  qwen3-tts | phone_id_acronym | 60 | v1 | 59 | 0 | 1
+  qwen3-tts | phone_id_acronym | 60 | v2 | 25 | 0 | 35
+
+## test.3 H1 primary test, same code and bootstrap as report section 7 (secondary, Amendment 12 for v2)
+Scope: the five primary categories (PREREG H1; phone_id_acronym excluded). Pair unit = failing TTS x recognizer x item (14 pairs per item), PRIMARY. Not-clean unit = TTS x item with some family failing, SENSITIVITY. Decision: PASS only if the point estimate exceeds 0.50 and the one-sided bootstrap p (share <= 0.50) is below 0.05.
+### test.3 PRIMARY unit (pair)
+  [v1 (primary scorer)] unit pair: failures per category: names 553; domain_terms 442; numbers 223; dates_times 498; currency 581
+  [v1 (primary scorer)] unit pair: two worst categories currency, names; share 0.4937 (1134/2297); 95% CI [0.4676, 0.5315]; one-sided bootstrap p = 0.5853; point estimate > 0.50: no; H1 primary test: FAIL
+  [v2 (secondary, Amendment 12)] unit pair: failures per category: names 553; domain_terms 442; numbers 237; dates_times 210; currency 567
+  [v2 (secondary, Amendment 12)] unit pair: two worst categories currency, names; share 0.5575 (1120/2009); 95% CI [0.5192, 0.6004]; one-sided bootstrap p = 0.0013; point estimate > 0.50: yes; H1 primary test: PASS
+### test.3 SENSITIVITY unit (not-clean)
+  [v1 (primary scorer)] unit not-clean: failures per category: names 88; domain_terms 80; numbers 42; dates_times 77; currency 88
+  [v1 (primary scorer)] unit not-clean: two worst categories currency, names; share 0.4693 (176/375); 95% CI [0.4496, 0.5052]; one-sided bootstrap p = 0.9573; point estimate > 0.50: no; H1 primary test: FAIL
+  [v2 (secondary, Amendment 12)] unit not-clean: failures per category: names 88; domain_terms 80; numbers 44; dates_times 40; currency 87
+  [v2 (secondary, Amendment 12)] unit not-clean: two worst categories names, currency; share 0.5162 (175/339); 95% CI [0.4896, 0.5572]; one-sided bootstrap p = 0.1100; point estimate > 0.50: yes; H1 primary test: FAIL
+### test.3 extra, labelled: six categories including phone_id_acronym (valid under v2 only; secondary, Amendment 12; not the preregistered scope)
+  [v2 (secondary, Amendment 12)] unit pair: failures per category: names 553; domain_terms 442; numbers 237; dates_times 210; currency 567; phone_id_acronym 376
+  [v2 (secondary, Amendment 12)] unit pair: two worst categories currency, names; share 0.4696 (1120/2385); 95% CI [0.4350, 0.5089]; one-sided bootstrap p = 0.9384; point estimate > 0.50: no; H1 primary test: FAIL
+  [v2 (secondary, Amendment 12)] unit not-clean: failures per category: names 88; domain_terms 80; numbers 44; dates_times 40; currency 87; phone_id_acronym 58
+  [v2 (secondary, Amendment 12)] unit not-clean: two worst categories names, currency; share 0.4408 (175/397); 95% CI [0.4162, 0.4780]; one-sided bootstrap p = 0.9992; point estimate > 0.50: no; H1 primary test: FAIL
+
+# FINAL NATURAL SPLIT
+Items file: data/heldout/natural_final.jsonl sha256 4794fec601a5680d1f79f3e2757d9d037a47bc4fbfa3568df94e8294156b2fee; items 309; per category names 60; domain_terms 35; numbers 50; dates_times 58; currency 56; phone_id_acronym 50
+Recognitions: results/raw/phase1_natural/recognitions.jsonl sha256 67ef5449927cdb3d0fe5d56b75ccf246ede8caf70b20874013b614823faf8b4f (4319 decodes); audio manifest sha256 e2d2d5fdf5f5a411241ac8c18b364b742399a41c3c799de551e89aff8defa090 (618 clips)
+Run commit (recorded in the Phase 1 report): 4f2ae84d8f7a949dd833defb89d1c186e1e029d3
+Verdicts identical under v1 and v2: 64.0% (2767/4326); changed v1 FAIL to v2 PASS: 1552; changed v1 PASS to v2 FAIL: 7
+
+## natural.1 Pass rate by TTS x category x recognizer family, v1 beside v2 (secondary, Amendment 12 for the v2 column)
+  tts | category | n | family | v1 | v2 (secondary, Amendment 12)
+  piper | names | 60 | whisper | 53.3% (32/60) | 53.3% (32/60)
+  piper | names | 60 | moonshine | 53.3% (32/60) | 53.3% (32/60)
+  piper | names | 60 | all families | 48.3% (29/60) | 48.3% (29/60)
+  piper | domain_terms | 35 | whisper | 97.1% (34/35) | 97.1% (34/35)
+  piper | domain_terms | 35 | moonshine | 94.3% (33/35) | 94.3% (33/35)
+  piper | domain_terms | 35 | all families | 91.4% (32/35) | 91.4% (32/35)
+  piper | numbers | 50 | whisper | 22.0% (11/50) | 96.0% (48/50)
+  piper | numbers | 50 | moonshine | 22.0% (11/50) | 94.0% (47/50)
+  piper | numbers | 50 | all families | 22.0% (11/50) | 94.0% (47/50)
+  piper | dates_times | 58 | whisper | 48.3% (28/58) | 96.6% (56/58)
+  piper | dates_times | 58 | moonshine | 44.8% (26/58) | 96.6% (56/58)
+  piper | dates_times | 58 | all families | 37.9% (22/58) | 94.8% (55/58)
+  piper | currency | 56 | whisper | 50.0% (28/56) | 85.7% (48/56)
+  piper | currency | 56 | moonshine | 42.9% (24/56) | 85.7% (48/56)
+  piper | currency | 56 | all families | 39.3% (22/56) | 80.4% (45/56)
+  piper | phone_id_acronym | 50 | whisper | 0.0% (0/50) | 52.0% (26/50)
+  piper | phone_id_acronym | 50 | moonshine | 0.0% (0/50) | 48.0% (24/50)
+  piper | phone_id_acronym | 50 | all families | 0.0% (0/50) | 38.0% (19/50)
+  qwen3-tts | names | 60 | whisper | 70.0% (42/60) | 70.0% (42/60)
+  qwen3-tts | names | 60 | moonshine | 80.0% (48/60) | 80.0% (48/60)
+  qwen3-tts | names | 60 | all families | 68.3% (41/60) | 68.3% (41/60)
+  qwen3-tts | domain_terms | 35 | whisper | 97.1% (34/35) | 97.1% (34/35)
+  qwen3-tts | domain_terms | 35 | moonshine | 91.4% (32/35) | 91.4% (32/35)
+  qwen3-tts | domain_terms | 35 | all families | 91.4% (32/35) | 91.4% (32/35)
+  qwen3-tts | numbers | 50 | whisper | 20.0% (10/50) | 96.0% (48/50)
+  qwen3-tts | numbers | 50 | moonshine | 18.0% (9/50) | 96.0% (48/50)
+  qwen3-tts | numbers | 50 | all families | 18.0% (9/50) | 96.0% (48/50)
+  qwen3-tts | dates_times | 58 | whisper | 48.3% (28/58) | 91.4% (53/58)
+  qwen3-tts | dates_times | 58 | moonshine | 36.2% (21/58) | 84.5% (49/58)
+  qwen3-tts | dates_times | 58 | all families | 34.5% (20/58) | 82.8% (48/58)
+  qwen3-tts | currency | 56 | whisper | 51.8% (29/56) | 78.6% (44/56)
+  qwen3-tts | currency | 56 | moonshine | 51.8% (29/56) | 76.8% (43/56)
+  qwen3-tts | currency | 56 | all families | 50.0% (28/56) | 76.8% (43/56)
+  qwen3-tts | phone_id_acronym | 50 | whisper | 0.0% (0/50) | 60.0% (30/50)
+  qwen3-tts | phone_id_acronym | 50 | moonshine | 0.0% (0/50) | 64.0% (32/50)
+  qwen3-tts | phone_id_acronym | 50 | all families | 0.0% (0/50) | 58.0% (29/50)
+
+## natural.2 Attribution counts by TTS x category (secondary, Amendment 12 for v2)
+  tts | category | n | scorer | TTS-attributed | recognizer-attributed | clean
+  piper | names | 60 | v1 | 25 | 6 | 29
+  piper | names | 60 | v2 | 25 | 6 | 29
+  piper | domain_terms | 35 | v1 | 0 | 3 | 32
+  piper | domain_terms | 35 | v2 | 0 | 3 | 32
+  piper | numbers | 50 | v1 | 39 | 0 | 11
+  piper | numbers | 50 | v2 | 2 | 1 | 47
+  piper | dates_times | 58 | v1 | 26 | 10 | 22
+  piper | dates_times | 58 | v2 | 1 | 2 | 55
+  piper | currency | 56 | v1 | 26 | 8 | 22
+  piper | currency | 56 | v2 | 5 | 6 | 45
+  piper | phone_id_acronym | 50 | v1 | 50 | 0 | 0
+  piper | phone_id_acronym | 50 | v2 | 19 | 12 | 19
+  qwen3-tts | names | 60 | v1 | 11 | 8 | 41
+  qwen3-tts | names | 60 | v2 | 11 | 8 | 41
+  qwen3-tts | domain_terms | 35 | v1 | 1 | 2 | 32
+  qwen3-tts | domain_terms | 35 | v2 | 1 | 2 | 32
+  qwen3-tts | numbers | 50 | v1 | 40 | 1 | 9
+  qwen3-tts | numbers | 50 | v2 | 2 | 0 | 48
+  qwen3-tts | dates_times | 58 | v1 | 29 | 9 | 20
+  qwen3-tts | dates_times | 58 | v2 | 4 | 6 | 48
+  qwen3-tts | currency | 56 | v1 | 26 | 2 | 28
+  qwen3-tts | currency | 56 | v2 | 12 | 1 | 43
+  qwen3-tts | phone_id_acronym | 50 | v1 | 50 | 0 | 0
+  qwen3-tts | phone_id_acronym | 50 | v2 | 17 | 4 | 29
+
+## natural.3 H1 primary test, same code and bootstrap as report section 7 (secondary, Amendment 12 for v2)
+Scope: the five primary categories (PREREG H1; phone_id_acronym excluded). Pair unit = failing TTS x recognizer x item (14 pairs per item), PRIMARY. Not-clean unit = TTS x item with some family failing, SENSITIVITY. Decision: PASS only if the point estimate exceeds 0.50 and the one-sided bootstrap p (share <= 0.50) is below 0.05.
+### natural.3 PRIMARY unit (pair)
+  [v1 (primary scorer)] unit pair: failures per category: names 320; domain_terms 23; numbers 554; dates_times 423; currency 384
+  [v1 (primary scorer)] unit pair: two worst categories numbers, dates_times; share 0.5734 (977/1704); 95% CI [0.5397, 0.6260]; one-sided bootstrap p = 0.0000; point estimate > 0.50: yes; H1 primary test: PASS
+  [v2 (secondary, Amendment 12)] unit pair: failures per category: names 320; domain_terms 23; numbers 30; dates_times 51; currency 141
+  [v2 (secondary, Amendment 12)] unit pair: two worst categories names, currency; share 0.8159 (461/565); 95% CI [0.7352, 0.8907]; one-sided bootstrap p = 0.0000; point estimate > 0.50: yes; H1 primary test: PASS
+### natural.3 SENSITIVITY unit (not-clean)
+  [v1 (primary scorer)] unit not-clean: failures per category: names 50; domain_terms 6; numbers 80; dates_times 74; currency 62
+  [v1 (primary scorer)] unit not-clean: two worst categories numbers, dates_times; share 0.5662 (154/272); 95% CI [0.5284, 0.6125]; one-sided bootstrap p = 0.0000; point estimate > 0.50: yes; H1 primary test: PASS
+  [v2 (secondary, Amendment 12)] unit not-clean: failures per category: names 50; domain_terms 6; numbers 5; dates_times 13; currency 24
+  [v2 (secondary, Amendment 12)] unit not-clean: two worst categories names, currency; share 0.7551 (74/98); 95% CI [0.6774, 0.8333]; one-sided bootstrap p = 0.0000; point estimate > 0.50: yes; H1 primary test: PASS
+### natural.3 extra, labelled: six categories including phone_id_acronym (valid under v2 only; secondary, Amendment 12; not the preregistered scope)
+  [v2 (secondary, Amendment 12)] unit pair: failures per category: names 320; domain_terms 23; numbers 30; dates_times 51; currency 141; phone_id_acronym 294
+  [v2 (secondary, Amendment 12)] unit pair: two worst categories names, phone_id_acronym; share 0.7148 (614/859); 95% CI [0.6424, 0.7878]; one-sided bootstrap p = 0.0000; point estimate > 0.50: yes; H1 primary test: PASS
+  [v2 (secondary, Amendment 12)] unit not-clean: failures per category: names 50; domain_terms 6; numbers 5; dates_times 13; currency 24; phone_id_acronym 52
+  [v2 (secondary, Amendment 12)] unit not-clean: two worst categories phone_id_acronym, names; share 0.6800 (102/150); 95% CI [0.6118, 0.7484]; one-sided bootstrap p = 0.0000; point estimate > 0.50: yes; H1 primary test: PASS
+
