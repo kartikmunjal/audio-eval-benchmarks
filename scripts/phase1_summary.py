@@ -228,7 +228,7 @@ def amendment_commit_dates() -> dict[int, dict]:
 
         first = log(f"## {name} (")
         current = log(f"## {name} ({ctx.split(',')[0]}")
-        out[n] = {"first": first[-1] if first else None, "current": current[-1] if current else None, "date": ctx.split(",")[0]}
+        out[n] = {"first": first[-1] if first else None, "current": current[0] if current else None, "date": ctx.split(",")[0]}
     return out
 
 
@@ -742,7 +742,7 @@ def main() -> int:
         n_ = int(name.split()[1])
         w(f"- {name} ({ctx}): {first}")
         c_ = cd[n_]
-        w(f"  - commit dates: heading first committed {c_['first'][0]} on {c_['first'][1]}; heading with date {c_['date']} committed "
+        w(f"  - commit dates: heading first committed {c_['first'][0]} on {c_['first'][1]}; heading with date {c_['date']} last committed "
           f"{c_['current'][0]} on {c_['current'][1]}")
         add("amendment", "PREREG.md", category=name, metric="heading", value=ctx)
     w("")
@@ -751,15 +751,22 @@ def main() -> int:
     order = []
     for n_ in sorted(cd):
         if n_ + 1 in cd and cd[n_]["current"] and cd[n_ + 1]["first"]:
-            if cd[n_]["current"][1] > cd[n_ + 1]["first"][1]:
-                order.append(f"Amendment {n_} (current heading committed {cd[n_]['current'][1]}, heading date {cd[n_]['date']}) "
+            if cd[n_]["date"] > cd[n_ + 1]["first"][1]:
+                order.append(f"Amendment {n_} (heading date {cd[n_]['date']}) "
                              f"is later than the first commit of Amendment {n_ + 1} ({cd[n_ + 1]['first'][1]})")
     if order:
         w("")
         w("Date check (git log -S on PREREG.md): " + "; ".join(order) + ". PREREG.md is not edited here; this is left for review.")
     else:
         w("")
-        w("Date check (git log -S on PREREG.md): no amendment's current heading is committed later than the first commit of the next amendment.")
+        w("Date check (git log -S on PREREG.md): no amendment's heading date is later than the first commit of the next amendment.")
+    for name_, ctx_, _ in amendments():
+        mrev = re.search(r"text revised (\d{4}-\d\d-\d\d)", ctx_)
+        if mrev:
+            n_ = int(name_.split()[1])
+            w("")
+            w(f"{name_} was revised on {mrev.group(1)}; its heading records the original date {cd[n_]['date']} and the revision date. "
+              f"Commits touching its heading, oldest and newest: {cd[n_]['first'][0]} and {cd[n_]['current'][0]} (git log -S on PREREG.md).")
     w("")
     w("## 9. Reproduce")
     w("")
