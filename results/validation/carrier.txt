@@ -1,0 +1,22 @@
+Amendment 8 carrier-sentence normalizer validation
+Item-set fingerprint: dcf85cad1ab07606d68cf14f25fcd24081edf1537848419e0bb50a29426b065d
+Cases file SHA-256: 0e8fbc862133dd486476cc1184da42d44ca90d0d26d9123161cec6b58d530105
+Git commit: 77e7498fac3f7302facb7889a766ec906998e349
+System: sfbench normalize/score_transcript, version 0.1.0 (local deterministic implementation)
+Seed: none (no sampling)
+Timestamp: 2026-12-14T19:03:42Z
+Working tree: clean at validation start
+Command: sfbench normalizer validate --cases data/handchecks/normalizer_cases_carrier.jsonl --categories names domain_terms currency
+
+Normalizer verified-case agreement (checked, non-excluded cases only):
+currency: 81.90% (105 usable; passes=86, fails=19, false_passes=0, false_fails=5, skipped=2), FAIL
+  Disagreements: currency-hc-001, currency-hc-002, currency-hc-003, currency-hc-007, currency-hc-011, currency-hc-012, currency-hc-013, currency-hc-014, currency-hc-016, currency-hc-019, currency-hc-022, currency-hc-024, currency-r2-001, currency-r2-002, currency-r2-011, currency-r2-012, currency-r2cl-001, currency-r2cl-002, carrier-v2-currency-015
+  False fails (scorer=False, expected_pass=True): currency-r2-001, currency-r2-002, currency-r2-011, currency-r2-012, carrier-v2-currency-015
+  The other 14 disagreements had scorer=True and expected_pass=True, but the currency value extraction used for proposed-value verification returned None.
+domain_terms: 97.47% (79 usable; passes=77, fails=2, false_passes=0, false_fails=2, skipped=34), PASS
+  Disagreements / false fails: domain_terms-hc-017, domain_terms-cl-005
+names: 97.56% (82 usable; passes=80, fails=2, false_passes=0, false_fails=2, skipped=34), PASS
+  Disagreements / false fails: names-cl-008, names-r2cl-010
+pooled: 91.35% (266 usable; passes=243, fails=23, false_passes=0, false_fails=9), FAIL
+Overall gate: FAIL
+Required thresholds: >=95% in each category and >=98% pooled.
