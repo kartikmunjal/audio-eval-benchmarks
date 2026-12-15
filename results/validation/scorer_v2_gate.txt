@@ -1,0 +1,62 @@
+Scorer v2 gate (Amendment 12.4)
+Scorer: sfbench scorer 2.0.0; v1 is unchanged and remains the primary scorer
+Cases file: results/validation/scorer_v2_gate_cases.jsonl sha256 19ad3866be529611b672d581ed103f5fe046857e3779777f878a436b45b9329c; cases 240
+Case-set seed: 20261217; source Salesforce/wikitext wikitext-103-raw-v1 revision b08601e04326c79dfdd32d625aee71d232d685c3 file train-00000-of-00002.parquet sha256 74da360f23826045b3e6ac6375411fdb15f003030aa74f2596ed08b857cb9212
+Case-set git commit: a931f2d573619dffb31f344159d81901c518ddcd; generated 2026-12-15T15:11:05.920550+00:00
+Held-out exclusion: 693 held-out item hashes; 641 candidate sentences excluded while scanning
+Disjoint from the development set: results\validation\scorer_v2_dev_cases.jsonl sha256 99d41fd5b0e7c4b65960fef1cc043d95a2461be29c2d47e8ed88ae115dbc771f (640 sentences)
+Git commit (this run): 5caaef9aae6260c9c6825bf5b3829ef5470c8f99; git dirty at start: no
+Versions: num2words 0.5.14; numpy 2.5.5
+Systems: no recognizer or TTS system is involved; case labels come from construction
+Timestamp: 2026-12-15T15:11:21.954220+00:00
+
+category | positives | negatives | cases | agreement | false passes | false fails | category criteria
+numbers | 30 | 30 | 60 | 100.00% (60/60) | 0 | 0 | MEETS (>= 95%, <= 1 false pass)
+dates_times | 30 | 30 | 60 | 100.00% (60/60) | 0 | 0 | MEETS (>= 95%, <= 1 false pass)
+currency | 30 | 30 | 60 | 100.00% (60/60) | 0 | 0 | MEETS (>= 95%, <= 1 false pass)
+phone_id_acronym | 30 | 30 | 60 | 98.33% (59/60) | 0 | 1 | MEETS (>= 95%, <= 1 false pass)
+pooled | | | 240 | 99.58% (239/240) | 0 | 1 | MEETS (>= 98%)
+
+Overall gate under Amendment 12.4: PASS
+  numbers: valid under v2
+  dates_times: valid under v2
+  currency: valid under v2
+  phone_id_acronym: valid under v2
+A failed gate is a finding: v2 is not changed after this run (Amendment 12.4).
+
+agreement by kind (category | kind | label | cases | agree)
+currency | asr_like | pass | 7 | 7
+currency | changed | fail | 8 | 8
+currency | deleted | fail | 8 | 8
+currency | exact | pass | 8 | 8
+currency | other_changed | pass | 7 | 7
+currency | swapped | fail | 7 | 7
+currency | verbalized | pass | 8 | 8
+currency | wrong_verbalized | fail | 7 | 7
+dates_times | asr_like | pass | 7 | 7
+dates_times | changed | fail | 8 | 8
+dates_times | deleted | fail | 8 | 8
+dates_times | exact | pass | 8 | 8
+dates_times | other_changed | pass | 7 | 7
+dates_times | swapped | fail | 7 | 7
+dates_times | verbalized | pass | 8 | 8
+dates_times | wrong_verbalized | fail | 7 | 7
+numbers | asr_like | pass | 7 | 7
+numbers | changed | fail | 8 | 8
+numbers | deleted | fail | 8 | 8
+numbers | exact | pass | 8 | 8
+numbers | other_changed | pass | 7 | 7
+numbers | swapped | fail | 7 | 7
+numbers | verbalized | pass | 8 | 8
+numbers | wrong_verbalized | fail | 7 | 7
+phone_id_acronym | asr_like | pass | 7 | 7
+phone_id_acronym | changed | fail | 8 | 8
+phone_id_acronym | deleted | fail | 8 | 8
+phone_id_acronym | exact | pass | 8 | 7
+phone_id_acronym | other_changed | pass | 7 | 7
+phone_id_acronym | swapped | fail | 7 | 7
+phone_id_acronym | verbalized | pass | 8 | 8
+phone_id_acronym | wrong_verbalized | fail | 7 | 7
+
+disagreements (case id | kind | label | v2 verdict | reason | window | parsed)
+gate-phone_id_acronym-0000 | exact | pass | fail | empty window | [] | None

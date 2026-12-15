@@ -1,0 +1,64 @@
+{
+  "cases": 240,
+  "cases_file": "scorer_v2_gate_cases.jsonl",
+  "cases_sha256": "19ad3866be529611b672d581ed103f5fe046857e3779777f878a436b45b9329c",
+  "dev_exclusion": {
+    "file": "results\\validation\\scorer_v2_dev_cases.jsonl",
+    "sentences": 640,
+    "sha256": "99d41fd5b0e7c4b65960fef1cc043d95a2461be29c2d47e8ed88ae115dbc771f"
+  },
+  "git_commit": "a931f2d573619dffb31f344159d81901c518ddcd",
+  "git_dirty_at_start": false,
+  "heldout_exclusion": {
+    "files": {
+      "natural.jsonl": "f2fb0f4f72ef62b512c9a1487f1a43803a7925702b4f22fc54aefced78ef6bba",
+      "natural_final.jsonl": "4794fec601a5680d1f79f3e2757d9d037a47bc4fbfa3568df94e8294156b2fee",
+      "test.jsonl": "d4af314b02f51a2cc1765dad4c0e308168ef107fd5d24040f9a8169a22affb29"
+    },
+    "item_hashes": 693,
+    "sentences_excluded_while_scanning": 641
+  },
+  "per_category": {
+    "currency": {
+      "negative": 30,
+      "positive": 30
+    },
+    "dates_times": {
+      "negative": 30,
+      "positive": 30
+    },
+    "numbers": {
+      "negative": 30,
+      "positive": 30
+    },
+    "phone_id_acronym": {
+      "negative": 30,
+      "positive": 30
+    }
+  },
+  "pool": {
+    "cap_per_category": 2500,
+    "excluded_heldout_or_dev": 641,
+    "rows": 136000,
+    "sentences": 222357,
+    "sizes": {
+      "currency": 2500,
+      "dates_times": 2500,
+      "numbers": 2500,
+      "phone_id_acronym": 2500
+    }
+  },
+  "seed": 20261217,
+  "source": {
+    "dataset": "Salesforce/wikitext wikitext-103-raw-v1",
+    "file": "train-00000-of-00002.parquet",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "sha256": "74da360f23826045b3e6ac6375411fdb15f003030aa74f2596ed08b857cb9212"
+  },
+  "systems": "no recognizer or TTS system is involved; labels are by construction",
+  "timestamp": "2026-12-15T15:11:05.920550+00:00",
+  "versions": {
+    "num2words": "0.5.14",
+    "pyarrow": "26.0.1"
+  }
+}

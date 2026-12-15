@@ -1,0 +1,60 @@
+Scorer v2 development-set evaluation (informational, not the gate)
+Scorer: sfbench scorer 2.0.0; v1 is unchanged and remains the primary scorer
+Cases file: results/validation/scorer_v2_dev_cases.jsonl sha256 99d41fd5b0e7c4b65960fef1cc043d95a2461be29c2d47e8ed88ae115dbc771f; cases 640
+Case-set seed: 20261216; source Salesforce/wikitext wikitext-103-raw-v1 revision b08601e04326c79dfdd32d625aee71d232d685c3 file train-00000-of-00002.parquet sha256 74da360f23826045b3e6ac6375411fdb15f003030aa74f2596ed08b857cb9212
+Case-set git commit: e572d39cbac93d25307b164dc1e52adf00170308; generated 2026-12-15T15:09:54.315102+00:00
+Held-out exclusion: 693 held-out item hashes; 0 candidate sentences excluded while scanning
+Git commit (this run): a931f2d573619dffb31f344159d81901c518ddcd; git dirty at start: no
+Versions: num2words 0.5.14; numpy 2.5.5
+Systems: no recognizer or TTS system is involved; case labels come from construction
+Timestamp: 2026-12-15T15:10:28.495834+00:00
+
+category | positives | negatives | cases | agreement | false passes | false fails | category criteria
+numbers | 80 | 80 | 160 | 98.75% (158/160) | 0 | 2 | MEETS (>= 95%, <= 1 false pass)
+dates_times | 80 | 80 | 160 | 100.00% (160/160) | 0 | 0 | MEETS (>= 95%, <= 1 false pass)
+currency | 80 | 80 | 160 | 100.00% (160/160) | 0 | 0 | MEETS (>= 95%, <= 1 false pass)
+phone_id_acronym | 80 | 80 | 160 | 96.88% (155/160) | 0 | 5 | MEETS (>= 95%, <= 1 false pass)
+pooled | | | 640 | 98.91% (633/640) | 0 | 7 | MEETS (>= 98%)
+
+agreement by kind (category | kind | label | cases | agree)
+currency | asr_like | pass | 20 | 20
+currency | changed | fail | 20 | 20
+currency | deleted | fail | 20 | 20
+currency | exact | pass | 20 | 20
+currency | other_changed | pass | 20 | 20
+currency | swapped | fail | 20 | 20
+currency | verbalized | pass | 20 | 20
+currency | wrong_verbalized | fail | 20 | 20
+dates_times | asr_like | pass | 20 | 20
+dates_times | changed | fail | 20 | 20
+dates_times | deleted | fail | 20 | 20
+dates_times | exact | pass | 20 | 20
+dates_times | other_changed | pass | 20 | 20
+dates_times | swapped | fail | 20 | 20
+dates_times | verbalized | pass | 20 | 20
+dates_times | wrong_verbalized | fail | 20 | 20
+numbers | asr_like | pass | 20 | 19
+numbers | changed | fail | 20 | 20
+numbers | deleted | fail | 20 | 20
+numbers | exact | pass | 20 | 20
+numbers | other_changed | pass | 20 | 19
+numbers | swapped | fail | 20 | 20
+numbers | verbalized | pass | 20 | 20
+numbers | wrong_verbalized | fail | 20 | 20
+phone_id_acronym | asr_like | pass | 20 | 17
+phone_id_acronym | changed | fail | 20 | 20
+phone_id_acronym | deleted | fail | 20 | 20
+phone_id_acronym | exact | pass | 20 | 20
+phone_id_acronym | other_changed | pass | 20 | 18
+phone_id_acronym | swapped | fail | 20 | 20
+phone_id_acronym | verbalized | pass | 20 | 20
+phone_id_acronym | wrong_verbalized | fail | 20 | 20
+
+disagreements (case id | kind | label | v2 verdict | reason | window | parsed)
+dev-numbers-0048 | asr_like | pass | fail | empty window | [] | None
+dev-numbers-0073 | other_changed | pass | fail | parsed value differs | ['1', '4'] | 1, 4
+dev-phone_id_acronym-0050 | asr_like | pass | fail | no value parsed from the window after widening | ['i', 'b', 'c', 'm', 'p'] | None
+dev-phone_id_acronym-0051 | asr_like | pass | fail | no value parsed from the window after widening | ['u'] | None
+dev-phone_id_acronym-0052 | asr_like | pass | fail | no value parsed from the window after widening | ['e', 'am', 't'] | None
+dev-phone_id_acronym-0071 | other_changed | pass | fail | no value parsed from the window after widening | ['m'] | None
+dev-phone_id_acronym-0073 | other_changed | pass | fail | no value parsed from the window after widening | ['a'] | None
