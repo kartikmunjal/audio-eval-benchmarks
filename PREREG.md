@@ -214,3 +214,13 @@ Changes:
 2. Currency: candidate amount spans are extracted after stripping filler words and punctuation around the span, and currency prefixes (A$, C$, US$, CHF, and the others the scorer supports) are recognized with or without a following space.
 3. The validator's proposed-value check uses the scorer's own span extraction.
 4. Fresh validation: data/handchecks/normalizer_cases_carrier_round2.jsonl (44 new transcripts, written before any fix was run; the items overlap earlier rounds because no unused name items remain). The Amendment 8 cases are also rerun and reported. The same gate applies to the fresh cases (at least 95% per category, 98% pooled). One attempt: if it fails, Amendment 8's consequence applies and the failed categories are exploratory in phase 1.
+
+## Amendment 10 (2026-12-14, after the dev error audit, before the test and natural splits are run)
+
+A dev failure audit (results/phase1/dev_failure_audit.csv; 118 sampled failures) checked scorer verdicts against real transcripts. Moonshine rows (single-member family) give direct checks: names 0/20, domain_terms 0/20, numbers 0/18 scorer errors; dates_times about 1/20; currency 0/20; phone_id_acronym 12/20, where exact carrier-sentence transcripts (for example "lk1424y7", "TASER", "FBI") fail. The Amendment 8 audit had wrongly classed phone_id_acronym as already scoring within the transcript.
+
+1. phone_id_acronym (already excluded from primary metrics) is reported in phase 1 as scored by a scorer that fails on carrier sentences: its numbers are shown but marked invalid and are not interpreted. No scorer change is made in this study. A corrected scorer may ship later as a separately versioned benchmark release and is never applied to this study's results.
+2. Known false-fail patterns, no scorer change: 12-hour times written without minutes (for example "9 p.m."), and "Rs" for rupees. Each phase 1 report counts the affected decodes per TTS x recognizer and adds an exploratory sensitivity analysis counting them as passes, shown beside the primary rates.
+3. Design property: all-numeric dates such as 01/07/2025 fail even when reproduced exactly (preregistered ambiguity rule), so those items pass only if the TTS speaks the date in words. Reports state the number of such items.
+4. Qwen3-TTS synthesis is stopped once audio reaches 1.2 x the Amendment 7.2 babble limit. Outcome-neutral: any clip past the limit already fails.
+5. The dev results above informed engineering only. The test split and the final natural split are each run once, as specified in Amendment 5.
