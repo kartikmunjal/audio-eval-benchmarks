@@ -1,0 +1,265 @@
+Phase 1 test split report (Amendments 5, 7, 9 and 10)
+Split: test split only, run once. Sample 0 only (seed 20261213). No other split is in this report.
+Item-set fingerprint: dcf85cad1ab07606d68cf14f25fcd24081edf1537848419e0bb50a29426b065d (data/items/FINGERPRINT)
+Items file: data/heldout/test.jsonl sha256 d4af314b02f51a2cc1765dad4c0e308168ef107fd5d24040f9a8169a22affb29; items scored: 360
+Items per category: names 60; domain_terms 60; numbers 60; dates_times 60; currency 60; phone_id_acronym 60
+Git commit (report): 53f741830080177e580a0e3f633d2729efcee515
+Git commit(s) of the run: 4f2ae84d8f7a949dd833defb89d1c186e1e029d3
+Git dirty at report start: no
+Systems:
+  piper: piper:piper 1.9.0;voices:default=5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f/efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+  qwen3-tts: revision:5d83992436eae1d760afd27aff78a71d676296fc;device:cuda;dtype:float32
+  whisper-small: revision:97ff8e2b962f6284bb3254c54a7bb6c03379f54f;transformers:4.57.3;decode:greedy;language:en;timestamps:false
+  whisper-b100-seed-11: base_revision:97ff8e2b962f6284bb3254c54a7bb6c03379f54f;adapter:B100-seed-11;merge:peft;device:cuda;dtype:float32;decode:greedy;language:en;timestamps:false
+  whisper-b100-seed-22: base_revision:97ff8e2b962f6284bb3254c54a7bb6c03379f54f;adapter:B100-seed-22;merge:peft;device:cuda;dtype:float32;decode:greedy;language:en;timestamps:false
+  whisper-b100-seed-33: base_revision:97ff8e2b962f6284bb3254c54a7bb6c03379f54f;adapter:B100-seed-33;merge:peft;device:cuda;dtype:float32;decode:greedy;language:en;timestamps:false
+  whisper-b100-seed-44: base_revision:97ff8e2b962f6284bb3254c54a7bb6c03379f54f;adapter:B100-seed-44;merge:peft;device:cuda;dtype:float32;decode:greedy;language:en;timestamps:false
+  whisper-b100-seed-55: base_revision:97ff8e2b962f6284bb3254c54a7bb6c03379f54f;adapter:B100-seed-55;merge:peft;device:cuda;dtype:float32;decode:greedy;language:en;timestamps:false
+  moonshine-base: revision:7a73d8d55ac0ba2ef3ae761593f6784b51f96dcf;transformers:4.57.3;device:cuda;dtype:float32;decode:greedy;language:en;timestamps:false
+Runtime (report machine): device=cuda; gpu=NVIDIA GeForce RTX 3070; torch=2.14.0+cu130; cuda=13.0; transformers=4.57.3; piper-tts=1.9.0; qwen-tts=0.1.1; python=3.14.5
+Run-time platform line (from run start): device=cuda; gpu=NVIDIA GeForce RTX 3070; torch=2.14.0+cu130; cuda=13.0; transformers=4.57.3; piper-tts=1.9.0; qwen-tts=0.1.1; python=3.14.5
+Seed: 20261213 for Qwen3-TTS (Python, NumPy, Torch CPU and CUDA reset immediately before each item). Piper has no seed option.
+Bootstrap: 10000 resamples of items within each TTS x category, seed 20261209, percentile 95% CI; one draw per cell shared by all metrics in that cell.
+Decoding: greedy, English, no timestamps; max_new_tokens = 3 x reference token count + 10. Babble: clip longer than max(3 s, 3 x characters / 15 s) is not decoded and fails for every recognizer. Qwen3-TTS synthesis is stopped once the generated audio reaches 1.2 x that limit (Amendment 10.4).
+Scoring: sfbench.normalize.parser.score_transcript as validated under PREREG Amendment 9, unchanged. A synthesis error counts as a failure for every recognizer; recognizer errors count as failures. Synthesis errors: 0; recognizer errors: 0.
+Families (Amendment 5.3): whisper = whisper-small + five B100 adapters (family fails if at least half of its six members fail); moonshine = moonshine-base. Attribution: TTS = every family fails; recognizer = at least one passes and one fails; clean = every family passes.
+phone_id_acronym: INVALID SCORER ON CARRIER SENTENCES (Amendment 10.1): not interpreted. Its numbers are printed for completeness and are excluded from every primary metric and from the H1 test.
+Audio manifest: results/raw/phase1_test/audio_manifest.jsonl sha256 eb0e277546998e89ae96edcdbfcaf0e61895af318915e90ffc2f31c3db6bfe65 (720 clips). Recognitions: sha256 c5dabccc13dd4eade7ce026eecd66cc9950ad2b67c0212c3842965206dafe21f (4914 decodes). Audio and raw files stay local on the run machine and are not committed.
+Run time (event log): synthesis 5608 s (1.56 h), recognition 1728 s (0.48 h), sum of phases 2.04 h; run_start to run_end wall time 7392 s (2.05 h) (includes model loads).
+  asr-moonshine-base: 188 s
+  asr-whisper-b100-seed-11: 258 s
+  asr-whisper-b100-seed-22: 257 s
+  asr-whisper-b100-seed-33: 256 s
+  asr-whisper-b100-seed-44: 257 s
+  asr-whisper-b100-seed-55: 259 s
+  asr-whisper-small: 254 s
+  synth-piper: 356 s
+  synth-qwen3-tts: 5252 s
+Timestamp: 2026-12-15T09:25:34.544422+00:00
+Command: .venv/Scripts/python.exe scripts/phase1_final_report.py --split test
+Phoneme error rate: not computed. Dev results informed engineering only; no rule changed after seeing this split.
+
+## 1. Pass rate by TTS x recognizer x category (rate (passes/items) [95% CI])
+### piper | names | n=60
+  whisper-small           31.7% (19/60) [20.0, 43.3]
+  whisper-b100-seed-11    31.7% (19/60) [20.0, 43.3]
+  whisper-b100-seed-22    31.7% (19/60) [20.0, 43.3]
+  whisper-b100-seed-33    31.7% (19/60) [20.0, 43.3]
+  whisper-b100-seed-44    31.7% (19/60) [20.0, 43.3]
+  whisper-b100-seed-55    31.7% (19/60) [20.0, 43.3]
+  moonshine-base          30.0% (18/60) [18.3, 41.7]
+### piper | domain_terms | n=60
+  whisper-small           43.3% (26/60) [31.7, 56.7]
+  whisper-b100-seed-11    43.3% (26/60) [31.7, 55.0]
+  whisper-b100-seed-22    43.3% (26/60) [31.7, 56.7]
+  whisper-b100-seed-33    45.0% (27/60) [33.3, 58.3]
+  whisper-b100-seed-44    45.0% (27/60) [33.3, 56.7]
+  whisper-b100-seed-55    43.3% (26/60) [31.7, 56.7]
+  moonshine-base          33.3% (20/60) [21.7, 45.0]
+### piper | numbers | n=60
+  whisper-small           96.7% (58/60) [91.7, 100.0]
+  whisper-b100-seed-11    93.3% (56/60) [86.7, 98.3]
+  whisper-b100-seed-22    93.3% (56/60) [86.7, 98.3]
+  whisper-b100-seed-33    93.3% (56/60) [86.7, 98.3]
+  whisper-b100-seed-44    95.0% (57/60) [88.3, 100.0]
+  whisper-b100-seed-55    93.3% (56/60) [86.7, 98.3]
+  moonshine-base          86.7% (52/60) [78.3, 95.0]
+### piper | dates_times | n=60
+  whisper-small           51.7% (31/60) [38.3, 65.0]
+  whisper-b100-seed-11    38.3% (23/60) [26.7, 50.0]
+  whisper-b100-seed-22    41.7% (25/60) [30.0, 53.3]
+  whisper-b100-seed-33    41.7% (25/60) [30.0, 55.0]
+  whisper-b100-seed-44    38.3% (23/60) [26.7, 50.0]
+  whisper-b100-seed-55    43.3% (26/60) [31.7, 56.7]
+  moonshine-base          55.0% (33/60) [41.7, 66.7]
+### piper | currency | n=60
+  whisper-small           48.3% (29/60) [35.0, 61.7]
+  whisper-b100-seed-11    55.0% (33/60) [41.7, 66.7]
+  whisper-b100-seed-22    53.3% (32/60) [40.0, 66.7]
+  whisper-b100-seed-33    51.7% (31/60) [38.3, 65.0]
+  whisper-b100-seed-44    51.7% (31/60) [38.3, 65.0]
+  whisper-b100-seed-55    53.3% (32/60) [40.0, 66.7]
+  moonshine-base          53.3% (32/60) [40.0, 66.7]
+### piper | phone_id_acronym [INVALID SCORER ON CARRIER SENTENCES (Amendment 10.1): not interpreted] | n=60
+  whisper-small            0.0% (0/60) [0.0, 0.0]
+  whisper-b100-seed-11     3.3% (2/60) [0.0, 8.3]
+  whisper-b100-seed-22     1.7% (1/60) [0.0, 5.0]
+  whisper-b100-seed-33     5.0% (3/60) [0.0, 11.7]
+  whisper-b100-seed-44     6.7% (4/60) [1.7, 13.3]
+  whisper-b100-seed-55     1.7% (1/60) [0.0, 5.0]
+  moonshine-base          15.0% (9/60) [6.7, 25.0]
+### qwen3-tts | names | n=60
+  whisper-small           41.7% (25/60) [30.0, 53.3]
+  whisper-b100-seed-11    35.0% (21/60) [23.3, 46.7]
+  whisper-b100-seed-22    35.0% (21/60) [23.3, 46.7]
+  whisper-b100-seed-33    38.3% (23/60) [26.7, 50.0]
+  whisper-b100-seed-44    38.3% (23/60) [26.7, 50.0]
+  whisper-b100-seed-55    38.3% (23/60) [26.7, 50.0]
+  moonshine-base          31.7% (19/60) [20.0, 43.3]
+### qwen3-tts | domain_terms | n=60
+  whisper-small           53.3% (32/60) [41.7, 66.7]
+  whisper-b100-seed-11    51.7% (31/60) [40.0, 65.0]
+  whisper-b100-seed-22    53.3% (32/60) [41.7, 66.7]
+  whisper-b100-seed-33    55.0% (33/60) [43.3, 68.3]
+  whisper-b100-seed-44    56.7% (34/60) [45.0, 70.0]
+  whisper-b100-seed-55    53.3% (32/60) [41.7, 66.7]
+  moonshine-base          43.3% (26/60) [31.7, 56.7]
+### qwen3-tts | numbers | n=60
+  whisper-small           55.0% (33/60) [41.7, 66.7]
+  whisper-b100-seed-11    51.7% (31/60) [38.3, 63.3]
+  whisper-b100-seed-22    50.0% (30/60) [36.7, 61.7]
+  whisper-b100-seed-33    51.7% (31/60) [38.3, 63.3]
+  whisper-b100-seed-44    51.7% (31/60) [38.3, 63.3]
+  whisper-b100-seed-55    56.7% (34/60) [43.3, 68.3]
+  moonshine-base          60.0% (36/60) [46.7, 71.7]
+### qwen3-tts | dates_times | n=60
+  whisper-small           38.3% (23/60) [26.7, 50.0]
+  whisper-b100-seed-11    36.7% (22/60) [25.0, 48.3]
+  whisper-b100-seed-22    33.3% (20/60) [21.7, 45.0]
+  whisper-b100-seed-33    33.3% (20/60) [21.7, 45.0]
+  whisper-b100-seed-44    31.7% (19/60) [20.0, 43.3]
+  whisper-b100-seed-55    35.0% (21/60) [23.3, 46.7]
+  moonshine-base          51.7% (31/60) [40.0, 63.3]
+### qwen3-tts | currency | n=60
+  whisper-small           10.0% (6/60) [3.3, 18.3]
+  whisper-b100-seed-11    10.0% (6/60) [3.3, 18.3]
+  whisper-b100-seed-22     8.3% (5/60) [1.7, 15.0]
+  whisper-b100-seed-33    11.7% (7/60) [5.0, 20.0]
+  whisper-b100-seed-44     8.3% (5/60) [1.7, 15.0]
+  whisper-b100-seed-55     8.3% (5/60) [1.7, 15.0]
+  moonshine-base           8.3% (5/60) [1.7, 15.0]
+### qwen3-tts | phone_id_acronym [INVALID SCORER ON CARRIER SENTENCES (Amendment 10.1): not interpreted] | n=60
+  whisper-small            5.0% (3/60) [0.0, 11.7]
+  whisper-b100-seed-11     1.7% (1/60) [0.0, 5.0]
+  whisper-b100-seed-22     1.7% (1/60) [0.0, 5.0]
+  whisper-b100-seed-33     1.7% (1/60) [0.0, 5.0]
+  whisper-b100-seed-44     1.7% (1/60) [0.0, 5.0]
+  whisper-b100-seed-55     1.7% (1/60) [0.0, 5.0]
+  moonshine-base           1.7% (1/60) [0.0, 5.0]
+
+## 2. Family-level pass rates by TTS x category
+  piper      names | whisper  31.7% (19/60) [20.0, 43.3] | moonshine  30.0% (18/60) [18.3, 41.7] | all families  23.3% (14/60) [13.3, 35.0]
+  piper      domain_terms | whisper  43.3% (26/60) [31.7, 55.0] | moonshine  33.3% (20/60) [21.7, 45.0] | all families  31.7% (19/60) [20.0, 43.3]
+  piper      numbers | whisper  93.3% (56/60) [86.7, 98.3] | moonshine  86.7% (52/60) [78.3, 95.0] | all families  80.0% (48/60) [70.0, 90.0]
+  piper      dates_times | whisper  40.0% (24/60) [28.3, 51.7] | moonshine  55.0% (33/60) [41.7, 66.7] | all families  38.3% (23/60) [26.7, 50.0]
+  piper      currency | whisper  51.7% (31/60) [38.3, 65.0] | moonshine  53.3% (32/60) [40.0, 66.7] | all families  46.7% (28/60) [33.3, 60.0]
+  piper      phone_id_acronym [INVALID SCORER ON CARRIER SENTENCES (Amendment 10.1): not interpreted] | whisper   1.7% (1/60) [0.0, 5.0] | moonshine  15.0% (9/60) [6.7, 25.0] | all families   1.7% (1/60) [0.0, 5.0]
+  qwen3-tts  names | whisper  38.3% (23/60) [26.7, 50.0] | moonshine  31.7% (19/60) [20.0, 43.3] | all families  30.0% (18/60) [18.3, 41.7]
+  qwen3-tts  domain_terms | whisper  53.3% (32/60) [41.7, 66.7] | moonshine  43.3% (26/60) [31.7, 56.7] | all families  35.0% (21/60) [23.3, 46.7]
+  qwen3-tts  numbers | whisper  51.7% (31/60) [38.3, 63.3] | moonshine  60.0% (36/60) [46.7, 71.7] | all families  50.0% (30/60) [36.7, 61.7]
+  qwen3-tts  dates_times | whisper  33.3% (20/60) [21.7, 45.0] | moonshine  51.7% (31/60) [40.0, 63.3] | all families  33.3% (20/60) [21.7, 45.0]
+  qwen3-tts  currency | whisper   8.3% (5/60) [1.7, 15.0] | moonshine   8.3% (5/60) [1.7, 15.0] | all families   6.7% (4/60) [1.7, 13.3]
+  qwen3-tts  phone_id_acronym [INVALID SCORER ON CARRIER SENTENCES (Amendment 10.1): not interpreted] | whisper   1.7% (1/60) [0.0, 5.0] | moonshine   1.7% (1/60) [0.0, 5.0] | all families   1.7% (1/60) [0.0, 5.0]
+
+## 3. Attribution counts by TTS x category (Amendment 5.3)
+  tts | category | n | TTS-attributed | recognizer-attributed | clean
+  piper | names | 60 | 37 | 9 | 14
+  piper | domain_terms | 60 | 33 | 8 | 19
+  piper | numbers | 60 | 0 | 12 | 48
+  piper | dates_times | 60 | 26 | 11 | 23
+  piper | currency | 60 | 25 | 7 | 28
+  piper | phone_id_acronym [INVALID SCORER ON CARRIER SENTENCES (Amendment 10.1): not interpreted] | 60 | 51 | 8 | 1
+  piper | five primary categories pooled | 300 | 121 | 47 | 132
+  qwen3-tts | names | 60 | 36 | 6 | 18
+  qwen3-tts | domain_terms | 60 | 23 | 16 | 21
+  qwen3-tts | numbers | 60 | 23 | 7 | 30
+  qwen3-tts | dates_times | 60 | 29 | 11 | 20
+  qwen3-tts | currency | 60 | 54 | 2 | 4
+  qwen3-tts | phone_id_acronym [INVALID SCORER ON CARRIER SENTENCES (Amendment 10.1): not interpreted] | 60 | 59 | 0 | 1
+  qwen3-tts | five primary categories pooled | 300 | 165 | 42 | 93
+
+## 4. Babble and truncation per TTS
+Babble = clip over the Amendment 7.2 limit (not decoded). Synthesis errors are separate. 'Decode-cap hits' are recognizer decodes that stopped at max_new_tokens (Whisper: new tokens reached the cap; Moonshine: no end-of-text token). The preregistration defines no other TTS-side truncation.
+  piper: babble 0/360 (0.00%), synthesis errors 0
+    babble by category: names 0; domain_terms 0; numbers 0; dates_times 0; currency 0; phone_id_acronym [INVALID SCORER ON CARRIER SENTENCES (Amendment 10.1): not interpreted] 0
+    whisper-small          decodes 360; decode-cap hits 1
+    whisper-b100-seed-11   decodes 360; decode-cap hits 0
+    whisper-b100-seed-22   decodes 360; decode-cap hits 0
+    whisper-b100-seed-33   decodes 360; decode-cap hits 0
+    whisper-b100-seed-44   decodes 360; decode-cap hits 0
+    whisper-b100-seed-55   decodes 360; decode-cap hits 0
+    moonshine-base         decodes 360; decode-cap hits 1
+  qwen3-tts: babble 18/360 (5.00%), synthesis errors 0
+    Amendment 10.4 stop reached (generated audio at or past 1.2 x limit): 0/360 clips
+    babble by category: names 0; domain_terms 0; numbers 0; dates_times 0; currency 17; phone_id_acronym [INVALID SCORER ON CARRIER SENTENCES (Amendment 10.1): not interpreted] 1
+    whisper-small          decodes 342; decode-cap hits 3
+    whisper-b100-seed-11   decodes 342; decode-cap hits 2
+    whisper-b100-seed-22   decodes 342; decode-cap hits 0
+    whisper-b100-seed-33   decodes 342; decode-cap hits 2
+    whisper-b100-seed-44   decodes 342; decode-cap hits 2
+    whisper-b100-seed-55   decodes 342; decode-cap hits 1
+    moonshine-base         decodes 342; decode-cap hits 2
+
+## 5. Amendment 10.2: known false-fail patterns and exploratory sensitivity (EXPLORATORY; no scorer change)
+Pattern A (dates_times): a 12-hour time written without minutes, such as '9 p.m.'. Pattern B (currency): 'Rs' written for rupees. For each decode, the transcript is rewritten only inside this analysis ('9 p.m.' to '9:00 p.m.'; 'Rs' before a digit to the rupee sign) and scored by the same unchanged scorer. 'Affected' = the primary verdict is FAIL and the rewritten transcript passes. 'Pattern present' counts decodes whose transcript matches the pattern at all. Sensitivity rate = primary passes + affected decodes (a decode passes if it passes as written or after the rewrite). Primary rates are the ones in sections 1 and 2; the sensitivity rates are exploratory and replace nothing.
+### dates_times (pattern A), n=60
+  Decodes that pass as written but would fail after the rewrite (ignored: the sensitivity verdict is primary pass OR rewritten pass): 16
+  tts | recognizer | pattern present | affected (false fails) | primary rate | sensitivity rate
+  piper | whisper-small | 1 | 0 |  51.7% (31/60) |  51.7% (31/60)
+  piper | whisper-b100-seed-11 | 2 | 0 |  38.3% (23/60) |  38.3% (23/60)
+  piper | whisper-b100-seed-22 | 2 | 0 |  41.7% (25/60) |  41.7% (25/60)
+  piper | whisper-b100-seed-33 | 2 | 0 |  41.7% (25/60) |  41.7% (25/60)
+  piper | whisper-b100-seed-44 | 2 | 0 |  38.3% (23/60) |  38.3% (23/60)
+  piper | whisper-b100-seed-55 | 2 | 0 |  43.3% (26/60) |  43.3% (26/60)
+  piper | moonshine-base | 0 | 0 |  55.0% (33/60) |  55.0% (33/60)
+  qwen3-tts | whisper-small | 0 | 0 |  38.3% (23/60) |  38.3% (23/60)
+  qwen3-tts | whisper-b100-seed-11 | 1 | 0 |  36.7% (22/60) |  36.7% (22/60)
+  qwen3-tts | whisper-b100-seed-22 | 1 | 0 |  33.3% (20/60) |  33.3% (20/60)
+  qwen3-tts | whisper-b100-seed-33 | 1 | 0 |  33.3% (20/60) |  33.3% (20/60)
+  qwen3-tts | whisper-b100-seed-44 | 1 | 0 |  31.7% (19/60) |  31.7% (19/60)
+  qwen3-tts | whisper-b100-seed-55 | 1 | 0 |  35.0% (21/60) |  35.0% (21/60)
+  qwen3-tts | moonshine-base | 0 | 0 |  51.7% (31/60) |  51.7% (31/60)
+  Family-level and all-families pass rates, primary then sensitivity:
+  piper      whisper  40.0% (24/60) ->  40.0% (24/60) | moonshine  55.0% (33/60) ->  55.0% (33/60) | all families  38.3% (23/60) ->  38.3% (23/60)
+  qwen3-tts  whisper  33.3% (20/60) ->  33.3% (20/60) | moonshine  51.7% (31/60) ->  51.7% (31/60) | all families  33.3% (20/60) ->  33.3% (20/60)
+### currency (pattern B), n=60
+  Decodes that pass as written but would fail after the rewrite (ignored: the sensitivity verdict is primary pass OR rewritten pass): 0
+  tts | recognizer | pattern present | affected (false fails) | primary rate | sensitivity rate
+  piper | whisper-small | 3 | 3 |  48.3% (29/60) |  53.3% (32/60)
+  piper | whisper-b100-seed-11 | 3 | 3 |  55.0% (33/60) |  60.0% (36/60)
+  piper | whisper-b100-seed-22 | 5 | 5 |  53.3% (32/60) |  61.7% (37/60)
+  piper | whisper-b100-seed-33 | 2 | 2 |  51.7% (31/60) |  55.0% (33/60)
+  piper | whisper-b100-seed-44 | 3 | 3 |  51.7% (31/60) |  56.7% (34/60)
+  piper | whisper-b100-seed-55 | 3 | 3 |  53.3% (32/60) |  58.3% (35/60)
+  piper | moonshine-base | 1 | 1 |  53.3% (32/60) |  55.0% (33/60)
+  qwen3-tts | whisper-small | 0 | 0 |  10.0% (6/60) |  10.0% (6/60)
+  qwen3-tts | whisper-b100-seed-11 | 0 | 0 |  10.0% (6/60) |  10.0% (6/60)
+  qwen3-tts | whisper-b100-seed-22 | 0 | 0 |   8.3% (5/60) |   8.3% (5/60)
+  qwen3-tts | whisper-b100-seed-33 | 0 | 0 |  11.7% (7/60) |  11.7% (7/60)
+  qwen3-tts | whisper-b100-seed-44 | 0 | 0 |   8.3% (5/60) |   8.3% (5/60)
+  qwen3-tts | whisper-b100-seed-55 | 0 | 0 |   8.3% (5/60) |   8.3% (5/60)
+  qwen3-tts | moonshine-base | 0 | 0 |   8.3% (5/60) |   8.3% (5/60)
+  Family-level and all-families pass rates, primary then sensitivity:
+  piper      whisper  51.7% (31/60) ->  56.7% (34/60) | moonshine  53.3% (32/60) ->  55.0% (33/60) | all families  46.7% (28/60) ->  50.0% (30/60)
+  qwen3-tts  whisper   8.3% (5/60) ->   8.3% (5/60) | moonshine   8.3% (5/60) ->   8.3% (5/60) | all families   6.7% (4/60) ->   6.7% (4/60)
+
+## 6. Amendment 10.3: all-numeric date items
+All-numeric dates such as 01/07/2025 fail even when reproduced exactly (preregistered ambiguity rule), so such items pass only if the TTS speaks the date in words. An item is counted here if its target_span matches ^\d{1,4}[/.-]\d{1,2}[/.-]\d{1,4}$.
+  all-numeric date items: 25 of 60 dates_times items
+  piper: of those, pass for every family 4/25
+  qwen3-tts: of those, pass for every family 0/25
+
+## 7. H1 primary test (PREREG, H1)
+Quoted: "The primary test is whether the two worst categories account for more than 50% of all round-trip failures, pooled over pairs. The tested share must be greater than 0.50." Scope: the five primary categories; phone_id_acronym is excluded.
+Reading used (stated because the text leaves it open): a round-trip failure is one failing TTS x recognizer x item combination (14 pairs per item; babble and synthesis errors fail every recognizer); the two worst categories are the two with the most failures; share = their failures / failures in all five categories. CI and p-value: items resampled within category with all pairs and both TTS moving together, 10000 resamples, seed 20261209; the two worst categories are re-chosen in every resample. Decision: PASS only if the point estimate exceeds 0.50 and the one-sided bootstrap p-value (share <= 0.50) is below 0.05 (single hypothesis; Amendment 5.1 withdrew H2 to H4, so no Holm adjustment).
+### 7.1 Primary reading: failures counted over the 14 TTS x recognizer pairs
+  Failures per category (pair-item failures): names 553; domain_terms 442; numbers 223; dates_times 498; currency 581
+  Two worst categories: currency, names
+  Share of all failures in the two worst categories: 0.4937 (1134/2297); 95% CI [0.4676, 0.5315]; one-sided bootstrap p (share <= 0.50) = 0.5853
+  Point estimate > 0.50: no; CI lower bound > 0.50: no; H1 primary test: FAIL
+### 7.2 Sensitivity reading, reported beside 7.1 and not substituted for it: failures counted as TTS x item units that are not clean under Amendment 5.3 (some family fails)
+  Failures per category (TTS-item failures): names 88; domain_terms 80; numbers 42; dates_times 77; currency 88
+  Two worst categories: currency, names
+  Share of all failures in the two worst categories: 0.4693 (176/375); 95% CI [0.4496, 0.5052]; one-sided bootstrap p (share <= 0.50) = 0.9573
+  Point estimate > 0.50: no; CI lower bound > 0.50: no; H1 primary test: FAIL
+### 7.3 Secondary descriptive results (H1 text), using the Amendment 5.3 attribution
+  The H1 text defines TTS and recognizer faults over 4 TTS outputs per item; Amendment 5.3 replaced that with the family rule, which is used here. Shares are within attributed failures (TTS-attributed + recognizer-attributed, both TTS pooled).
+  names: TTS-fault share 83.0% (73/88); recognizer-fault share 17.0% (15/88)
+  domain_terms: TTS-fault share 70.0% (56/80); recognizer-fault share 30.0% (24/80)
+  numbers: TTS-fault share 54.8% (23/42); recognizer-fault share 45.2% (19/42)
+  dates_times: TTS-fault share 71.4% (55/77); recognizer-fault share 28.6% (22/77)
+  currency: TTS-fault share 89.8% (79/88); recognizer-fault share 10.2% (9/88)
+  At least one category with TTS-fault share >= 60%: yes
+  At least one category with recognizer-fault share >= 60%: no
+  Unattributed share of all failures: 0.0% (0/375); under Amendment 5.3 every failure is TTS- or recognizer-attributed, so the criterion 'below 50%' holds by construction.
+
