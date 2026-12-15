@@ -22,6 +22,6 @@ jobs:
       - name: Verify the console entry point
         run: sfbench --help
       - name: Make final-evaluation data unreadable
-        run: chmod -R 000 data/heldout
+        run: find data/heldout -type f -exec chmod 000 {} +
       - name: Run CPU-only unit tests
         run: python -m pytest -m "not models"
