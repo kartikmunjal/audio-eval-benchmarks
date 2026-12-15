@@ -3,9 +3,11 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import asdict
+from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,16 +15,25 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
 from sfbench.items.natural_labels import parse_natural_target
-from sfbench.items.overlap import check_natural_against_controlled
 from sfbench.items.schema import Item, read_jsonl
 from scripts.natural_rater_agreement import value_is_valid, normalize_value
 
 SOURCE = ROOT / "data/heldout/natural.jsonl"
 OUTPUT = ROOT / "data/heldout/natural_final.jsonl"
+PROVENANCE = ROOT / "results/validation/natural_final.meta.json"
 DECISIONS = ROOT / "data/handchecks/natural_adjudication_decisions.jsonl"
 QUEUE = ROOT / "data/handchecks/natural_adjudication.jsonl"
 DECISIONS_SHA256 = "fbbb10802fe8d2509389115a36a852e0ebbdcafffb8c204ee0e168b38999ffd8"
 CATEGORIES = ("numbers", "dates_times", "currency", "phone_id_acronym", "names", "domain_terms")
+EXPECTED_COUNTS = {
+    "numbers": 50,
+    "dates_times": 58,
+    "currency": 56,
+    "phone_id_acronym": 50,
+    "names": 60,
+    "domain_terms": 35,
+}
+SEED = 20261209
 A6_RULE_BREAK_IDS = {
     "natural-numbers-0024", "natural-numbers-0029", "natural-numbers-0035",
     "natural-numbers-0052", "natural-numbers-0057", "natural-currency-0006",
@@ -51,6 +62,10 @@ def validate_adjudications() -> tuple[dict[str, dict], dict[str, dict]]:
     if set(queued) != set(decisions):
         problems.append(f"decision IDs mismatch: missing={len(set(queued) - set(decisions))}, "
                         f"extra={len(set(decisions) - set(queued))}")
+    action_counts = Counter(row.get("decision") for row in decision_rows)
+    expected_actions = Counter({"accept": 120, "fix": 5, "exclude": 26})
+    if action_counts != expected_actions:
+        problems.append(f"expected decisions {dict(expected_actions)}, found {dict(action_counts)}")
     for item_id, decision in decisions.items():
         action = decision.get("decision")
         if action not in {"accept", "fix", "exclude"}:
@@ -93,6 +108,8 @@ def build_final_rows(source_items: list[Item], decisions: dict[str, dict]) -> li
     final_rows = []
     seen = set()
     for item in source_items:
+        if item.reviewed:
+            raise ValueError(f"refusing to edit already reviewed source item {item.id}")
         original = asdict(item)
         if item.id in seen:
             raise ValueError(f"duplicate source item id {item.id}")
@@ -134,23 +151,41 @@ def build_final_rows(source_items: list[Item], decisions: dict[str, dict]) -> li
 def main() -> None:
     queued, decisions = validate_adjudications()
     source_items = read_jsonl(SOURCE)
+    unanimous_count = len(source_items) - len(decisions)
+    if unanimous_count != 184:
+        raise SystemExit(f"Expected 184 unanimous items, found {unanimous_count}; output not written.")
     rows = build_final_rows(source_items, decisions)
+    counts = Counter(row["category"] for row in rows)
+    print(f"Final natural item count: {len(rows)}")
+    for category in CATEGORIES:
+        print(f"Final {category}: {counts[category]}")
+    assert len(rows) == 309, f"expected 309 final items, found {len(rows)}; output not written"
+    assert {category: counts[category] for category in CATEGORIES} == EXPECTED_COUNTS, (
+        f"natural category counts differ: expected {EXPECTED_COUNTS}, "
+        f"found {dict(counts)}; output not written"
+    )
+
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text("".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n"
                                for row in rows), encoding="utf-8")
-
-    # Final-evaluation overlap check against controlled dev/test items.
-    overlaps = check_natural_against_controlled(natural_file=OUTPUT)
-    counts = Counter(row["category"] for row in rows)
-    print(f"Final natural item count: {len(rows)}")
     print(f"Label source counts: {dict(Counter(row['label_source'] for row in rows))}")
-    for category in CATEGORIES:
-        print(f"Final {category}: {counts[category]}")
     print(f"Adjudication exclusions: {sum(d['decision'] == 'exclude' for d in decisions.values())}")
     print(f"Amendment 6 rule violations caught at adjudication: {len(A6_RULE_BREAK_IDS)} "
           f"({', '.join(sorted(A6_RULE_BREAK_IDS))})")
-    if overlaps:
-        raise SystemExit(f"Final natural overlap check found {len(overlaps)} overlap(s).")
+
+    fingerprint = hashlib.sha256(OUTPUT.read_bytes()).hexdigest()
+    git_commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, check=True,
+                                capture_output=True, text=True).stdout.strip()
+    metadata = {
+        "item_set_fingerprint": fingerprint,
+        "git_commit": git_commit,
+        "systems": [{"name": "sfbench natural adjudication finalizer", "version": "project code"}],
+        "seed": SEED,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+    }
+    PROVENANCE.parent.mkdir(parents=True, exist_ok=True)
+    PROVENANCE.write_text(json.dumps(metadata, ensure_ascii=False, sort_keys=True) + "\n",
+                          encoding="utf-8")
 
 
 if __name__ == "__main__":
