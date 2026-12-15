@@ -224,3 +224,9 @@ A dev failure audit (results/phase1/dev_failure_audit.csv; 118 sampled failures)
 3. Design property: all-numeric dates such as 01/07/2025 fail even when reproduced exactly (preregistered ambiguity rule), so those items pass only if the TTS speaks the date in words. Reports state the number of such items.
 4. Qwen3-TTS synthesis is stopped once audio reaches 1.2 x the Amendment 7.2 babble limit. Outcome-neutral: any clip past the limit already fails.
 5. The dev results above informed engineering only. The test split and the final natural split are each run once, as specified in Amendment 5.
+
+## Amendment 11 (2026-12-15, after the test and final natural splits were each run once)
+
+1. H1 failure unit. PREREG did not define the unit. At run time the executor used the 14 TTS x recognizer pairs as primary and not-clean TTS x item as a sensitivity reading. Both are reported and the primary verdict stands as printed. Any later study fixes the unit before data.
+2. Post-hoc audit. The final natural split shows a numbers failure rate far above dev (Piper fails 39/50). A seeded sample of failures from natural numbers and natural dates_times will be read to check for scorer errors. This is the only read of data/heldout/ permitted after the final evaluation. It is exploratory. No scorer change, no rerun, and the primary reports are not edited. Any corrected rate is reported only as a sensitivity rate beside the primary rate.
+3. H1 sensitivity on both splits, exploratory, beside the primary: (a) excluding all-numeric date items, (b) counting the Amendment 10.2 false fails as passes, (c) both.
