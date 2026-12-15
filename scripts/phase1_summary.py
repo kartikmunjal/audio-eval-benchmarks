@@ -215,6 +215,23 @@ def amendments() -> list[tuple[str, str, str]]:
     return out
 
 
+def amendment_commit_dates() -> dict[int, dict]:
+    """Commit dates (git log -S on PREREG.md) of the first appearance of each amendment heading and of its current heading."""
+    out = {}
+    for name, ctx, _ in amendments():
+        n = int(name.split()[1])
+
+        def log(needle: str) -> list[tuple[str, str]]:
+            r = subprocess.run(["git", "log", "--format=%h %ad", "--date=short", f"-S{needle}", "--", "PREREG.md"], cwd=ROOT,
+                               capture_output=True, text=True).stdout.split("\n")
+            return [tuple(x.split(" ", 1)) for x in r if x.strip()]
+
+        first = log(f"## {name} (")
+        current = log(f"## {name} ({ctx.split(',')[0]}")
+        out[n] = {"first": first[-1] if first else None, "current": current[-1] if current else None, "date": ctx.split(",")[0]}
+    return out
+
+
 def prereg_line(prefix: str, limit: int = 420) -> str:
     return next(x for x in lines_of("PREREG.md") if x.startswith(prefix))[:limit]
 
@@ -587,9 +604,9 @@ def main() -> int:
                 ts = f"{100 * t / att:.1f}%" if att else "n/a"
                 rs_ = f"{100 * r / att:.1f}%" if att else "n/a"
                 if att and t * 5 >= 3 * att:
-                    hit_t.append(cat)
+                    hit_t.append((cat, fails))
                 if att and r * 5 >= 3 * att:
-                    hit_r.append(cat)
+                    hit_r.append((cat, fails))
                 lbl = scorer + (" (secondary, Amendment 12)" if scorer == "v2" else (" (INVALID as scored, Amendment 12.1)" if sp == "natural" else " (primary)"))
                 rows.append([lbl, sp, cat, n, fails, t, r, f"{ts} ({t}/{att})", f"{rs_} ({r}/{att})"])
                 add("secondary_criteria", "derived from attribution counts", split=sp, scorer=lbl, category=cat,
@@ -602,13 +619,19 @@ def main() -> int:
     body = []
     for scorer, sp, hit_t, hit_r, un, tf in crit:
         lbl = scorer + (" (secondary, Amendment 12)" if scorer == "v2" else (" (INVALID as scored, Amendment 12.1)" if sp == "natural" else " (primary)"))
-        body.append([lbl, sp, "yes: " + ", ".join(hit_t) if hit_t else "no", "yes: " + ", ".join(hit_r) if hit_r else "no",
+        fmt_hits = lambda hits: ("yes: " + ", ".join(f"{c_} (n={f_} failures{'; descriptive only' if f_ < 20 else ''})" for c_, f_ in hits)) if hits else "no"
+        body.append([lbl, sp, fmt_hits(hit_t), fmt_hits(hit_r),
                      f"{un}/{tf}" + (f" = {100 * un / tf:.1f}%" if tf else ""), "yes" if tf and un / tf < 0.5 else "no"])
         add("secondary_criteria", "derived from attribution counts", split=sp, scorer=lbl, category="five primary pooled",
             metric="criteria a | b | c", value=f"{body[-1][2]} | {body[-1][3]} | {body[-1][5]}")
     for line in md(["scorer", "split", "(a) a category with TTS-fault share >= 60%", "(b) a category with recognizer-fault share >= 60%",
                     "unattributed / failures", "(c) unattributed share < 50%"], body):
         w(line)
+    w("Under the Amendment 5.3 rule every failure is TTS- or recognizer-attributed, so the unattributed share is 0 by construction "
+      "and criterion (c) holds trivially; it is reported because PREREG asks for it.")
+    w("")
+    w("Categories with fewer than 20 failures are descriptive only; they are marked in columns (a) and (b).")
+    w("")
     w("### 6.4 Sensitivity: 13.3 bare-hour passes counted as failures (secondary, Amendment 13.3)")
     w("")
     w("Section 6.5 refines this table: it counts only decodes whose window holds a one- or two-digit hour (Amendment 14.1).")
@@ -714,12 +737,30 @@ def main() -> int:
         for n in sorted(gaps):
             w(f"- Amendment {n} is the original plan: the sections of PREREG.md above Amendment 2." if n == 1
               else f"- Amendment {n}: PREREG.md has no heading for it.")
+    cd = amendment_commit_dates()
     for name, ctx, first in amendments():
+        n_ = int(name.split()[1])
         w(f"- {name} ({ctx}): {first}")
+        c_ = cd[n_]
+        w(f"  - commit dates: heading first committed {c_['first'][0]} on {c_['first'][1]}; heading with date {c_['date']} committed "
+          f"{c_['current'][0]} on {c_['current'][1]}")
         add("amendment", "PREREG.md", category=name, metric="heading", value=ctx)
     w("")
 
     # ---- 9 Reproduce ----
+    order = []
+    for n_ in sorted(cd):
+        if n_ + 1 in cd and cd[n_]["current"] and cd[n_ + 1]["first"]:
+            if cd[n_]["current"][1] > cd[n_ + 1]["first"][1]:
+                order.append(f"Amendment {n_} (current heading committed {cd[n_]['current'][1]}, heading date {cd[n_]['date']}) "
+                             f"is later than the first commit of Amendment {n_ + 1} ({cd[n_ + 1]['first'][1]})")
+    if order:
+        w("")
+        w("Date check (git log -S on PREREG.md): " + "; ".join(order) + ". PREREG.md is not edited here; this is left for review.")
+    else:
+        w("")
+        w("Date check (git log -S on PREREG.md): no amendment's current heading is committed later than the first commit of the next amendment.")
+    w("")
     w("## 9. Reproduce")
     w("")
     w("Each result file, the command that produced it (taken from the file's own Command line where it has one), and the "
@@ -751,6 +792,9 @@ def main() -> int:
              ["docs/RESULTS.md, " + P1 + "summary_table.csv", "`python -X utf8 scripts/phase1_summary.py`"]]
     for line in md(["result file", "command"], cmds):
         w(line)
+    w("The test and natural report commands need the GPU, the pinned model files and the audio. Every v2 and summary file can "
+      "be regenerated from the committed transcripts on CPU.")
+    w("")
 
     # ---- Summary (inserted at the top) ----
     t_inv = collections.Counter()
