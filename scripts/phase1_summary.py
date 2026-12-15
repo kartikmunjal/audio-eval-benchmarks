@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import collections
 import csv
+import json
 from datetime import datetime, timezone
 import math
 from pathlib import Path
@@ -52,6 +53,22 @@ def wilson(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
 def pct(k: int, n: int) -> str:
     lo, hi = wilson(k, n)
     return f"{k}/{n} = {100 * k / n:.1f}% (Wilson 95% CI {100 * lo:.1f}% to {100 * hi:.1f}%)"
+
+
+def wil_cell(cell: str) -> str:
+    """Rewrite 'x% (k/n) [bootstrap ci]' as 'x% (k/n) [Wilson 95% lo, hi]' from the counts."""
+    m = re.search(r"\((\d+)/(\d+)\)", cell)
+    k, n = int(m.group(1)), int(m.group(2))
+    lo, hi = wilson(k, n)
+    return f"{100 * k / n:.1f}% ({k}/{n}) [{100 * lo:.1f}, {100 * hi:.1f}]"
+
+
+def round_floats(text: str, places: int = 3) -> str:
+    return re.sub(r"(?<![\w.])-?\d+\.\d{4,}", lambda m: f"{float(m.group(0)):.{places}f}", text)
+
+
+PRIMARY5 = ["names", "domain_terms", "numbers", "dates_times", "currency"]
+ATTR: dict[tuple[str, str, str, str], tuple[int, int, int, int]] = {}
 
 
 def md(headers: list[str], rows: list[list]) -> list[str]:
@@ -163,6 +180,22 @@ def h1_table(rows: list[dict], table: str) -> list[str]:
 
 
 # ---------------------------------------------------------------- amendments -----------------------------------------
+def parse_rec_rates(rel: str) -> dict[tuple[str, str], list[tuple[str, int, int]]]:
+    out, key = {}, None
+    for line in lines_of(rel):
+        m = re.match(r"^### (piper|qwen3-tts) \| ([a-z_]+) \| n=(\d+)", line)
+        if m:
+            key = (m.group(1), m.group(2))
+            out[key] = []
+            continue
+        if line.startswith("## "):
+            key = None
+        m = re.match(r"^  (\S+)\s+[\d.]+% \((\d+)/(\d+)\)", line)
+        if key and m:
+            out[key].append((m.group(1), int(m.group(2)), int(m.group(3))))
+    return out
+
+
 def amendments() -> list[tuple[str, str, str]]:
     out, text = [], lines_of("PREREG.md")
     for i, line in enumerate(text):
@@ -170,10 +203,15 @@ def amendments() -> list[tuple[str, str, str]]:
         if m:
             body = next((x for x in text[i + 1:] if x.strip() and not x.startswith("#")), "")
             body = re.sub(r"^\d+\.\s*", "", body)
-            body = re.sub(r"^[-*]\s*", "", body)
-            parts = re.split(r"(?<=\.)\s", body)
-            first = parts[0] if len(parts[0]) >= 40 or len(parts) < 2 else parts[0] + " " + parts[1]
-            out.append((m.group(1), m.group(2), first[:240]))
+            body = re.sub(r"^[-*]\s*", "", body).rstrip()
+            if body.endswith(":"):
+                first = body[:-1] + " (the list is in PREREG.md)."
+            else:
+                parts = re.split(r"(?<=[.!?])\s", body)
+                first = parts[0] if len(parts[0]) >= 40 or len(parts) < 2 else parts[0] + " " + parts[1]
+            if len(first) > 300 and ":" in first:
+                first = first.split(":")[0] + ": see PREREG.md."
+            out.append((m.group(1), m.group(2), first))
     return out
 
 
@@ -199,6 +237,7 @@ def main() -> int:
 
     w("# Phase 1 results: spoken-form benchmark")
     w("")
+    summary_at = len(O)
     w("Plain statement of what was run and measured. Every number in this file and in `results/phase1/summary_table.csv` is "
       "printed by `scripts/phase1_summary.py`, which reads only committed result files and `PREREG.md`. No file under "
       "`data/heldout/` is read by the script.")
@@ -228,9 +267,20 @@ def main() -> int:
         if line.strip():
             w("> " + line)
     w("")
-    w("The other hypotheses in PREREG.md concern the rewriter and are not tested in phase 1. The scope of the H1 test here "
-      "is the five primary categories; phone_id_acronym is the held-out category and is excluded from the preregistered "
-      "test.")
+    a5 = next(i for i, x in enumerate(q) if x.startswith("3. Attribution rule for H1"))
+    w("Amendment 5.3 replaced the attribution rule quoted above (a per-recognizer rule over four TTS outputs) before any phase 1 "
+      "data. The rule actually used, quoted from PREREG.md Amendment 5.3:")
+    w("")
+    for line in q[a5: a5 + 6]:
+        if line.strip():
+            w("> " + line.strip())
+    w("")
+    w("The reports state how this was applied: " + find(SPLIT_FILES["test"], r"^(Families \(Amendment 5\.3\):.+)$"))
+    w("")
+    ho = q.index("## Held-out category")
+    w("The other hypotheses in PREREG.md concern the rewriter and are not tested in phase 1. The H1 test is run on the five "
+      "primary categories. PREREG.md states about phone_id_acronym: \"" + q[ho + 2].replace("`", "") + "\" Amendment 10.1 adds that "
+      "phone_id_acronym is shown in phase 1 but marked invalid under v1 and not interpreted.")
     w("")
 
     # ---- 2 ----
@@ -251,7 +301,7 @@ def main() -> int:
                      ("Cohen kappa Qwen / Claude", r"^Cohen kappa Qwen / Claude: (.+)$"),
                      ("Fleiss kappa", r"^Fleiss kappa: (.+)$"),
                      ("Pooled three-way exact value agreement", r"^Pooled three-way exact value agreement: (.+)$")]:
-        val = find(VAL + "natural_agreement.txt", pat)
+        val = round_floats(find(VAL + "natural_agreement.txt", pat))
         agree.append([key, val])
         add("natural_agreement", VAL + "natural_agreement.txt", metric=key, value=val)
     for line in md(["measure", "value (95% bootstrap CI; n)"], agree):
@@ -262,17 +312,19 @@ def main() -> int:
     w("")
     w(f"{n_tts} TTS systems and the recognizers below, as recorded in the run reports (`{SPLIT_FILES['test']}`):")
     w("")
+    sysnames: list[str] = []
     sysl = lines_of(SPLIT_FILES["test"])
     s0 = sysl.index("Systems:")
     for line in sysl[s0 + 1:]:
         if not line.startswith("  "):
             break
         name, ver = line.strip().split(": ", 1)
+        sysnames.append(name)
         w(f"- {name}: `{ver}`")
     w("")
     w(find(SPLIT_FILES["test"], r"^(Families \(Amendment 5\.3\):.+)$"))
     w("")
-    w(find(SPLIT_FILES["test"], r"^(Decoding: .+)$"))
+    w(find(SPLIT_FILES["test"], r"^(Decoding: .+)$").replace("max(3 s, 3 x characters / 15 s)", "max(3, 3 x characters / 15) seconds"))
     w("")
     w("Round-trip failure unit used for H1 (the PREREG text leaves it open; stated in the reports): " + find(
         SPLIT_FILES["test"], r"Reading used \(stated because the text leaves it open\): (.+?)(?: CI and p-value)"))
@@ -314,25 +366,36 @@ def main() -> int:
         w(line)
     for split, rel in SPLIT_FILES.items():
         L = lines_of(rel)
-        w(f"### 4.{3 if split == 'test' else 4} Pass rates and attribution under v1, {split} split")
+        w(f"### 4.{3 if split == 'test' else 4} Pass rates (Wilson 95% intervals) and attribution under v1, {split} split")
         w("")
+
+        def inv_label(line: str, cat: str) -> str:
+            if "[INVALID" in line:
+                return " (INVALID, Amendment 10.1)"
+            if split == "natural" and cat in ("numbers", "dates_times", "currency"):
+                return " (INVALID as scored by v1, Amendment 12.1)"
+            return ""
+
         rows = []
         for line in L:
             m = re.match(r"^  (piper|qwen3-tts)\s+([a-z_]+)(?: \[INVALID[^\]]*\])? \| whisper\s+(.+?) \| moonshine\s+(.+?) \| all families\s+(.+)$", line)
             if m:
-                inv = " (INVALID, Amendment 10.1)" if "[INVALID" in line else ""
-                rows.append([m.group(1), m.group(2) + inv, m.group(3), m.group(4), m.group(5)])
-                for fam, val in zip(("whisper", "moonshine", "all families"), m.groups()[2:]):
+                inv = inv_label(line, m.group(2))
+                cells = [wil_cell(c) for c in m.groups()[2:]]
+                rows.append([m.group(1), m.group(2) + inv, *cells])
+                for fam, val in zip(("whisper", "moonshine", "all families"), cells):
                     add("pass_rate", rel, split=split, scorer="v1 (primary)", tts=m.group(1), category=m.group(2),
-                        unit=fam, metric="pass rate (CI)", value=val, note=inv.strip())
+                        unit=fam, metric="pass rate (Wilson 95% CI)", value=val, note=inv.strip())
         for line in md(["TTS", "category", "whisper family", "moonshine family", "all families"], rows):
             w(line)
         rows = []
         for line in L:
             m = re.match(r"^  (piper|qwen3-tts) \| ([a-z_ ]+?)(?: \[INVALID[^\]]*\])? \| (\d+) \| (\d+) \| (\d+) \| (\d+)$", line)
             if m:
-                inv = " (INVALID, Amendment 10.1)" if "[INVALID" in line else ""
+                inv = inv_label(line, m.group(2))
                 rows.append([m.group(1), m.group(2) + inv, *m.groups()[2:]])
+                if m.group(2) in CATS:
+                    ATTR[("v1", split, m.group(1), m.group(2))] = tuple(int(x) for x in m.groups()[2:])
                 add("attribution", rel, split=split, scorer="v1 (primary)", tts=m.group(1), category=m.group(2),
                     metric="n/tts/recognizer/clean", value="/".join(m.groups()[2:]), note=inv.strip())
         for line in md(["TTS", "category", "n", "TTS-attributed", "recognizer-attributed", "clean"], rows):
@@ -385,6 +448,7 @@ def main() -> int:
     w("### 5.4 Flip audit (Amendment 13.2 and 14.2; labels by Claude, not blind, not human)")
     w("")
     rows = list(csv.DictReader((ROOT / P1 / "v2_flip_audit_labeled.csv").open(encoding="utf-8", newline="")))
+    rows_flip = rows
     src = P1 + "v2_flip_audit_labeled.csv"
     dirc = collections.Counter(r["direction"] for r in rows)
     lab = collections.Counter(r["label"] for r in rows)
@@ -461,6 +525,7 @@ def main() -> int:
     L = lines_of(rel)
     sec = split = None
     pr, at = {"test": [], "natural": []}, {"test": [], "natural": []}
+    raw_pr: list = []
     for line in L:
         m = re.match(r"^## (test|natural)\.(\d)", line)
         if m:
@@ -468,21 +533,24 @@ def main() -> int:
             continue
         if sec == "1" and line.count(" | ") == 5 and not line.strip().startswith("tts"):
             c = [x.strip() for x in line.split(" | ")]
-            pr[split].append(c)
+            pr[split].append([*c[:4], wil_cell(c[4]), wil_cell(c[5])])
+            raw_pr.append((split, c))
             add("pass_rate", rel, split=split, scorer="v1 / v2 (secondary, Amendment 12)", tts=c[0], category=c[1],
-                unit=c[3], metric="pass rate v1 | v2", value=f"{c[4]} | {c[5]}")
+                unit=c[3], metric="pass rate v1 | v2 (Wilson 95% CI)", value=f"{wil_cell(c[4])} | {wil_cell(c[5])}")
         if sec == "2" and line.count(" | ") == 6 and not line.strip().startswith("tts"):
             c = [x.strip() for x in line.split(" | ")]
             at[split].append(c)
+            if c[3] == "v2" and c[4] != "INVALID" and c[1] in CATS:
+                ATTR[("v2", split, c[0], c[1])] = tuple(int(x) for x in c[2:3] + c[4:])
             add("attribution", rel, split=split, scorer=c[3] + (" (secondary, Amendment 12)" if c[3] == "v2" else " (primary)"),
                 tts=c[0], category=c[1], metric="n/tts/recognizer/clean", value="/".join(c[4:]) if c[4] != "INVALID" else "INVALID")
-    for s in ("test", "natural"):
-        w(f"### 6.1 Pass rates by TTS x category x family, {s} split, v1 beside v2 (v2 secondary, Amendment 12)")
+    for s, letter in (("test", "a"), ("natural", "b")):
+        w(f"### 6.1{letter} Pass rates (Wilson 95% intervals) by TTS x category x family, {s} split, v1 beside v2 (v2 secondary, Amendment 12)")
         w("")
         for line in md(["TTS", "category", "n", "family", "v1", "v2 (secondary, Amendment 12)"], pr[s]):
             w(line)
-    for s in ("test", "natural"):
-        w(f"### 6.2 Attribution counts, {s} split (v2 secondary, Amendment 12)")
+    for s, letter in (("test", "a"), ("natural", "b")):
+        w(f"### 6.2{letter} Attribution counts, {s} split (v2 secondary, Amendment 12)")
         w("")
         for line in md(["TTS", "category", "n", "scorer", "TTS-attributed", "recognizer-attributed", "clean"], at[s]):
             w(line)
@@ -490,7 +558,60 @@ def main() -> int:
     w("")
     for line in h1_table(parse_labelled(rel), "h1_v2"):
         w(line)
+    w("### 6.3a Preregistered secondary H1 criteria (five primary categories, both TTS pooled)")
+    w("")
+    sec_line = next(x for x in lines_of("PREREG.md") if "As secondary descriptive pass/fail results" in x)
+    w("PREREG H1: \"" + sec_line[sec_line.index("As secondary descriptive"):] + "\"")
+    w("")
+    w("Definitions used here, from the attribution counts (unit: TTS x item; both TTS pooled; Amendment 5.3 rule). "
+      "Attributed failures = TTS-attributed + recognizer-attributed. TTS-fault share = TTS-attributed / attributed "
+      "failures; recognizer-fault share = recognizer-attributed / attributed failures. Failures = n - clean. Unattributed = "
+      "failures - attributed failures. v2 columns are secondary, Amendment 12. The v1 natural rows are INVALID as scored by v1 "
+      "(Amendment 12.1).")
+    w("")
+    crit = []
+    rows = []
+    for scorer in ("v1", "v2"):
+        for sp in ("test", "natural"):
+            tot_fail = tot_att = 0
+            hit_t, hit_r = [], []
+            for cat in PRIMARY5:
+                n = t = r = c0 = 0
+                for tts in ("piper", "qwen3-tts"):
+                    a_ = ATTR[(scorer, sp, tts, cat)]
+                    n += a_[0]; t += a_[1]; r += a_[2]; c0 += a_[3]
+                att = t + r
+                fails = n - c0
+                tot_fail += fails
+                tot_att += att
+                ts = f"{100 * t / att:.1f}%" if att else "n/a"
+                rs_ = f"{100 * r / att:.1f}%" if att else "n/a"
+                if att and t * 5 >= 3 * att:
+                    hit_t.append(cat)
+                if att and r * 5 >= 3 * att:
+                    hit_r.append(cat)
+                lbl = scorer + (" (secondary, Amendment 12)" if scorer == "v2" else (" (INVALID as scored, Amendment 12.1)" if sp == "natural" else " (primary)"))
+                rows.append([lbl, sp, cat, n, fails, t, r, f"{ts} ({t}/{att})", f"{rs_} ({r}/{att})"])
+                add("secondary_criteria", "derived from attribution counts", split=sp, scorer=lbl, category=cat,
+                    metric="TTS-fault share | recognizer-fault share", value=f"{ts} | {rs_}", numerator=f"{t}|{r}", denominator=att)
+            un = tot_fail - tot_att
+            crit.append((scorer, sp, hit_t, hit_r, un, tot_fail))
+    for line in md(["scorer", "split", "category", "TTS x item units", "failures", "TTS-attributed", "recognizer-attributed",
+                    "TTS-fault share", "recognizer-fault share"], rows):
+        w(line)
+    body = []
+    for scorer, sp, hit_t, hit_r, un, tf in crit:
+        lbl = scorer + (" (secondary, Amendment 12)" if scorer == "v2" else (" (INVALID as scored, Amendment 12.1)" if sp == "natural" else " (primary)"))
+        body.append([lbl, sp, "yes: " + ", ".join(hit_t) if hit_t else "no", "yes: " + ", ".join(hit_r) if hit_r else "no",
+                     f"{un}/{tf}" + (f" = {100 * un / tf:.1f}%" if tf else ""), "yes" if tf and un / tf < 0.5 else "no"])
+        add("secondary_criteria", "derived from attribution counts", split=sp, scorer=lbl, category="five primary pooled",
+            metric="criteria a | b | c", value=f"{body[-1][2]} | {body[-1][3]} | {body[-1][5]}")
+    for line in md(["scorer", "split", "(a) a category with TTS-fault share >= 60%", "(b) a category with recognizer-fault share >= 60%",
+                    "unattributed / failures", "(c) unattributed share < 50%"], body):
+        w(line)
     w("### 6.4 Sensitivity: 13.3 bare-hour passes counted as failures (secondary, Amendment 13.3)")
+    w("")
+    w("Section 6.5 refines this table: it counts only decodes whose window holds a one- or two-digit hour (Amendment 14.1).")
     w("")
     w(find(P1 + "v2_h1_sensitivity.txt", r"^(Bare-hour decode: .+)$"))
     w("")
@@ -513,24 +634,66 @@ def main() -> int:
     for line in h1_table(parse_labelled(ref), "h1_v2_bare_hour_refined"):
         w(line)
 
+    w("### 6.6 Descriptive: pass rate on names and domain_terms per recognizer (Wilson 95% intervals)")
+    w("")
+    same = all(wil_cell(c[4]).split(" [")[0].split(" ", 1)[1] == wil_cell(c[5]).split(" [")[0].split(" ", 1)[1]
+               for sp_, c in raw_pr if c[1] in ("names", "domain_terms"))
+    n_same = sum(1 for sp_, c in raw_pr if c[1] in ("names", "domain_terms"))
+    w("v2 hands names and domain_terms to the Amendment 9 rule unchanged. Check from section 6.1: v1 and v2 counts are "
+      f"{'identical' if same else 'NOT identical'} on all {n_same} family-level rows for these two categories, so the "
+      "per-recognizer rates below (printed in the v1 reports, section 1) are also the v2 rates. Secondary, Amendment 12.")
+    w("")
+    body = []
+    heads = None
+    for sp, rel_ in SPLIT_FILES.items():
+        rates = parse_rec_rates(rel_)
+        for tts in ("piper", "qwen3-tts"):
+            for cat in ("names", "domain_terms"):
+                entries = rates[(tts, cat)]
+                heads = [e[0] for e in entries]
+                body.append([sp, tts, cat, *[wil_cell(f"({k}/{n})") for _, k, n in entries]])
+                for rec_name, k, n in entries:
+                    add("per_recognizer_pass_rate", rel_, split=sp, scorer="v2 (secondary, Amendment 12); equals v1 for these categories",
+                        tts=tts, category=cat, unit=rec_name, metric="pass rate (Wilson 95% CI)", value=wil_cell(f"({k}/{n})"),
+                        numerator=k, denominator=n)
+    for line in md(["split", "TTS", "category", *heads], body):
+        w(line)
+
     # ---- 7 ----
     w("## 7. Limitations")
     w("")
+    n_rec = sum(1 for x in sysnames if x not in ("piper", "qwen3-tts"))
+    n_ad = sum(1 for x in sysnames if "b100" in x)
     sh = {r[0]: r for r in shp}
     w("- Claude adjudicated the Amendment 11 audit rows and the Amendment 13 flip audit rows. The adjudication is not blind and "
       "not human. Labels sit in `data/handchecks/natural_audit_adjudication.jsonl` and the labelled flip CSV.")
+    w("- \"TTS-attributed\" means every recognizer family failed the item. That can also reflect a weakness shared by the "
+      f"recognizers. {n_ad} of the {n_rec} recognizers are adapters of whisper-small, and whisper-small itself is a sixth member "
+      "of that family; moonshine-base is the other. There are therefore two independent families, and the family rule "
+      "(Amendment 5.3) is the only attribution used.")
     voices = prereg_line("5. Voices.", 1000).replace("5. Voices. ", "")
+    voices = voices.replace("CosyVoice2 and Qwen3-TTS (both voice-cloning models) use the same reference clip",
+                            "Qwen3-TTS (a voice-cloning model) uses one reference clip")
     w("- One TTS voice each. " + " ".join(re.split(r"(?<=\.)\s", voices)[:2]))
     w("- " + find(SPLIT_FILES["test"], r"(Piper has no seed option)\.") + ", so Piper output is not seeded; "
       + find(SPLIT_FILES["test"], r"Seed: (\d+) for Qwen3-TTS").join(["Qwen3-TTS uses seed ", " (reset before each item)"]) + ".")
     w(f"- phone_id_acronym is valid only under v2 ({find(VAL + 'scorer_v2_gate.txt', r'phone_id_acronym \| .*?\| (\d+\.\d+%) ')} gate agreement). "
       "Under v1 it is marked invalid on both splits (Amendment 10.1). The preregistered H1 scope excludes it.")
-    w(f"- Ambiguous 3-4 digit time windows: {sh['test'][3]} of the {sh['test'][1]} Amendment 13.3 bare-hour decodes on the test "
-      f"split and {sh['natural'][3]} of {sh['natural'][1]} on the natural split have a numeric window token of three or four digits, such as \"2110\", where hour and "
-      "minutes run together. Under Amendment 14.1 these are not true bare hours, and whether v2 should pass them is not "
-      "settled by this work.")
-    w("- CosyVoice2 is excluded from the run. PREREG Amendment 7 records the reason: " + re.sub(
-        r"\s+", " ", prereg_line("The 5-item smoke run showed CosyVoice2", 400)) + "...")
+    w(f"- The flip audit found v1 false passes: {lab['v2_correct_v1_false_pass']}/{n2} audited rows that v1 passed and v2 failed "
+      "were labelled as v1 passing a wrong transcript. The primary v1 verdict therefore carries errors in both directions: "
+      "false fails (the Amendment 11 audit) and false passes.")
+    w("- The dev split informed scorer design: Amendment 10 follows the dev failure audit and was written before the test and "
+      "natural splits were run. PREREG Amendment 5.7 states that dev results never change an H1 rule.")
+    win = [r for r in rows_flip if r["category"] == "dates_times" and re.fullmatch(r"\d{3,4}", r["v2_window"].strip())]
+    wl = collections.Counter(r["label"] for r in win)
+    amb = [r["v2_window"].strip() for r in win if r["label"] == "ambiguous"]
+    w(f"- Ambiguous 3-4 digit time windows: such windows mostly carry hour and minutes run together (for example \"2110\", "
+      f"Amendment 14.1). {sh['test'][3]} of the {sh['test'][1]} Amendment 13.3 bare-hour decodes on the test split and "
+      f"{sh['natural'][3]} of {sh['natural'][1]} on the natural split are of this kind. Of the {len(win)} such windows sampled in "
+      f"the flip audit, {wl['correct']} were labelled correct and {wl['ambiguous']} ambiguous ("
+      + ", ".join(f"\"{a_}\"" for a_ in amb) + "). Whether v2 should pass them is not settled by this work.")
+    cos = re.split(r"(?<=\.)\s", prereg_line("The 5-item smoke run showed CosyVoice2", 1000))[0]
+    w("- CosyVoice2 is not in the phase 1 runs. PREREG Amendment 7 records the smoke-run finding: " + cos)
     dg = next(x for x in re.split(r"(?<=\.)\s", prereg_line("   TTS (phase 1b, commercial)", 600).strip()) if "Deepgram" in x)
     w("- Deepgram is excluded by its terms (PREREG Amendment 5): " + dg)
     w("- Case sets for the v2 gate and development come from Wikipedia text (wikitext-103), not from spoken audio; labels come "
@@ -548,12 +711,85 @@ def main() -> int:
     nums = [int(n.split()[1]) for n, _, _ in amendments()]
     gaps = [n for n in range(min(nums), max(nums) + 1) if n not in nums] + ([n for n in range(1, min(nums))])
     if gaps:
-        w("PREREG.md has no heading for: " + ", ".join(f"Amendment {n}" for n in sorted(gaps)) + ".")
-        w("")
+        for n in sorted(gaps):
+            w(f"- Amendment {n} is the original plan: the sections of PREREG.md above Amendment 2." if n == 1
+              else f"- Amendment {n}: PREREG.md has no heading for it.")
     for name, ctx, first in amendments():
         w(f"- {name} ({ctx}): {first}")
         add("amendment", "PREREG.md", category=name, metric="heading", value=ctx)
     w("")
+
+    # ---- 9 Reproduce ----
+    w("## 9. Reproduce")
+    w("")
+    w("Each result file, the command that produced it (taken from the file's own Command line where it has one), and the "
+      "script docstring where it does not. Run from the repository root with the project virtual environment; use "
+      "`python -X utf8` on Windows.")
+    w("")
+    cmds = []
+    for rel_ in [P1 + "dev_report.txt", SPLIT_FILES["test"], SPLIT_FILES["natural"], P1 + "v2_rescore_report.txt",
+                 P1 + "v2_audit_agreement.txt", P1 + "v2_flip_breakdown.txt", P1 + "v2_h1_sensitivity.txt",
+                 P1 + "v2_h1_bare_hour_refined.txt"]:
+        cmds.append([rel_, "`" + find(rel_, r"^Command: (.+)$") + "`"])
+    cmds += [
+        [P1 + "natural_failure_audit.csv, " + P1 + "h1_sensitivity.txt", "`python -X utf8 scripts/phase1_followup_audit.py` (Amendment 11)"],
+        [P1 + "v1_validity_addendum.txt", "`python -X utf8 scripts/phase1_v1_addendum.py` (Amendment 12.1)"],
+        [P1 + "v2_flip_audit.csv", "`python -X utf8 scripts/phase1_v2_flips.py` (Amendment 13.2)"],
+        [P1 + "v2_flip_audit_labeled.csv", "`python -X utf8 scripts/phase1_v2_amendment14.py` (Amendment 14)"],
+        [VAL + "natural_agreement.txt", "`python -X utf8 scripts/natural_rater_agreement.py`"],
+    ]
+    for kind, seed_meta in (("dev", VAL + "scorer_v2_dev_cases.meta.json"), ("gate", VAL + "scorer_v2_gate_cases.meta.json")):
+        meta = json.loads("\n".join(lines_of(seed_meta)))
+        pc = meta["per_category"]["numbers"]
+        ex = f" --exclude {VAL}scorer_v2_dev_cases.jsonl" if kind == "gate" else ""
+        cmds.append([f"{VAL}scorer_v2_{kind}_cases.jsonl", f"`python -X utf8 scripts/scorer_v2_cases.py --seed {meta['seed']} --prefix {kind} "
+                     f"--n-pos {pc['positive']} --n-neg {pc['negative']} --source data/external/wikitext103/{meta['source']['file']} "
+                     f"--source-revision {meta['source']['revision']}{ex} --out {VAL}scorer_v2_{kind}_cases.jsonl "
+                     f"--pool-cap {meta['pool']['cap_per_category']}`"])
+    cmds += [[VAL + "scorer_v2_dev_eval.txt", f"`python -X utf8 scripts/scorer_v2_gate.py --mode dev --cases {VAL}scorer_v2_dev_cases.jsonl --out {VAL}scorer_v2_dev_eval.txt`"],
+             [VAL + "scorer_v2_gate.txt", f"`python -X utf8 scripts/scorer_v2_gate.py --mode gate --cases {VAL}scorer_v2_gate_cases.jsonl --out {VAL}scorer_v2_gate.txt`"],
+             ["docs/RESULTS.md, " + P1 + "summary_table.csv", "`python -X utf8 scripts/phase1_summary.py`"]]
+    for line in md(["result file", "command"], cmds):
+        w(line)
+
+    # ---- Summary (inserted at the top) ----
+    t_inv = collections.Counter()
+    for line in lines_of(P1 + "v1_validity_addendum.txt"):
+        m = re.match(r"^  natural (numbers|dates_times): (\d+) rows; scorer_error (\d+)", line)
+        if m:
+            t_inv[m.group(1)] = (int(m.group(3)), int(m.group(2)))
+    grow = next(c for c in grows if c[0] == "pooled")
+    v2h1 = parse_labelled(P1 + "v2_rescore_report.txt")
+    pick = lambda sp, unit: next(r for r in v2h1 if r["split"] == sp and r["unit"] == unit and r["variant"] == "five primary categories" and r["scorer"].startswith("v2"))
+    nat_p, test_p, test_n = pick("natural", "pair"), pick("test", "pair"), pick("test", "not-clean")
+    cur = {}
+    for scorer in ("v1", "v2"):
+        for tts in ("piper", "qwen3-tts"):
+            a_ = ATTR[(scorer, "test", tts, "currency")]
+            lo, hi = wilson(a_[3], a_[0])
+            cur[(scorer, tts)] = f"{a_[3]}/{a_[0]} = {100 * a_[3] / a_[0]:.1f}% (Wilson 95% CI {100 * lo:.1f}% to {100 * hi:.1f}%)"
+    S = ["## Summary", "",
+         f"- Primary test, H1 under v1 on the test split: FAIL. The two worst categories ({t_pair['worst']}) hold a share of "
+         f"{t_pair['share']} ({t_pair['num']}/{t_pair['den']}) of round-trip failures, 95% CI [{t_pair['ci_lo']}, {t_pair['ci_hi']}], "
+         f"against the preregistered threshold of more than 0.50 (one-sided p {t_pair['p']}).",
+         f"- The natural split is invalid as scored by v1 (Amendment 12.1). In the audit of v1 failures, {t_inv['numbers'][0]} of "
+         f"{t_inv['numbers'][1]} numbers rows and {t_inv['dates_times'][0]} of {t_inv['dates_times'][1]} dates_times rows were scorer "
+         f"errors, not real failures. The v1 natural H1 line ({n_pair['share']}, {n_pair['verdict']}) is therefore not interpreted.",
+         f"- Scorer v2 passed its gate (Amendment 12.4): pooled agreement {grow[4]} on {grow[3]} cases with {grow[5]} false passes. "
+         f"In the flip audit of {len(rows_flip)} rows, v2 passed one wrong transcript among the {n1} v1-fail, v2-pass rows sampled: "
+         f"false pass {pct(lab['false_pass'], n1)}; ambiguous {pct(lab['ambiguous'], n1)}. Labels are Claude's, not blind and not human.",
+         f"- Under v2 (secondary, Amendment 12) the natural split H1 is {nat_p['verdict']} on the pair unit: share {nat_p['share']} "
+         f"({nat_p['num']}/{nat_p['den']}), 95% CI [{nat_p['ci_lo']}, {nat_p['ci_hi']}], two worst categories {nat_p['worst']}.",
+         f"- Under v2 the test split H1 depends on the unit (secondary, Amendment 12): pair unit {test_p['verdict']} (share "
+         f"{test_p['share']}, CI [{test_p['ci_lo']}, {test_p['ci_hi']}]), not-clean unit {test_n['verdict']} (share {test_n['share']}, "
+         f"CI [{test_n['ci_lo']}, {test_n['ci_hi']}]).",
+         f"- Currency on the test split, items where every recognizer family passes (clean): Piper {cur[('v1', 'piper')]} and "
+         f"Qwen3-TTS {cur[('v1', 'qwen3-tts')]} under v1; Piper {cur[('v2', 'piper')]} and Qwen3-TTS {cur[('v2', 'qwen3-tts')]} "
+         "under v2 (secondary, Amendment 12).",
+         f"- The flip audit also found {pct(lab['v2_correct_v1_false_pass'], n2)} audited v1-pass, v2-fail rows where v1 had passed "
+         f"a wrong transcript, and {pct(lab['v2_false_fail'], n2)} where v2 failed a correct one (known v2 false-fail patterns, not fixed).",
+         ""]
+    O[summary_at:summary_at] = S
 
     out_md = ROOT / "docs" / "RESULTS.md"
     out_md.write_text("\n".join(O) + "\n", encoding="utf-8", newline="\n")
