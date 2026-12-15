@@ -1,0 +1,89 @@
+H1 sensitivity analyses (Amendment 11.3). EXPLORATORY, reported beside the primary. The primary verdicts in results/phase1/test_report.txt and natural_report.txt stand as printed.
+Git commit: c8072b5c07019105b202b3904ea40cb96ef4bcfa
+Git dirty at start: no
+Item-set fingerprints: test dcf85cad1ab07606d68cf14f25fcd24081edf1537848419e0bb50a29426b065d; natural 4794fec601a5680d1f79f3e2757d9d037a47bc4fbfa3568df94e8294156b2fee
+Systems: as recorded in the test and natural reports (piper, qwen3-tts, whisper-small, five B100 adapters, moonshine-base); stored transcripts only, nothing was re-synthesized or re-decoded
+Seed (sampling): 20261215
+Seed (primary synthesis): 20261213
+Runtime: device=cuda; gpu=NVIDIA GeForce RTX 3070; torch=2.14.0+cu130; cuda=13.0; transformers=4.57.3; piper-tts=1.9.0; qwen-tts=0.1.1; python=3.14.5
+Timestamp: 2026-12-15T13:21:29.995076+00:00
+Bootstrap: 10000 resamples of items within category, seed 20261209; all pairs and both TTS move together; the two worst categories are re-chosen in every resample; same procedure as report section 7. Decision rule as in the reports: PASS only if the point estimate exceeds 0.50 and the one-sided bootstrap p-value (share <= 0.50) is below 0.05.
+Units (Amendment 11.1): 'pair' = failing TTS x recognizer x item (primary); 'not-clean' = TTS x item with some family failing (sensitivity reading).
+Variants: baseline = as in the report. (a) all-numeric date items (target_span matching ^\d{1,4}[/.-]\d{1,2}[/.-]\d{1,4}$) are removed from dates_times, from the counts and from the resampling. (b) the Amendment 10.2 false fails are counted as passes: a decode passes if it passes as written or after the report's two rewrites ('9 p.m.' to '9:00 p.m.' for dates_times; 'Rs' before a digit to the rupee sign for currency). (c) both (a) and (b).
+Items in data/heldout/ were read from the two files below for scoring only.
+
+## test split (data/heldout/test.jsonl sha256 d4af314b02f51a2cc1765dad4c0e308168ef107fd5d24040f9a8169a22affb29; run commit(s) 4f2ae84d8f7a949dd833defb89d1c186e1e029d3; 360 items)
+all-numeric date items removed under (a) and (c): 25 of 60
+decodes counted as passes under (b) and (c): 20
+### unit: pair
+  baseline
+    items: names 60; domain_terms 60; numbers 60; dates_times 60; currency 60
+    failures per category: names 553; domain_terms 442; numbers 223; dates_times 498; currency 581
+    two worst: currency, names; share 0.4937 (1134/2297); 95% CI [0.4676, 0.5315]; one-sided p (share <= 0.50) 0.5853; point > 0.50: no; CI lower > 0.50: no; verdict FAIL
+  (a) all-numeric date items excluded
+    items: names 60; domain_terms 60; numbers 60; dates_times 35; currency 60
+    failures per category: names 553; domain_terms 442; numbers 223; dates_times 176; currency 581
+    two worst: currency, names; share 0.5742 (1134/1975); 95% CI [0.5368, 0.6168]; one-sided p (share <= 0.50) 0.0000; point > 0.50: yes; CI lower > 0.50: yes; verdict PASS
+  (b) Amendment 10.2 false fails counted as passes
+    items: names 60; domain_terms 60; numbers 60; dates_times 60; currency 60
+    failures per category: names 553; domain_terms 442; numbers 223; dates_times 498; currency 561
+    two worst: currency, names; share 0.4892 (1114/2277); 95% CI [0.4640, 0.5276]; one-sided p (share <= 0.50) 0.6769; point > 0.50: no; CI lower > 0.50: no; verdict FAIL
+  (c) both
+    items: names 60; domain_terms 60; numbers 60; dates_times 35; currency 60
+    failures per category: names 553; domain_terms 442; numbers 223; dates_times 176; currency 561
+    two worst: currency, names; share 0.5698 (1114/1955); 95% CI [0.5328, 0.6126]; one-sided p (share <= 0.50) 0.0000; point > 0.50: yes; CI lower > 0.50: yes; verdict PASS
+### unit: not-clean
+  baseline
+    items: names 60; domain_terms 60; numbers 60; dates_times 60; currency 60
+    failures per category: names 88; domain_terms 80; numbers 42; dates_times 77; currency 88
+    two worst: currency, names; share 0.4693 (176/375); 95% CI [0.4496, 0.5052]; one-sided p (share <= 0.50) 0.9573; point > 0.50: no; CI lower > 0.50: no; verdict FAIL
+  (a) all-numeric date items excluded
+    items: names 60; domain_terms 60; numbers 60; dates_times 35; currency 60
+    failures per category: names 88; domain_terms 80; numbers 42; dates_times 31; currency 88
+    two worst: currency, names; share 0.5350 (176/329); 95% CI [0.5094, 0.5747]; one-sided p (share <= 0.50) 0.0052; point > 0.50: yes; CI lower > 0.50: yes; verdict PASS
+  (b) Amendment 10.2 false fails counted as passes
+    items: names 60; domain_terms 60; numbers 60; dates_times 60; currency 60
+    failures per category: names 88; domain_terms 80; numbers 42; dates_times 77; currency 86
+    two worst: names, currency; share 0.4665 (174/373); 95% CI [0.4485, 0.5027]; one-sided p (share <= 0.50) 0.9678; point > 0.50: no; CI lower > 0.50: no; verdict FAIL
+  (c) both
+    items: names 60; domain_terms 60; numbers 60; dates_times 35; currency 60
+    failures per category: names 88; domain_terms 80; numbers 42; dates_times 31; currency 86
+    two worst: names, currency; share 0.5321 (174/327); 95% CI [0.5075, 0.5723]; one-sided p (share <= 0.50) 0.0078; point > 0.50: yes; CI lower > 0.50: yes; verdict PASS
+
+## natural split (data/heldout/natural_final.jsonl sha256 4794fec601a5680d1f79f3e2757d9d037a47bc4fbfa3568df94e8294156b2fee; run commit(s) 4f2ae84d8f7a949dd833defb89d1c186e1e029d3; 309 items)
+all-numeric date items removed under (a) and (c): 0 of 58
+decodes counted as passes under (b) and (c): 0
+### unit: pair
+  baseline
+    items: names 60; domain_terms 35; numbers 50; dates_times 58; currency 56
+    failures per category: names 320; domain_terms 23; numbers 554; dates_times 423; currency 384
+    two worst: numbers, dates_times; share 0.5734 (977/1704); 95% CI [0.5397, 0.6260]; one-sided p (share <= 0.50) 0.0000; point > 0.50: yes; CI lower > 0.50: yes; verdict PASS
+  (a) all-numeric date items excluded
+    items: names 60; domain_terms 35; numbers 50; dates_times 58; currency 56
+    failures per category: names 320; domain_terms 23; numbers 554; dates_times 423; currency 384
+    two worst: numbers, dates_times; share 0.5734 (977/1704); 95% CI [0.5397, 0.6260]; one-sided p (share <= 0.50) 0.0000; point > 0.50: yes; CI lower > 0.50: yes; verdict PASS
+  (b) Amendment 10.2 false fails counted as passes
+    items: names 60; domain_terms 35; numbers 50; dates_times 58; currency 56
+    failures per category: names 320; domain_terms 23; numbers 554; dates_times 423; currency 384
+    two worst: numbers, dates_times; share 0.5734 (977/1704); 95% CI [0.5397, 0.6260]; one-sided p (share <= 0.50) 0.0000; point > 0.50: yes; CI lower > 0.50: yes; verdict PASS
+  (c) both
+    items: names 60; domain_terms 35; numbers 50; dates_times 58; currency 56
+    failures per category: names 320; domain_terms 23; numbers 554; dates_times 423; currency 384
+    two worst: numbers, dates_times; share 0.5734 (977/1704); 95% CI [0.5397, 0.6260]; one-sided p (share <= 0.50) 0.0000; point > 0.50: yes; CI lower > 0.50: yes; verdict PASS
+### unit: not-clean
+  baseline
+    items: names 60; domain_terms 35; numbers 50; dates_times 58; currency 56
+    failures per category: names 50; domain_terms 6; numbers 80; dates_times 74; currency 62
+    two worst: numbers, dates_times; share 0.5662 (154/272); 95% CI [0.5284, 0.6125]; one-sided p (share <= 0.50) 0.0000; point > 0.50: yes; CI lower > 0.50: yes; verdict PASS
+  (a) all-numeric date items excluded
+    items: names 60; domain_terms 35; numbers 50; dates_times 58; currency 56
+    failures per category: names 50; domain_terms 6; numbers 80; dates_times 74; currency 62
+    two worst: numbers, dates_times; share 0.5662 (154/272); 95% CI [0.5284, 0.6125]; one-sided p (share <= 0.50) 0.0000; point > 0.50: yes; CI lower > 0.50: yes; verdict PASS
+  (b) Amendment 10.2 false fails counted as passes
+    items: names 60; domain_terms 35; numbers 50; dates_times 58; currency 56
+    failures per category: names 50; domain_terms 6; numbers 80; dates_times 74; currency 62
+    two worst: numbers, dates_times; share 0.5662 (154/272); 95% CI [0.5284, 0.6125]; one-sided p (share <= 0.50) 0.0000; point > 0.50: yes; CI lower > 0.50: yes; verdict PASS
+  (c) both
+    items: names 60; domain_terms 35; numbers 50; dates_times 58; currency 56
+    failures per category: names 50; domain_terms 6; numbers 80; dates_times 74; currency 62
+    two worst: numbers, dates_times; share 0.5662 (154/272); 95% CI [0.5284, 0.6125]; one-sided p (share <= 0.50) 0.0000; point > 0.50: yes; CI lower > 0.50: yes; verdict PASS
