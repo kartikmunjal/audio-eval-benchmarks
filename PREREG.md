@@ -143,7 +143,7 @@ v2 changes, fixed before any v2 data exists:
 
 Known bias of screen 2: requiring Whisper to recognize the word drops hard-to-recognize recordings, so v2 validates the scorer on clearly spoken words. This is stated as a scope limit.
 
-## Amendment 5 (2026-12-13, before any phase 1 data)
+## Amendment 5 (2026-12-11, text revised 2026-12-13, before any phase 1 data)
 
 1. Scope change. The rewriter hypotheses (H2 to H4) and arms B to E are withdrawn before any rewriter run. They move to a separately preregistered TTS post-training study that imports sfbench at a pinned version. The rule-based normalizer stays in sfbench as a baseline. H1 is retained.
 
