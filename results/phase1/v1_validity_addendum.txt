@@ -1,0 +1,19 @@
+Addendum to the v1 phase 1 reports (PREREG Amendment 12.1). The existing reports are not edited.
+Git commit: 79693b73613fb2b4b032c07edc70ba4327850c70; git dirty at start: no
+Item-set fingerprints: natural 4794fec601a5680d1f79f3e2757d9d037a47bc4fbfa3568df94e8294156b2fee; test as in results/phase1/test_report.txt
+Systems: sfbench scorer 1.x (v1) verdicts as printed in the reports; no system was run for this addendum.
+Seeds: audit sampling seed 20261215 (results/phase1/natural_failure_audit.csv); primary synthesis seed 20261213
+Audit sources: data/handchecks/natural_audit_adjudication.jsonl sha256 cc64a2f3fad9397a50a824700fc3330b0b1c42e161948215c64ff8947b4d8d59; results/phase1/natural_failure_audit.csv sha256 99d7cac16d57eb2c4b921b977bc6ff012588e4cda6e9a2a0d1d77649cf000115
+Adjudicator of the audit rows: Claude (not blind, not human), per the adjudication file.
+Timestamp: 2026-12-15T14:49:14.701016+00:00
+Audited rows: 30 adjudicated, 30 sampled in the audit CSV.
+
+Counts from the adjudication file, by category:
+  natural numbers: 20 rows; scorer_error 19; real_failure 1; ambiguous 0
+  natural dates_times: 10 rows; scorer_error 7; real_failure 1; ambiguous 2
+
+Validity under v1 (Amendment 12.1 and 10.1):
+  INVALID as scored by v1 (Amendment 12.1): natural numbers, natural dates_times, natural currency, and the natural H1 verdict.
+  INVALID (Amendment 10.1, unchanged): phone_id_acronym on both splits.
+  Stands as printed: the test split v1 verdict, and the v1 reports themselves.
+  Scorer v2 (Amendment 12.2) is a secondary analysis; v1 remains the primary scorer of this study.
