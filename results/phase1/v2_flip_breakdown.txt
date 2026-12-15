@@ -1,0 +1,47 @@
+v2 flip breakdown (Amendment 13; secondary, Amendment 12). Tagged scorer v2 (scorer-v2.0.0 = 52258da0727cccc2e11c9ed4c9f340e65c0016bf), no scorer change.
+Git commit: f6a9fd9b35e51acc556ebeb1f3701d0ba2f52abf; git dirty at start: no; runtime: device=cuda; gpu=NVIDIA GeForce RTX 3070; torch=2.14.0+cu130; cuda=13.0; transformers=4.57.3; piper-tts=1.9.0; qwen-tts=0.1.1; python=3.14.5
+Inputs: committed stored transcripts and audio manifests (see v2_rescore_report.txt for sha256). No seed (counts only).
+Timestamp: 2026-12-15T15:25:17.046398+00:00
+Command: python -X utf8 scripts/phase1_v2_flips.py
+A flip is a decode whose v1 and v2 verdicts differ. The rule column is the heuristic attribution defined in the script docstring (first match wins).
+
+## test: v1fail_v2pass (743 decodes)
+  category | all-numeric date | 12-hour time | hour without minutes | Rs/rupees | window anchoring | scale words | phone_id window | other | total
+  names | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+  domain_terms | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+  numbers | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+  dates_times | 137 | 21 | 0 | 0 | 130 | 0 | 0 | 0 | 288
+  currency | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 20
+  phone_id_acronym | 0 | 0 | 0 | 0 | 0 | 0 | 435 | 0 | 435
+  all | 137 | 21 | 0 | 20 | 130 | 0 | 435 | 0 | 743
+
+## test: v1pass_v2fail (20 decodes)
+  category | all-numeric date | 12-hour time | hour without minutes | Rs/rupees | window anchoring | scale words | phone_id window | other | total
+  names | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+  domain_terms | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+  numbers | 0 | 0 | 0 | 0 | 7 | 7 | 0 | 0 | 14
+  dates_times | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+  currency | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 6
+  phone_id_acronym | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+  all | 0 | 0 | 0 | 0 | 13 | 7 | 0 | 0 | 20
+
+## natural: v1fail_v2pass (1552 decodes)
+  category | all-numeric date | 12-hour time | hour without minutes | Rs/rupees | window anchoring | scale words | phone_id window | other | total
+  names | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+  domain_terms | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+  numbers | 0 | 0 | 0 | 0 | 523 | 1 | 0 | 0 | 524
+  dates_times | 0 | 14 | 0 | 0 | 365 | 0 | 0 | 0 | 379
+  currency | 0 | 0 | 0 | 0 | 11 | 232 | 0 | 0 | 243
+  phone_id_acronym | 0 | 0 | 0 | 0 | 0 | 0 | 406 | 0 | 406
+  all | 0 | 14 | 0 | 0 | 899 | 233 | 406 | 0 | 1552
+
+## natural: v1pass_v2fail (7 decodes)
+  category | all-numeric date | 12-hour time | hour without minutes | Rs/rupees | window anchoring | scale words | phone_id window | other | total
+  names | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+  domain_terms | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+  numbers | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+  dates_times | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 7
+  currency | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+  phone_id_acronym | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+  all | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 7
+

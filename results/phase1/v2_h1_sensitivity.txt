@@ -1,0 +1,23 @@
+v2 H1 sensitivity: bare-hour passes counted as failures (Amendment 13.3; secondary, Amendment 12).
+Scorer v2 tag scorer-v2.0.0 = 52258da0727cccc2e11c9ed4c9f340e65c0016bf; git commit f6a9fd9b35e51acc556ebeb1f3701d0ba2f52abf; dirty at start: no
+Bootstrap 10000 resamples, seed 20261209, same draws and decision rule as report section 7.
+Timestamp: 2026-12-15T15:25:17.061908+00:00
+Command: python -X utf8 scripts/phase1_v2_flips.py
+Bare-hour decode: v2 PASS on a dates_times item with an HH:MM value, where the v2 window holds no am/pm token, no token with minutes (H:MM or H.MM) and fewer than two numeric tokens. Counted as a failure in the sensitivity tables only.
+
+## test: bare-hour decodes 130 of 630 v2 dates_times passes (130 of 5040 decodes); with an o'clock token in the window: 0
+  piper: whisper-small 7; whisper-b100-seed-11 11; whisper-b100-seed-22 10; whisper-b100-seed-33 11; whisper-b100-seed-44 10; whisper-b100-seed-55 10; moonshine-base 5
+  qwen3-tts: whisper-small 10; whisper-b100-seed-11 10; whisper-b100-seed-22 10; whisper-b100-seed-33 11; whisper-b100-seed-44 11; whisper-b100-seed-55 10; moonshine-base 4
+  [v2 as scored (secondary, Amendment 12)] unit pair: failures names 553; domain_terms 442; numbers 237; dates_times 210; currency 567; two worst currency, names; share 0.5575 (1120/2009); CI [0.5192, 0.6004]; one-sided p 0.0013; H1 PASS
+  [v2 with bare-hour passes as failures (sensitivity, Amendment 13.3)] unit pair: failures names 553; domain_terms 442; numbers 237; dates_times 340; currency 567; two worst currency, names; share 0.5236 (1120/2139); CI [0.4870, 0.5633]; one-sided p 0.1088; H1 FAIL
+  [v2 as scored (secondary, Amendment 12)] unit not-clean: failures names 88; domain_terms 80; numbers 44; dates_times 40; currency 87; two worst names, currency; share 0.5162 (175/339); CI [0.4896, 0.5572]; one-sided p 0.1100; H1 FAIL
+  [v2 with bare-hour passes as failures (sensitivity, Amendment 13.3)] unit not-clean: failures names 88; domain_terms 80; numbers 44; dates_times 62; currency 87; two worst names, currency; share 0.4848 (175/361); CI [0.4602, 0.5219]; one-sided p 0.7734; H1 FAIL
+
+## natural: bare-hour decodes 7 of 761 v2 dates_times passes (7 of 4326 decodes); with an o'clock token in the window: 0
+  piper: whisper-small 0; whisper-b100-seed-11 0; whisper-b100-seed-22 0; whisper-b100-seed-33 0; whisper-b100-seed-44 0; whisper-b100-seed-55 0; moonshine-base 0
+  qwen3-tts: whisper-small 1; whisper-b100-seed-11 1; whisper-b100-seed-22 1; whisper-b100-seed-33 1; whisper-b100-seed-44 1; whisper-b100-seed-55 1; moonshine-base 1
+  [v2 as scored (secondary, Amendment 12)] unit pair: failures names 320; domain_terms 23; numbers 30; dates_times 51; currency 141; two worst names, currency; share 0.8159 (461/565); CI [0.7352, 0.8907]; one-sided p 0.0000; H1 PASS
+  [v2 with bare-hour passes as failures (sensitivity, Amendment 13.3)] unit pair: failures names 320; domain_terms 23; numbers 30; dates_times 58; currency 141; two worst names, currency; share 0.8059 (461/572); CI [0.7259, 0.8817]; one-sided p 0.0000; H1 PASS
+  [v2 as scored (secondary, Amendment 12)] unit not-clean: failures names 50; domain_terms 6; numbers 5; dates_times 13; currency 24; two worst names, currency; share 0.7551 (74/98); CI [0.6774, 0.8333]; one-sided p 0.0000; H1 PASS
+  [v2 with bare-hour passes as failures (sensitivity, Amendment 13.3)] unit not-clean: failures names 50; domain_terms 6; numbers 5; dates_times 14; currency 24; two worst names, currency; share 0.7475 (74/99); CI [0.6710, 0.8265]; one-sided p 0.0000; H1 PASS
+
