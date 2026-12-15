@@ -245,3 +245,8 @@ A dev failure audit (results/phase1/dev_failure_audit.csv; 118 sampled failures)
 1. Recorded deviations from 12.3, no code change: (a) v2 rejects a window holding more than one distinct number, a choice made during development before the gate; (b) currency scale words are merged (for example "700 thousand" with 700,000), added during development; (c) v2 passed natural-dates_times-0028 on the window ['08'] for an 08:00 item, which 12.3 does not allow (no AM/PM present).
 2. Flip audit, exploratory: a seeded sample of decodes that v1 failed and v2 passed (30 natural, 20 test, stratified by category) and every decode v1 passed and v2 failed (all 27). Claude adjudicates. No scorer change follows; the false-pass rate is reported with a 95% CI beside the v2 results.
 3. Sensitivity: count decodes where v2 passes an HH:MM item on a window with no minutes and no AM/PM, and report v2 H1 on both splits and both units with those counted as failures.
+
+## Amendment 14 (2026-12-15, after the Amendment 13 flip audit)
+
+1. The 13.3 bare-hour rule counted windows such as "2110" or "0655", which hold minutes run together with the hour. A true bare hour is a window whose only numeric token has one or two digits, with no am/pm and no minutes. The 13.3 tables stay as printed; a refined table counts true bare hours only.
+2. Flip audit labels (Claude, not blind, not human) are committed with the audit CSV. Known v2 false-fail patterns (multi-scale numbers, currency code joined to the amount, "o" year forms) are recorded and not fixed.
