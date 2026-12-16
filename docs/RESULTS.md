@@ -1,5 +1,7 @@
 # Phase 1 results: spoken-form benchmark
 
+The ElevenLabs/Scribe Phase 1b extension is reported separately in [RESULTS_1B.md](RESULTS_1B.md).
+
 ## Summary
 
 - Primary test, H1 under v1 on the test split: FAIL. The two worst categories (currency, names) hold a share of 0.4937 (1134/2297) of round-trip failures, 95% CI [0.4676, 0.5315], against the preregistered threshold of more than 0.50 (one-sided p 0.5853).
