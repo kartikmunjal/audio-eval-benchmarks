@@ -1,0 +1,374 @@
+Phase 1b dev report (Amendment 15)
+Split: dev only. No test or natural item was read or run.
+Item-set fingerprint: dcf85cad1ab07606d68cf14f25fcd24081edf1537848419e0bb50a29426b065d
+Dev sha256: 15c7eb5d97512812568010495265afff94dd97335b04842a5892a81fb1d04ed2; items: 240
+Run commit: 6dc28bf361bcc53178a196e17fda09415554a88b; report commit: 6dc28bf361bcc53178a196e17fda09415554a88b
+Timestamp: 2026-12-16T04:17:16.501775+00:00; platform: macOS-14.4-arm64-arm-64bit-Mach-O; seeds: (20261213, 20261214, 20261215)
+Systems: TTS piper, qwen3-tts, ElevenLabs eleven_v4 / Roger CwhRBWXzGAHq8TQ4Fs17; recognizers frozen whisper-small, five B100 adapters, moonshine-base, ElevenLabs scribe_v3.
+Raw files: phase1b audio manifest sha256 6e4b7f997e84a407c855ee81da48433eb5739441c8a143b74492a22c35f63e8b; recognitions sha256 12c0eacfe76a0f3be84786a2657a1d3b4799fd53bcf0f27fdc7b50a4bf9c79af; events sha256 c1940f9010f7d20f49c85ae416f0198551db9c480f6cb98c6e8b7b1d0eb54109.
+API errors: 0; retries: 0. Measured ElevenLabs audio: 51.645 min total, 50.932 min eligible. Scribe uploads: 139.379 min across 2119 clips.
+Dollars used (printed by code at published rates): TTS 25905 chars = $2.0724; Scribe = $0.4646; dev total = $2.5370.
+Primary analysis is sample 0; samples 1 and 2 are descriptive sampling-variance runs. v1 is primary; v2 is secondary. phone_id_acronym is excluded from primary v1 conclusions.
+
+## 1. Pass rate by TTS x recognizer x category (sample 0; v1 primary)
+### piper | names | n=40
+  whisper-small          52.5% (21/40)
+  whisper-b100-seed-11   47.5% (19/40)
+  whisper-b100-seed-22   42.5% (17/40)
+  whisper-b100-seed-33   40.0% (16/40)
+  whisper-b100-seed-44   42.5% (17/40)
+  whisper-b100-seed-55   42.5% (17/40)
+  moonshine-base         42.5% (17/40)
+  scribe-v3              50.0% (20/40)
+### piper | domain_terms | n=40
+  whisper-small          47.5% (19/40)
+  whisper-b100-seed-11   47.5% (19/40)
+  whisper-b100-seed-22   47.5% (19/40)
+  whisper-b100-seed-33   45.0% (18/40)
+  whisper-b100-seed-44   47.5% (19/40)
+  whisper-b100-seed-55   47.5% (19/40)
+  moonshine-base         27.5% (11/40)
+  scribe-v3              85.0% (34/40)
+### piper | numbers | n=40
+  whisper-small          95.0% (38/40)
+  whisper-b100-seed-11   90.0% (36/40)
+  whisper-b100-seed-22   90.0% (36/40)
+  whisper-b100-seed-33   90.0% (36/40)
+  whisper-b100-seed-44   90.0% (36/40)
+  whisper-b100-seed-55   92.5% (37/40)
+  moonshine-base         85.0% (34/40)
+  scribe-v3              80.0% (32/40)
+### piper | dates_times | n=40
+  whisper-small          60.0% (24/40)
+  whisper-b100-seed-11   57.5% (23/40)
+  whisper-b100-seed-22   57.5% (23/40)
+  whisper-b100-seed-33   57.5% (23/40)
+  whisper-b100-seed-44   50.0% (20/40)
+  whisper-b100-seed-55   57.5% (23/40)
+  moonshine-base         60.0% (24/40)
+  scribe-v3              72.5% (29/40)
+### piper | currency | n=40
+  whisper-small          47.5% (19/40)
+  whisper-b100-seed-11   47.5% (19/40)
+  whisper-b100-seed-22   45.0% (18/40)
+  whisper-b100-seed-33   42.5% (17/40)
+  whisper-b100-seed-44   47.5% (19/40)
+  whisper-b100-seed-55   47.5% (19/40)
+  moonshine-base         52.5% (21/40)
+  scribe-v3              75.0% (30/40)
+### piper | phone_id_acronym | n=40
+  whisper-small          10.0% (4/40)
+  whisper-b100-seed-11   2.5% (1/40)
+  whisper-b100-seed-22   2.5% (1/40)
+  whisper-b100-seed-33   7.5% (3/40)
+  whisper-b100-seed-44   10.0% (4/40)
+  whisper-b100-seed-55   2.5% (1/40)
+  moonshine-base         20.0% (8/40)
+  scribe-v3              22.5% (9/40)
+### qwen3-tts | names | n=40
+  whisper-small          52.5% (21/40)
+  whisper-b100-seed-11   47.5% (19/40)
+  whisper-b100-seed-22   50.0% (20/40)
+  whisper-b100-seed-33   50.0% (20/40)
+  whisper-b100-seed-44   50.0% (20/40)
+  whisper-b100-seed-55   50.0% (20/40)
+  moonshine-base         45.0% (18/40)
+  scribe-v3              72.5% (29/40)
+### qwen3-tts | domain_terms | n=40
+  whisper-small          50.0% (20/40)
+  whisper-b100-seed-11   57.5% (23/40)
+  whisper-b100-seed-22   50.0% (20/40)
+  whisper-b100-seed-33   50.0% (20/40)
+  whisper-b100-seed-44   55.0% (22/40)
+  whisper-b100-seed-55   55.0% (22/40)
+  moonshine-base         35.0% (14/40)
+  scribe-v3              82.5% (33/40)
+### qwen3-tts | numbers | n=40
+  whisper-small          57.5% (23/40)
+  whisper-b100-seed-11   57.5% (23/40)
+  whisper-b100-seed-22   52.5% (21/40)
+  whisper-b100-seed-33   52.5% (21/40)
+  whisper-b100-seed-44   47.5% (19/40)
+  whisper-b100-seed-55   57.5% (23/40)
+  moonshine-base         57.5% (23/40)
+  scribe-v3              45.0% (18/40)
+### qwen3-tts | dates_times | n=40
+  whisper-small          55.0% (22/40)
+  whisper-b100-seed-11   52.5% (21/40)
+  whisper-b100-seed-22   50.0% (20/40)
+  whisper-b100-seed-33   52.5% (21/40)
+  whisper-b100-seed-44   45.0% (18/40)
+  whisper-b100-seed-55   50.0% (20/40)
+  moonshine-base         50.0% (20/40)
+  scribe-v3              67.5% (27/40)
+### qwen3-tts | currency | n=40
+  whisper-small          17.5% (7/40)
+  whisper-b100-seed-11   15.0% (6/40)
+  whisper-b100-seed-22   15.0% (6/40)
+  whisper-b100-seed-33   12.5% (5/40)
+  whisper-b100-seed-44   12.5% (5/40)
+  whisper-b100-seed-55   12.5% (5/40)
+  moonshine-base         10.0% (4/40)
+  scribe-v3              17.5% (7/40)
+### qwen3-tts | phone_id_acronym | n=40
+  whisper-small          0.0% (0/40)
+  whisper-b100-seed-11   0.0% (0/40)
+  whisper-b100-seed-22   0.0% (0/40)
+  whisper-b100-seed-33   2.5% (1/40)
+  whisper-b100-seed-44   0.0% (0/40)
+  whisper-b100-seed-55   0.0% (0/40)
+  moonshine-base         2.5% (1/40)
+  scribe-v3              2.5% (1/40)
+### elevenlabs | names | n=40
+  whisper-small          60.0% (24/40)
+  whisper-b100-seed-11   57.5% (23/40)
+  whisper-b100-seed-22   60.0% (24/40)
+  whisper-b100-seed-33   62.5% (25/40)
+  whisper-b100-seed-44   60.0% (24/40)
+  whisper-b100-seed-55   57.5% (23/40)
+  moonshine-base         52.5% (21/40)
+  scribe-v3              82.5% (33/40)
+### elevenlabs | domain_terms | n=40
+  whisper-small          75.0% (30/40)
+  whisper-b100-seed-11   72.5% (29/40)
+  whisper-b100-seed-22   72.5% (29/40)
+  whisper-b100-seed-33   75.0% (30/40)
+  whisper-b100-seed-44   75.0% (30/40)
+  whisper-b100-seed-55   75.0% (30/40)
+  moonshine-base         67.5% (27/40)
+  scribe-v3              92.5% (37/40)
+### elevenlabs | numbers | n=40
+  whisper-small          97.5% (39/40)
+  whisper-b100-seed-11   92.5% (37/40)
+  whisper-b100-seed-22   95.0% (38/40)
+  whisper-b100-seed-33   95.0% (38/40)
+  whisper-b100-seed-44   95.0% (38/40)
+  whisper-b100-seed-55   95.0% (38/40)
+  moonshine-base         97.5% (39/40)
+  scribe-v3              90.0% (36/40)
+### elevenlabs | dates_times | n=40
+  whisper-small          75.0% (30/40)
+  whisper-b100-seed-11   67.5% (27/40)
+  whisper-b100-seed-22   67.5% (27/40)
+  whisper-b100-seed-33   67.5% (27/40)
+  whisper-b100-seed-44   67.5% (27/40)
+  whisper-b100-seed-55   70.0% (28/40)
+  moonshine-base         77.5% (31/40)
+  scribe-v3              87.5% (35/40)
+### elevenlabs | currency | n=40
+  whisper-small          57.5% (23/40)
+  whisper-b100-seed-11   60.0% (24/40)
+  whisper-b100-seed-22   60.0% (24/40)
+  whisper-b100-seed-33   60.0% (24/40)
+  whisper-b100-seed-44   52.5% (21/40)
+  whisper-b100-seed-55   60.0% (24/40)
+  moonshine-base         62.5% (25/40)
+  scribe-v3              75.0% (30/40)
+### elevenlabs | phone_id_acronym | n=40
+  whisper-small          32.5% (13/40)
+  whisper-b100-seed-11   35.0% (14/40)
+  whisper-b100-seed-22   37.5% (15/40)
+  whisper-b100-seed-33   37.5% (15/40)
+  whisper-b100-seed-44   35.0% (14/40)
+  whisper-b100-seed-55   32.5% (13/40)
+  moonshine-base         30.0% (12/40)
+  scribe-v3              30.0% (12/40)
+
+## 1b. Overall pass rate for every TTS x recognizer pair (sample 0; all six categories)
+  piper       x whisper-small          52.1% (125/240)
+  piper       x whisper-b100-seed-11   48.8% (117/240)
+  piper       x whisper-b100-seed-22   47.5% (114/240)
+  piper       x whisper-b100-seed-33   47.1% (113/240)
+  piper       x whisper-b100-seed-44   47.9% (115/240)
+  piper       x whisper-b100-seed-55   48.3% (116/240)
+  piper       x moonshine-base         47.9% (115/240)
+  piper       x scribe-v3              64.2% (154/240)
+  qwen3-tts   x whisper-small          38.8% (93/240)
+  qwen3-tts   x whisper-b100-seed-11   38.3% (92/240)
+  qwen3-tts   x whisper-b100-seed-22   36.2% (87/240)
+  qwen3-tts   x whisper-b100-seed-33   36.7% (88/240)
+  qwen3-tts   x whisper-b100-seed-44   35.0% (84/240)
+  qwen3-tts   x whisper-b100-seed-55   37.5% (90/240)
+  qwen3-tts   x moonshine-base         33.3% (80/240)
+  qwen3-tts   x scribe-v3              47.9% (115/240)
+  elevenlabs  x whisper-small          66.2% (159/240)
+  elevenlabs  x whisper-b100-seed-11   64.2% (154/240)
+  elevenlabs  x whisper-b100-seed-22   65.4% (157/240)
+  elevenlabs  x whisper-b100-seed-33   66.2% (159/240)
+  elevenlabs  x whisper-b100-seed-44   64.2% (154/240)
+  elevenlabs  x whisper-b100-seed-55   65.0% (156/240)
+  elevenlabs  x moonshine-base         64.6% (155/240)
+  elevenlabs  x scribe-v3              76.2% (183/240)
+
+## 2. Family-level pass rates by TTS x category (sample 0; three families)
+  piper | names | whisper 42.5% (17/40) | moonshine 42.5% (17/40) | scribe 50.0% (20/40)
+  piper | domain_terms | whisper 47.5% (19/40) | moonshine 27.5% (11/40) | scribe 85.0% (34/40)
+  piper | numbers | whisper 90.0% (36/40) | moonshine 85.0% (34/40) | scribe 80.0% (32/40)
+  piper | dates_times | whisper 55.0% (22/40) | moonshine 60.0% (24/40) | scribe 72.5% (29/40)
+  piper | currency | whisper 45.0% (18/40) | moonshine 52.5% (21/40) | scribe 75.0% (30/40)
+  piper | phone_id_acronym | whisper 2.5% (1/40) | moonshine 20.0% (8/40) | scribe 22.5% (9/40)
+  qwen3-tts | names | whisper 50.0% (20/40) | moonshine 45.0% (18/40) | scribe 72.5% (29/40)
+  qwen3-tts | domain_terms | whisper 55.0% (22/40) | moonshine 35.0% (14/40) | scribe 82.5% (33/40)
+  qwen3-tts | numbers | whisper 52.5% (21/40) | moonshine 57.5% (23/40) | scribe 45.0% (18/40)
+  qwen3-tts | dates_times | whisper 52.5% (21/40) | moonshine 50.0% (20/40) | scribe 67.5% (27/40)
+  qwen3-tts | currency | whisper 12.5% (5/40) | moonshine 10.0% (4/40) | scribe 17.5% (7/40)
+  qwen3-tts | phone_id_acronym | whisper 0.0% (0/40) | moonshine 2.5% (1/40) | scribe 2.5% (1/40)
+  elevenlabs | names | whisper 57.5% (23/40) | moonshine 52.5% (21/40) | scribe 82.5% (33/40)
+  elevenlabs | domain_terms | whisper 75.0% (30/40) | moonshine 67.5% (27/40) | scribe 92.5% (37/40)
+  elevenlabs | numbers | whisper 95.0% (38/40) | moonshine 97.5% (39/40) | scribe 90.0% (36/40)
+  elevenlabs | dates_times | whisper 67.5% (27/40) | moonshine 77.5% (31/40) | scribe 87.5% (35/40)
+  elevenlabs | currency | whisper 57.5% (23/40) | moonshine 62.5% (25/40) | scribe 75.0% (30/40)
+  elevenlabs | phone_id_acronym | whisper 32.5% (13/40) | moonshine 30.0% (12/40) | scribe 30.0% (12/40)
+
+## 3. Attribution counts by TTS x category (sample 0)
+  piper | names | TTS 17 | recognizer 9 | clean 14
+  piper | domain_terms | TTS 5 | recognizer 26 | clean 9
+  piper | numbers | TTS 2 | recognizer 9 | clean 29
+  piper | dates_times | TTS 11 | recognizer 9 | clean 20
+  piper | currency | TTS 10 | recognizer 14 | clean 16
+  piper | phone_id_acronym | TTS 30 | recognizer 9 | clean 1
+  qwen3-tts | names | TTS 11 | recognizer 13 | clean 16
+  qwen3-tts | domain_terms | TTS 6 | recognizer 21 | clean 13
+  qwen3-tts | numbers | TTS 14 | recognizer 12 | clean 14
+  qwen3-tts | dates_times | TTS 13 | recognizer 8 | clean 19
+  qwen3-tts | currency | TTS 33 | recognizer 3 | clean 4
+  qwen3-tts | phone_id_acronym | TTS 39 | recognizer 1 | clean 0
+  elevenlabs | names | TTS 7 | recognizer 14 | clean 19
+  elevenlabs | domain_terms | TTS 2 | recognizer 15 | clean 23
+  elevenlabs | numbers | TTS 0 | recognizer 6 | clean 34
+  elevenlabs | dates_times | TTS 5 | recognizer 8 | clean 27
+  elevenlabs | currency | TTS 10 | recognizer 12 | clean 18
+  elevenlabs | phone_id_acronym | TTS 27 | recognizer 1 | clean 12
+### Two-family, comparable to phase 1 (Whisper and Moonshine only)
+  piper | TTS 104 | recognizer 44 | clean 92
+  qwen3-tts | TTS 141 | recognizer 29 | clean 70
+  elevenlabs | TTS 67 | recognizer 37 | clean 136
+
+## 4. Babble, synthesis/API errors, retries and decode-cap hits
+  piper s0: babble 0/240; synthesis errors 0
+  piper s1: babble 0/240; synthesis errors 0
+  piper s2: babble 0/240; synthesis errors 0
+  qwen3-tts s0: babble 12/240; synthesis errors 0
+  qwen3-tts s1: babble 12/240; synthesis errors 0
+  qwen3-tts s2: babble 11/240; synthesis errors 0
+  elevenlabs s0: babble 2/240; synthesis errors 0
+  elevenlabs s1: babble 2/240; synthesis errors 0
+  elevenlabs s2: babble 2/240; synthesis errors 0
+  Phase 1b API errors 0; retries 0.
+  piper whisper-small: cap hits 1/720
+  piper whisper-b100-seed-11: cap hits 0/720
+  piper whisper-b100-seed-22: cap hits 0/720
+  piper whisper-b100-seed-33: cap hits 0/720
+  piper whisper-b100-seed-44: cap hits 0/720
+  piper whisper-b100-seed-55: cap hits 0/720
+  piper moonshine-base: cap hits 2/720
+  qwen3-tts whisper-small: cap hits 2/685
+  qwen3-tts whisper-b100-seed-11: cap hits 1/685
+  qwen3-tts whisper-b100-seed-22: cap hits 1/685
+  qwen3-tts whisper-b100-seed-33: cap hits 3/685
+  qwen3-tts whisper-b100-seed-44: cap hits 1/685
+  qwen3-tts whisper-b100-seed-55: cap hits 1/685
+  qwen3-tts moonshine-base: cap hits 6/685
+  elevenlabs whisper-small: cap hits 0/714
+  elevenlabs whisper-b100-seed-11: cap hits 0/714
+  elevenlabs whisper-b100-seed-22: cap hits 0/714
+  elevenlabs whisper-b100-seed-33: cap hits 0/714
+  elevenlabs whisper-b100-seed-44: cap hits 0/714
+  elevenlabs whisper-b100-seed-55: cap hits 0/714
+  elevenlabs moonshine-base: cap hits 0/714
+
+## 5. Sampling variance: items whose family pass/fail differs across samples
+  piper | names | whisper 15.0% (6/40) | moonshine 10.0% (4/40) | scribe 22.5% (9/40)
+  piper | domain_terms | whisper 12.5% (5/40) | moonshine 27.5% (11/40) | scribe 22.5% (9/40)
+  piper | numbers | whisper 7.5% (3/40) | moonshine 25.0% (10/40) | scribe 5.0% (2/40)
+  piper | dates_times | whisper 2.5% (1/40) | moonshine 15.0% (6/40) | scribe 2.5% (1/40)
+  piper | currency | whisper 17.5% (7/40) | moonshine 10.0% (4/40) | scribe 2.5% (1/40)
+  piper | phone_id_acronym | whisper 7.5% (3/40) | moonshine 2.5% (1/40) | scribe 7.5% (3/40)
+  qwen3-tts | names | whisper 15.0% (6/40) | moonshine 17.5% (7/40) | scribe 32.5% (13/40)
+  qwen3-tts | domain_terms | whisper 17.5% (7/40) | moonshine 25.0% (10/40) | scribe 25.0% (10/40)
+  qwen3-tts | numbers | whisper 32.5% (13/40) | moonshine 47.5% (19/40) | scribe 37.5% (15/40)
+  qwen3-tts | dates_times | whisper 17.5% (7/40) | moonshine 17.5% (7/40) | scribe 22.5% (9/40)
+  qwen3-tts | currency | whisper 17.5% (7/40) | moonshine 15.0% (6/40) | scribe 12.5% (5/40)
+  qwen3-tts | phone_id_acronym | whisper 2.5% (1/40) | moonshine 5.0% (2/40) | scribe 12.5% (5/40)
+  elevenlabs | names | whisper 7.5% (3/40) | moonshine 7.5% (3/40) | scribe 12.5% (5/40)
+  elevenlabs | domain_terms | whisper 15.0% (6/40) | moonshine 20.0% (8/40) | scribe 7.5% (3/40)
+  elevenlabs | numbers | whisper 2.5% (1/40) | moonshine 0.0% (0/40) | scribe 7.5% (3/40)
+  elevenlabs | dates_times | whisper 5.0% (2/40) | moonshine 0.0% (0/40) | scribe 2.5% (1/40)
+  elevenlabs | currency | whisper 5.0% (2/40) | moonshine 7.5% (3/40) | scribe 0.0% (0/40)
+  elevenlabs | phone_id_acronym | whisper 5.0% (2/40) | moonshine 5.0% (2/40) | scribe 0.0% (0/40)
+
+## 6. Agreement among five B100 seeds (sample 0)
+  piper | names | 92.5% (37/40)
+  piper | domain_terms | 97.5% (39/40)
+  piper | numbers | 95.0% (38/40)
+  piper | dates_times | 87.5% (35/40)
+  piper | currency | 92.5% (37/40)
+  piper | phone_id_acronym | 92.5% (37/40)
+  qwen3-tts | names | 97.5% (39/40)
+  qwen3-tts | domain_terms | 90.0% (36/40)
+  qwen3-tts | numbers | 85.0% (34/40)
+  qwen3-tts | dates_times | 92.5% (37/40)
+  qwen3-tts | currency | 97.5% (39/40)
+  qwen3-tts | phone_id_acronym | 97.5% (39/40)
+  elevenlabs | names | 92.5% (37/40)
+  elevenlabs | domain_terms | 97.5% (39/40)
+  elevenlabs | numbers | 95.0% (38/40)
+  elevenlabs | dates_times | 97.5% (39/40)
+  elevenlabs | currency | 87.5% (35/40)
+  elevenlabs | phone_id_acronym | 90.0% (36/40)
+
+## 7. Currency diagnostics
+  piper | whisper-small | no digit 0.0% (0/40)
+  piper | whisper-b100-seed-11 | no digit 0.0% (0/40)
+  piper | whisper-b100-seed-22 | no digit 0.0% (0/40)
+  piper | whisper-b100-seed-33 | no digit 0.0% (0/40)
+  piper | whisper-b100-seed-44 | no digit 0.0% (0/40)
+  piper | whisper-b100-seed-55 | no digit 2.5% (1/40)
+  piper | moonshine-base | no digit 0.0% (0/40)
+  piper | scribe-v3 | no digit 0.0% (0/40)
+  qwen3-tts | whisper-small | no digit 0.0% (0/29)
+  qwen3-tts | whisper-b100-seed-11 | no digit 3.4% (1/29)
+  qwen3-tts | whisper-b100-seed-22 | no digit 3.4% (1/29)
+  qwen3-tts | whisper-b100-seed-33 | no digit 3.4% (1/29)
+  qwen3-tts | whisper-b100-seed-44 | no digit 3.4% (1/29)
+  qwen3-tts | whisper-b100-seed-55 | no digit 6.9% (2/29)
+  qwen3-tts | moonshine-base | no digit 3.4% (1/29)
+  qwen3-tts | scribe-v3 | no digit 0.0% (0/29)
+  elevenlabs | whisper-small | no digit 0.0% (0/38)
+  elevenlabs | whisper-b100-seed-11 | no digit 0.0% (0/38)
+  elevenlabs | whisper-b100-seed-22 | no digit 0.0% (0/38)
+  elevenlabs | whisper-b100-seed-33 | no digit 0.0% (0/38)
+  elevenlabs | whisper-b100-seed-44 | no digit 0.0% (0/38)
+  elevenlabs | whisper-b100-seed-55 | no digit 0.0% (0/38)
+  elevenlabs | moonshine-base | no digit 0.0% (0/38)
+  elevenlabs | scribe-v3 | no digit 0.0% (0/38)
+
+## 8. Secondary scorer v2 overall pair pass rates (sample 0)
+  piper       x whisper-small          67.1% (161/240)
+  piper       x whisper-b100-seed-11   63.3% (152/240)
+  piper       x whisper-b100-seed-22   62.5% (150/240)
+  piper       x whisper-b100-seed-33   62.1% (149/240)
+  piper       x whisper-b100-seed-44   64.6% (155/240)
+  piper       x whisper-b100-seed-55   64.6% (155/240)
+  piper       x moonshine-base         62.5% (150/240)
+  piper       x scribe-v3              76.7% (184/240)
+  qwen3-tts   x whisper-small          49.6% (119/240)
+  qwen3-tts   x whisper-b100-seed-11   49.6% (119/240)
+  qwen3-tts   x whisper-b100-seed-22   47.9% (115/240)
+  qwen3-tts   x whisper-b100-seed-33   47.9% (115/240)
+  qwen3-tts   x whisper-b100-seed-44   47.5% (114/240)
+  qwen3-tts   x whisper-b100-seed-55   49.2% (118/240)
+  qwen3-tts   x moonshine-base         46.7% (112/240)
+  qwen3-tts   x scribe-v3              59.6% (143/240)
+  elevenlabs  x whisper-small          80.0% (192/240)
+  elevenlabs  x whisper-b100-seed-11   77.5% (186/240)
+  elevenlabs  x whisper-b100-seed-22   78.3% (188/240)
+  elevenlabs  x whisper-b100-seed-33   79.2% (190/240)
+  elevenlabs  x whisper-b100-seed-44   77.5% (186/240)
+  elevenlabs  x whisper-b100-seed-55   78.8% (189/240)
+  elevenlabs  x moonshine-base         78.3% (188/240)
+  elevenlabs  x scribe-v3              85.0% (204/240)
+
+## 9. Audio deletion
+ElevenLabs dev audio is deleted only after the report/audit completeness check and all required transcripts are stored. The final deletion record is appended after deletion.
+Deletion record: after completeness passed, 720 files (50,369,645 bytes) under `C:\sfb\cache\phase1b_dev\audio` were deleted on 2026-12-15 (America/Denver); the target path no longer existed afterward. Sanity-gate audio and all stored transcripts/metadata were retained.
