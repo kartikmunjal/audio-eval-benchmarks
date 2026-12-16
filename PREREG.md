@@ -250,3 +250,125 @@ A dev failure audit (results/phase1/dev_failure_audit.csv; 118 sampled failures)
 
 1. The 13.3 bare-hour rule counted windows such as "2110" or "0655", which hold minutes run together with the hour. A true bare hour is a window whose only numeric token has one or two digits, with no am/pm and no minutes. The 13.3 tables stay as printed; a refined table counts true bare hours only.
 2. Flip audit labels (Claude, not blind, not human) are committed with the audit CSV. Known v2 false-fail patterns (multi-scale numbers, currency code joined to the amount, "o" year forms) are recorded and not fixed.
+
+## Amendment 15 (2026-12-15, before any phase 1b paid API call or data)
+
+1. Systems and documentation. Phase 1b adds ElevenLabs TTS model
+   `eleven_v4`, selected because the current ElevenLabs model guide identifies
+   it as the highest-quality model. Voice selection uses the single saved
+   response from `GET /v1/voices`: in API response order, select the first
+   `premade` voice whose labels give accent `american` and language `en`
+   (English), without listening to any output. This selects
+   `Roger - Laid-Back, Casual, Resonant`, voice id
+   `CwhRBWXzGAHq8TQ4Fs17`. The response is committed as
+   `results/phase1b/voices_response.json`, SHA-256
+   `4238e444eb75c748ded72115b3ea45efb7428af1731e95b10f70e2fbf63ac9aa`.
+   Of its 21 voices, 0 list `eleven_v4` in
+   `high_quality_base_model_ids` (so there are no names or accents to list).
+   This field is recorded but is not used as a compatibility filter because
+   ElevenLabs defines it as the base-model IDs for which a voice is designated
+   high quality, while the Eleven v4 page states that every Voice Library
+   voice works with Eleven v4. Sources, read 2026-12-15:
+   `https://elevenlabs.io/docs/api-reference/voices/get` and
+   `https://elevenlabs.io/v4`. Model compatibility is confirmed by the sanity
+   gate: an `eleven_v4` error on the first synthesis request stops phase 1b.
+   The third recognizer family is batch Scribe v3,
+   model id `scribe_v3`, selected because the model guide identifies it as the
+   most accurate current recorded-audio recognizer and the successor to Scribe
+   v2. The TTS request fixes voice settings at stability 0.5 and similarity
+   boost 0.75, requests the default MP3 output, and supplies best-effort seed
+   20261213. Dev-only extra samples use seeds 20261214 and 20261215. ElevenLabs
+   documents that exact determinism is not guaranteed. Documentation read on
+   2026-12-15:
+   `https://elevenlabs.io/docs/overview/models`,
+   `https://elevenlabs.io/docs/api-reference/voices/get`,
+   `https://elevenlabs.io/v4`,
+   `https://elevenlabs.io/docs/api-reference/text-to-speech/convert`, and
+   `https://elevenlabs.io/docs/api-reference/speech-to-text/convert`.
+
+2. Design and families. ElevenLabs joins Piper and Qwen3-TTS as the third TTS.
+   Scribe joins Whisper and Moonshine as the third independent recognizer
+   family. Every TTS x recognizer pair is evaluated: ElevenLabs audio is sent
+   through whisper-small, the five B100 Whisper adapters, Moonshine, and
+   Scribe; the already generated Piper and Qwen3-TTS audio is additionally
+   sent through Scribe. Whisper family failure remains majority failure among
+   its six members; Moonshine and Scribe are one-member families. Attribution
+   uses the Amendment 5.3 rule over these three families. Existing phase 1
+   results do not change.
+
+3. Sanity gate, splits, and sampling. Before dev, ElevenLabs TTS synthesizes
+   Harvard sentences lists 1 and 2 and frozen whisper-small scores them, while
+   Scribe scores the existing Piper Harvard audio from the Amendment 7 gate.
+   Each direction must independently meet the Amendment 7 threshold: pooled
+   WER at most 10%, and no synthesized ElevenLabs clip over
+   `max(3 seconds, 3 * characters / 15)`. Failure of either direction stops
+   phase 1b and is reported; dev, test, and natural are not run. This gate uses
+   no benchmark split. If it passes, dev is run first for engineering only. Every dev item
+   receives the Amendment 5.6 primary sample and two descriptive extra samples.
+   The test split is then run once and the natural split once, each with only
+   the primary sample. Test and natural results cannot change code, settings,
+   thresholds, or retries. The 5-item smoke is a subset of dev and its cached
+   successful outputs are reused in the dev run, so no item and parameter set
+   is sent twice.
+
+4. Scoring and scope. Scorer v1 remains primary and scorer v2 remains the
+   preregistered secondary analysis under Amendments 10 through 14.
+   `phone_id_acronym` is reported but excluded from primary metrics; it is
+   invalid under v1 and valid under v2 as already recorded. The v1 natural
+   numbers, dates_times, currency, and H1 limitations in Amendment 12.1 remain
+   in force.
+
+5. Analyses. Report descriptive pass rates with Wilson 95% intervals by TTS x
+   category x recognizer family and attribution counts under the three-family
+   rule. Rerun H1 on the five primary categories and label it phase 1b. The
+   primary H1 unit is the failing TTS x recognizer pair, pooling the eight
+   recognizers; the not-clean TTS x item unit is a labelled sensitivity. Use
+   the phase 1 procedure: 10,000 item resamples within category, all pairs for
+   an item moving together, bootstrap seed 20261209, the two worst categories
+   reselected in every resample, and PASS only when the share exceeds 0.50 and
+   the one-sided bootstrap p-value for share at most 0.50 is below 0.05.
+   Also report attribution using only the Whisper and Moonshine families,
+   labelled "two-family, comparable to phase 1". Scorer-v2 results are labelled
+   secondary. Phase 1b never revises a phase 1 estimate or verdict.
+
+6. Babble, truncation, and recognition. The Amendment 7 babble limit remains
+   `max(3 seconds, 3 * characters / 15)`; any longer clip fails for every
+   recognizer and is not uploaded to Scribe. The local recognizer token limit
+   remains three times the reference token count plus 10. Scribe uses batch
+   transcription with `language_code=eng`, `diarize=false`,
+   `tag_audio_events=false`, no keyterm prompting, no transcript editing, and
+   no `numbers_format` override. The returned unedited `text` is scored.
+
+7. Retries, rate limits, and caching. Requests run serially, which stays below
+   every published self-serve concurrency limit. For a timeout, HTTP 429,
+   server-busy response, or 5xx response, retry at most twice with logged
+   exponential backoff of 2 and 4 seconds. A third failure is retained as a
+   synthesis or recognition error and counts as a failure; it is never silently
+   dropped. Other 4xx responses are not retried. Before any request, a durable
+   cache key over endpoint, model id, voice id, fixed settings, seed, item id,
+   split fingerprint, and input hash is checked. Successful responses and
+   terminal errors are written atomically before advancing. Resume uses this
+   ledger so the same request is never sent twice. Current concurrency and
+   error documentation, read 2026-12-15:
+   `https://elevenlabs.io/docs/overview/models` and
+   `https://elevenlabs.io/docs/eleven-api/resources/errors`.
+
+8. Data handling. `ELEVENLABS_API_KEY` exists only as an environment variable
+   on norgate and is never printed or logged. Requests send only the committed
+   benchmark sentence for TTS or one generated audio clip for Scribe. Responses,
+   request ids, timestamps, retries, usage metadata, transcripts, hashes, and
+   scores are stored locally during the run. ElevenLabs audio stays under a
+   gitignored norgate cache, is never committed or uploaded anywhere except to
+   Scribe as specified here, and is deleted after decoding unless the owner
+   explicitly directs otherwise. Only transcripts, scores, non-secret request
+   metadata, error logs, and aggregate duration and cost records are committed.
+
+9. Cost and account gate. `scripts/phase1b_cost.py` prints character counts,
+   committed open-system audio minutes, projected Scribe minutes for new audio,
+   public plan allowances, and costs from committed data. The pricing source is
+   `https://elevenlabs.io/pricing/api`, read 2026-12-15. The fixed list prices
+   are $0.08 per 1,000 characters for Eleven v4 and $0.20 per hour for batch
+   Scribe v3, billed per second with no minimum. Before this amendment is
+   committed or any API call is made, the owner must identify the account plan
+   and confirm that its remaining v4 character and batch-Scribe minute
+   allowances cover the printed total or approve pay-as-you-go charges.
