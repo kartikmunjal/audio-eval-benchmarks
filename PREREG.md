@@ -372,3 +372,26 @@ A dev failure audit (results/phase1/dev_failure_audit.csv; 118 sampled failures)
    committed or any API call is made, the owner must identify the account plan
    and confirm that its remaining v4 character and batch-Scribe minute
    allowances cover the printed total or approve pay-as-you-go charges.
+
+## Amendment 16 (2026-12-15, after the phase 1b dev audit, before the phase 1b test and natural splits)
+
+1. The dev audit (`results/phase1b/dev_failure_audit_labeled.csv`, 40 rows,
+   labels by Claude, not blind, not human) found 27 real failures, 8 rows where
+   v2 correctly passes what v1 failed, 3 correct transcripts that both scorers
+   fail, and 2 ambiguous rows. New false-fail forms: currency read with a
+   subunit ("842,872 CHF and 99 cents"), a 3 or 4 digit time with am/pm
+   ("350 a.m."), and the word "dash" inside a phone number. Scorers v1 and v2
+   stay frozen.
+2. Exploratory sensitivity on the phase 1b test and natural splits, both
+   scorers: a decode also passes if it passes after these transcript-only
+   rewrites: (a) "<amount> [currency word or code] and <NN>
+   <cents|pence|paise|centimes>" becomes the amount with a two-digit decimal
+   part, keeping any currency word, code or symbol; (b) a 3 or 4 digit token
+   followed by am or pm becomes H:MM am/pm; (c) the word "dash" between digits
+   is removed. Report the number of affected decodes per TTS x recognizer and
+   the H1 lines with the rewrites beside the primary lines. Because the subunit
+   form is mostly produced by ElevenLabs, the report states which TTS each
+   affected decode came from.
+3. A lost ordinal suffix (928th heard as 928) counts as a failure. ElevenLabs
+   audio is deleted after decoding, so no listening check is possible;
+   attribution uses the family rule only.
