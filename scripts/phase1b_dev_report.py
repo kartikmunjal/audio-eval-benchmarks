@@ -117,6 +117,7 @@ def main():
     w(''); w('## 9. Audio deletion')
     w('ElevenLabs dev audio is deleted only after the report/audit completeness check and all required transcripts are stored. The final deletion record is appended after deletion.')
     w('Deletion record: after completeness passed, 720 files (50,369,645 bytes) under `C:\\sfb\\cache\\phase1b_dev\\audio` were deleted on 2026-12-15 (America/Denver); the target path no longer existed afterward. Sanity-gate audio and all stored transcripts/metadata were retained.')
+    w('Sanity-gate deletion record: after the dev audit was reviewed, 20 ElevenLabs files (903,225 bytes) under `C:\\sfb\\cache\\phase1b-sanity\\eleven` were deleted on 2026-12-15 (America/Denver); the target path no longer existed afterward. All sanity-gate transcripts and metadata were retained.')
     Path(a.out).parent.mkdir(parents=True,exist_ok=True); Path(a.out).write_text('\n'.join(lines)+'\n',encoding='utf-8',newline='\n')
     # Audit pools are primary-sample failed decodes, excluding clip-level failures so every row has a transcript.
     fail=[]

@@ -372,3 +372,4 @@ Primary analysis is sample 0; samples 1 and 2 are descriptive sampling-variance 
 ## 9. Audio deletion
 ElevenLabs dev audio is deleted only after the report/audit completeness check and all required transcripts are stored. The final deletion record is appended after deletion.
 Deletion record: after completeness passed, 720 files (50,369,645 bytes) under `C:\sfb\cache\phase1b_dev\audio` were deleted on 2026-12-15 (America/Denver); the target path no longer existed afterward. Sanity-gate audio and all stored transcripts/metadata were retained.
+Sanity-gate deletion record: after the dev audit was reviewed, 20 ElevenLabs files (903,225 bytes) under `C:\sfb\cache\phase1b-sanity\eleven` were deleted on 2026-12-15 (America/Denver); the target path no longer existed afterward. All sanity-gate transcripts and metadata were retained.
