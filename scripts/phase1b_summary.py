@@ -42,6 +42,7 @@ def main():
     w('- Per-TTS v2 pair pass-rate ranges across the eight recognizers: '+ '; '.join(ranges)+'.')
     w(''); w('## 1. Scope and validity'); w('Phase 1b adds ElevenLabs `eleven_v4` with Roger and Scribe v3 to the frozen Phase 1 design. v1 remains primary; v2 remains secondary. The controlled test and natural splits ran once. `phone_id_acronym` is reported but excluded from primary H1. Amendment 12.1 remains in force through Amendment 15.4: natural v1 numbers, dates_times, currency, and natural v1 H1 are INVALID as scored.')
     # Family tables.
+    w(''); w('### H1 lines (five primary categories, pair unit)'); w('| split | scorer | result |'); w('|---|---|---|'); w(f"| test | v1 primary | {H['test']['v1_primary']} |"); w(f"| natural | v1 primary; **INVALID as scored by v1 (Amendment 12.1, in force under Amendment 15.4)** | {H['natural']['v1_primary']} — **INVALID; not interpreted** |"); w(f"| test | v2 secondary | {H['test']['v2_secondary']} |"); w(f"| natural | v2 secondary | {H['natural']['v2_secondary']} |")
     w(''); w('## 2. Pass rates by TTS x category x family (Wilson 95% intervals)')
     for split in ('test','natural'):
       rows=m['splits'][split]['items']; cats=sorted({x['category'] for x in rows}); w(f'### {split}')
