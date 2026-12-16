@@ -17,10 +17,19 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - name: Install editable package and pinned test dependencies
-        run: python -m pip install -e ".[dev]"
+      - name: Install bare editable package
+        run: python -m pip install -e .
       - name: Verify the console entry point
         run: sfbench --help
+      - name: Verify scorer v2 with the bare install
+        run: >-
+          sfbench score tests/fixtures/score_transcripts.jsonl
+          --items tests/fixtures/score_items.jsonl
+          --split dev --scorer v2
+          --system-name ci-canary --system-version 1
+          --output /tmp/sfbench-v2.jsonl
+      - name: Install pinned test dependencies
+        run: python -m pip install -e ".[dev]"
       - name: Make final-evaluation data unreadable
         run: find data/heldout -type f -exec chmod 000 {} +
       - name: Run CPU-only unit tests
