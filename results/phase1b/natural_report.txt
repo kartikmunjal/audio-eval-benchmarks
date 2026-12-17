@@ -1,6 +1,6 @@
 Phase 1b natural report (Amendments 15 and 16)
 Summary: 309 items; 3 TTS x 8 recognizers; v1 primary, v2 secondary; run once at fda048c; no post-split changes.
-Items sha256 4794fec601a5680d1f79f3e2757d9d037a47bc4fbfa3568df94e8294156b2fee; raw manifest 6050883651cc91d3f0c27ae98cab84e39613c561c2abd6b2df47deada0c40d6e; raw recognitions 25e33bf28e8a2050099658b4e206fca31227319fa801099c63f57cbbb9e88f5b.
+Inputs: items sha256 4794fec601a5680d1f79f3e2757d9d037a47bc4fbfa3568df94e8294156b2fee; results/raw/phase1b_natural/audio_manifest.jsonl sha256 6050883651cc91d3f0c27ae98cab84e39613c561c2abd6b2df47deada0c40d6e; results/raw/phase1b_natural/recognitions.jsonl sha256 25e33bf28e8a2050099658b4e206fca31227319fa801099c63f57cbbb9e88f5b.
 Run counts: ElevenLabs clips 309; stored Phase 1b recognitions 3089; API errors 0; retries 0; ElevenLabs audio 53.580 min; Scribe 151.747 min/926 clips; dollars used $3.7641.
 phone_id_acronym is reported but excluded from primary H1. Lost ordinal suffixes remain failures. Attribution uses family rules only; audio is not listened to.
 

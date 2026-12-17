@@ -1,6 +1,6 @@
 Phase 1b test report (Amendments 15 and 16)
 Summary: 360 items; 3 TTS x 8 recognizers; v1 primary, v2 secondary; run once at fda048c; no post-split changes.
-Items sha256 d4af314b02f51a2cc1765dad4c0e308168ef107fd5d24040f9a8169a22affb29; raw manifest cfb190ae42a4ddfac998d563c93d19a65a535c031267e8518f6f4224a8795582; raw recognitions b300a4bf91b374ec66b7f6d0f4cf1483205abf3373f4379fcfe7258ce2bf67cf.
+Inputs: items sha256 d4af314b02f51a2cc1765dad4c0e308168ef107fd5d24040f9a8169a22affb29; results/raw/phase1b_test/audio_manifest.jsonl sha256 cfb190ae42a4ddfac998d563c93d19a65a535c031267e8518f6f4224a8795582; results/raw/phase1b_test/recognitions.jsonl sha256 b300a4bf91b374ec66b7f6d0f4cf1483205abf3373f4379fcfe7258ce2bf67cf.
 Run counts: ElevenLabs clips 360; stored Phase 1b recognitions 3566; API errors 0; retries 0; ElevenLabs audio 25.744 min; Scribe 69.972 min/1060 clips; dollars used $1.2676.
 phone_id_acronym is reported but excluded from primary H1. Lost ordinal suffixes remain failures. Attribution uses family rules only; audio is not listened to.
 

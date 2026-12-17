@@ -5,7 +5,7 @@ Dev sha256: 15c7eb5d97512812568010495265afff94dd97335b04842a5892a81fb1d04ed2; it
 Run commit: 6dc28bf361bcc53178a196e17fda09415554a88b; report commit: 6dc28bf361bcc53178a196e17fda09415554a88b
 Timestamp: 2026-12-16T04:17:16.501775+00:00; platform: macOS-14.4-arm64-arm-64bit-Mach-O; seeds: (20261213, 20261214, 20261215)
 Systems: TTS piper, qwen3-tts, ElevenLabs eleven_v4 / Roger CwhRBWXzGAHq8TQ4Fs17; recognizers frozen whisper-small, five B100 adapters, moonshine-base, ElevenLabs scribe_v3.
-Raw files: phase1b audio manifest sha256 6e4b7f997e84a407c855ee81da48433eb5739441c8a143b74492a22c35f63e8b; recognitions sha256 12c0eacfe76a0f3be84786a2657a1d3b4799fd53bcf0f27fdc7b50a4bf9c79af; events sha256 c1940f9010f7d20f49c85ae416f0198551db9c480f6cb98c6e8b7b1d0eb54109.
+Inputs: results/raw/phase1b_dev/audio_manifest.jsonl sha256 6e4b7f997e84a407c855ee81da48433eb5739441c8a143b74492a22c35f63e8b; results/raw/phase1b_dev/recognitions.jsonl sha256 12c0eacfe76a0f3be84786a2657a1d3b4799fd53bcf0f27fdc7b50a4bf9c79af. Run events (not a summary input) sha256 c1940f9010f7d20f49c85ae416f0198551db9c480f6cb98c6e8b7b1d0eb54109.
 API errors: 0; retries: 0. Measured ElevenLabs audio: 51.645 min total, 50.932 min eligible. Scribe uploads: 139.379 min across 2119 clips.
 Dollars used (printed by code at published rates): TTS 25905 chars = $2.0724; Scribe = $0.4646; dev total = $2.5370.
 Primary analysis is sample 0; samples 1 and 2 are descriptive sampling-variance runs. v1 is primary; v2 is secondary. phone_id_acronym is excluded from primary v1 conclusions.
