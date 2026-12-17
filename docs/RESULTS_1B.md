@@ -17,7 +17,7 @@ Phase 1b adds ElevenLabs `eleven_v4` with Roger and Scribe v3 to the frozen Phas
 | split | scorer | result |
 |---|---|---|
 | test | v1 primary | H1 FAIL: worst=currency,names; share=0.5047 (1679/3327); 95% CI [0.4817,0.5427]; one-sided p=0.2684; failures=names:834;domain_terms:605;numbers:275;dates_times:768;currency:845 |
-| natural | v1 primary; **INVALID as scored by v1 (Amendment 12.1, in force under Amendment 15.4)** | H1 PASS: worst=numbers,dates_times; share=0.6083 (1615/2655); 95% CI [0.5674,0.6629]; one-sided p=0.0000; failures=names:447;domain_terms:23;numbers:945;dates_times:670;currency:570 — **INVALID; not interpreted** |
+| natural | v1 primary; **INVALID as scored by v1 (Amendment 12.1, in force under Amendment 15.4)** | H1 PASS: worst=numbers,dates_times; share=0.6083 (1615/2655); 95% CI [0.5674,0.6629]; one-sided p=0.0000; failures=names:447;domain_terms:23;numbers:945;dates_times:670;currency:570; **INVALID; not interpreted** |
 | test | v2 secondary | H1 PASS: worst=names,currency; share=0.5673 (1665/2935); 95% CI [0.5262,0.6086]; one-sided p=0.0004; failures=names:834;domain_terms:605;numbers:327;dates_times:338;currency:831 |
 | natural | v2 secondary | H1 PASS: worst=names,currency; share=0.8349 (612/733); 95% CI [0.7616,0.8995]; one-sided p=0.0000; failures=names:447;domain_terms:23;numbers:44;dates_times:54;currency:165 |
 
@@ -565,7 +565,10 @@ No system comparison was preregistered, and there is one voice per system. Clean
 ## 9. Reproduce
 `scripts/phase1b_summary.py` reads only committed result files: `results/phase1b/summary_metrics.json`, `test_report.txt`, and `natural_report.txt`. It does not read `data/heldout/`.
 
+Regenerate the committed transcript-free aggregate from the committed Phase 1 and Phase 1b text recognitions and manifests, then regenerate this document:
+
 ```bash
+python -X utf8 scripts/phase1b_metrics.py --test-raw results/raw/phase1b_test --natural-raw results/raw/phase1b_natural --out results/phase1b/summary_metrics.json
 python -X utf8 scripts/phase1b_summary.py
 ```
-The transcript-free aggregate was produced once from the completed raw runs with `scripts/phase1b_metrics.py`; raw audio was deleted after every decode was stored. Tests: `python -X utf8 -m pytest -q` with `PYTHONPATH=src`.
+`phase1b_metrics.py` also reads the committed Phase 1 text inputs in `results/raw/phase1_test/` and `results/raw/phase1_natural/`, plus the frozen held-out item files needed to rescore transcripts. Raw audio was deleted after every decode was stored. Tests: `python -X utf8 -m pytest -q` with `PYTHONPATH=src`.

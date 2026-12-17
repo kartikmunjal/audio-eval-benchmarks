@@ -26,5 +26,5 @@ def split_metrics(split,raw):
      out['pair_rates'][s]={t:{r:sum(x['tts'][t][s]['pair'][r] for x in out['items'])/len(items) for r in RECS} for t in TTS}
     return out
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('--test-raw',required=True); p.add_argument('--natural-raw',required=True); p.add_argument('--out',default=str(ROOT/'results/phase1b/summary_metrics.json')); a=p.parse_args(); data={'schema':1,'tts':list(TTS),'recognizers':list(RECS),'families':{k:list(v) for k,v in FAMS.items()},'splits':{'test':split_metrics('test',a.test_raw),'natural':split_metrics('natural',a.natural_raw)}}; Path(a.out).write_text(json.dumps(data,separators=(',',':'))+'\n',encoding='utf-8'); print(Path(a.out),Path(a.out).stat().st_size)
+    p=argparse.ArgumentParser(); p.add_argument('--test-raw',required=True); p.add_argument('--natural-raw',required=True); p.add_argument('--out',default=str(ROOT/'results/phase1b/summary_metrics.json')); a=p.parse_args(); data={'schema':1,'tts':list(TTS),'recognizers':list(RECS),'families':{k:list(v) for k,v in FAMS.items()},'splits':{'test':split_metrics('test',a.test_raw),'natural':split_metrics('natural',a.natural_raw)}}; Path(a.out).write_text(json.dumps(data,separators=(',',':'))+'\n',encoding='utf-8',newline='\n'); print(Path(a.out),Path(a.out).stat().st_size)
 if __name__=='__main__': main()
